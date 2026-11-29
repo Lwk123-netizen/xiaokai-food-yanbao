@@ -4111,7 +4111,7 @@ function _profileExpired(){
   return !!(exp&&new Date(exp)<new Date());
 }
 function profileIsSvip(){
-  if(!profile)return false;
+  if(!profile||_profileExpired())return false;
   return profile.vip_plan==='svip'||profile.vip_svip===true||profile.is_svip===true;
 }
 function profileIsVipActive(){
@@ -10158,7 +10158,8 @@ async function loadProfile(){
   if(!sbReady||!sbClient.auth.user())return;
   const uid=sbClient.auth.user().id;
   try{
-    const {data}=await sbClient.from('profiles').select('*').eq('id',uid).single();
+    const {data,error}=await sbClient.from('profiles').select('*').eq('id',uid).single();
+    if(error){console.error('[profiles] 读取档案失败：',error.message);}
     profile=data||null;
   }catch(_){profile=null;}
   // 云端缺档案行时（触发器未生效），前端补一条免费档案，避免权限读空
