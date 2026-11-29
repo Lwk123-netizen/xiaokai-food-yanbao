@@ -4105,6 +4105,7 @@ const VIP_VIEWS=['tools','resources'];
 const ADMIN_EMAILS=['12313055@zju.edu.cn'];
 let currentEmail='';
 let profile=null; // {vip_plan, vip_expires_at, quota_*}
+let currentUser=null; // 缓存当前登录用户，避免调用已被新版 SDK 移除的 auth.user()
 function profilePlan(){return profile?String(profile.vip_plan||'free').toLowerCase():'free';}
 function _profileExpired(){
   const exp=profile&&(profile.vip_expires_at||profile.vip_expire);
@@ -4125,7 +4126,7 @@ function profileIsVipActive(){
 }
 function vipFromProfile(){return profileIsVipActive();}
 function _realLoggedIn(){
-  try{return !!(sbReady&&sbClient&&sbClient.auth.user());}catch(_){return false;}
+  try{return !!(sbReady&&sbClient&&currentUser);}catch(_){return false;}
 }
 function currentTier(){
   if(currentEmail&&ADMIN_EMAILS.includes(currentEmail))return 'svip';
@@ -10068,9 +10069,10 @@ authSendCode.addEventListener('click',()=>{msgErr('当前登录方式无需验�
 if(sbReady){
   try{
     sbClient.auth.onAuthStateChange((event,session)=>{
+      currentUser=(session&&session.user)||null;
       if(event==='PASSWORD_RECOVERY'&&session){setMode('setpwd');authMask.style.display='flex';}
     });
-    if(/type=recovery|access_token=/.test(location.hash)&&sbClient.auth.user()){setMode('setpwd');}
+    if(/type=recovery|access_token=/.test(location.hash)&&currentUser){setMode('setpwd');}
   }catch(_){}
 }
 
@@ -10098,8 +10100,8 @@ authForm.addEventListener('submit',async e=>{
       const {error}=await sbClient.auth.updateUser({password:p});
       if(error){msgErr('保存失败：'+error.message);return;}
       msgOk('密码已更新，正在进入…');
-      const u=sbClient.auth.user();
-      enterApp(u&&u.email||email);
+      const u=currentUser||null;
+      enterApp((u&&u.email)||email);
     }catch(e){msgErr('保存失败：'+(e.message||e));}
     return;
   }
@@ -10110,7 +10112,8 @@ authForm.addEventListener('submit',async e=>{
       try{
         const {data,error}=await sbClient.auth.signInWithPassword({email,password:pass});
         if(error){msgErr('登录失败：'+error.message);return;}
-        const u=(data.user||{});
+        currentUser=(data&&data.user)||null;
+        const u=(currentUser||{});
         enterApp(u.email||email);return;
       }catch(e){msgErr('登录失败：'+(e.message||e));return;}
     }
@@ -10119,7 +10122,7 @@ authForm.addEventListener('submit',async e=>{
     try{
       const {data,error}=await sbClient.auth.signUp({email,password:pass});
       if(error){msgErr('注册失败：'+error.message);return;}
-      if(data.session){enterApp(data.user&&data.user.email||email);return;}
+      if(data.session){currentUser=(data&&data.user)||null;enterApp(data.user&&data.user.email||email);return;}
       // 后台开启了邮件确认：无 session，提示去邮箱点确认链接后回来登录
       msgOk('注册成功！请前往邮箱查收确认邮件，点击链接后回来登录。');
       setMode('login');return;
@@ -10145,6 +10148,7 @@ logoutBtn.addEventListener('click',async()=>{
   try{localStorage.removeItem('xk_session');localStorage.removeItem('xk_tier');localStorage.removeItem('xk_vip');localStorage.removeItem('xk_quota');}catch(_){}
   currentEmail='';
   profile=null;
+  currentUser=null;
   navUser.style.display='none';
   refreshDemoToggle();
   authMask.style.display='flex';
@@ -10155,8 +10159,10 @@ if(setLogout)setLogout.addEventListener('click',()=>logoutBtn.click());
 
 /* ================= 会员档案 / 兑换 / 设置 ================= */
 async function loadProfile(){
-  if(!sbReady||!sbClient.auth.user())return;
-  const uid=sbClient.auth.user().id;
+  let u=currentUser;
+  if(!u){try{const r=await sbClient.auth.getUser();u=(r.data&&r.data.user)||null;currentUser=u;}catch(_){}}
+  if(!sbReady||!u)return;
+  const uid=u.id;
   try{
     const {data,error}=await sbClient.from('profiles').select('*').eq('id',uid).single();
     if(error){console.error('[profiles] 读取档案失败：',error.message);}
@@ -11012,6 +11018,7 @@ if(recSave)recSave.addEventListener('click',()=>{saveDraft(TOOL_DRAFTS.rec);cons
       const {data}=await sbClient.auth.getSession();
       const isRecovery=/type=recovery|access_token=/.test(location.hash);
       if(data&&data.session&&data.session.user){
+        currentUser=data.session.user;
         if(isRecovery){setMode('setpwd');authMask.style.display='flex';showView('home');return;}
         enterApp(data.session.user.email||'');return;
       }
