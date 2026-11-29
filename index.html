@@ -9,30 +9,78 @@
 <meta name="description" content="小凯食品保研：专注食品专业保研辅导，1+N咨询师全程陪伴，覆盖定位择校、文书精修、套磁联系导师、夏令营/预推免面试模拟。4年辅导经验，500+全程VIP学员，985上岸率82.2%（26届）。" />
 <meta name="theme-color" content="#f2f5f9" />
 <style>
-.pc-wrap{padding-top:24px;}
-.pc-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px;}
-.pc-head h2{font-size:22px;margin-bottom:6px;}
-.pc-balance{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:16px 24px;text-align:center;}
-.pc-balance .num{font-size:30px;font-weight:800;color:var(--gold);}
-.pc-balance .lbl{color:var(--dim);font-size:13px;}
-.pc-tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap;}
-.pc-tab{border:1px solid var(--line);background:var(--bg-card);color:var(--dim);border-radius:10px;padding:8px 16px;font-size:14px;cursor:pointer;}
-.pc-tab.active{background:var(--gold-soft);color:var(--gold);border-color:var(--gold);font-weight:700;}
-.pc-card{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;}
+.pc-wrap{margin:24px 0 8px;}
+/* 顶部积分头卡 */
+.pc-hero{position:relative;overflow:hidden;border-radius:20px;padding:24px 26px;color:#fff;
+  background:linear-gradient(135deg,#2563eb 0%,#3b82f6 60%,#60a5fa 100%);box-shadow:0 12px 28px rgba(37,99,235,.22);}
+.pc-hero::before,.pc-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13);}
+.pc-hero::before{width:150px;height:150px;right:-40px;top:-50px;}
+.pc-hero::after{width:90px;height:90px;right:90px;bottom:-40px;background:rgba(255,255,255,.1);}
+.pc-hero-inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
+.pc-hero .pc-label{font-size:13px;opacity:.85;letter-spacing:.5px;}
+.pc-hero .pc-num{font-size:38px;font-weight:800;line-height:1.15;margin:2px 0;}
+.pc-hero .pc-sub{font-size:13px;opacity:.9;}
+.pc-hero .pc-sub b{font-weight:700;}
+.pc-hero-link{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;cursor:pointer;white-space:nowrap;}
+.pc-hero-link:hover{background:rgba(255,255,255,.28);}
+/* 胶囊 Tab */
+.pc-tabs{display:flex;gap:10px;margin:20px 0 16px;flex-wrap:wrap;}
+.pc-tab{border:none;background:var(--bg-card);color:var(--dim);border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;transition:all .18s;}
+.pc-tab:hover{color:var(--gold);}
+.pc-tab.active{background:var(--gold);color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(37,99,235,.25);}
+/* 分类标签 */
+.pc-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.pc-cat{border:1px solid var(--line);background:var(--bg-card);color:var(--dim);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;}
+.pc-cat.active{background:var(--gold-soft);color:var(--gold);border-color:var(--gold);font-weight:700;}
+/* 卡片容器 */
+.pc-card{background:var(--bg-card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 4px 14px rgba(15,23,42,.06);}
+.pc-card h4{font-size:15px;margin-bottom:6px;}
+/* 签到周条 */
+.pc-week{display:flex;gap:10px;margin:6px 0 4px;flex-wrap:wrap;}
+.pc-wday{flex:1;min-width:64px;text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:12px 6px;background:var(--bg-card);}
+.pc-wday .wd{font-size:12px;color:var(--dim);}
+.pc-wday .wpt{font-size:15px;font-weight:800;margin-top:4px;}
+.pc-wday.done{border-color:#16a34a;background:#f0fdf4;}
+.pc-wday.done .wd,.pc-wday.done .wpt{color:#16a34a;}
+.pc-wday.today{border-color:var(--gold);background:var(--gold-soft);}
+.pc-wday.today .wpt{color:var(--gold);}
 .pc-sign-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-.pc-streak{display:flex;gap:8px;margin:16px 0 0;}
-.pc-day{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 4px;font-size:12px;color:var(--dim);}
-.pc-day.on{border-color:var(--gold);background:var(--gold-soft);color:var(--gold);font-weight:700;}
-.pc-btn{background:var(--gold);color:#fff;border:none;border-radius:12px;padding:12px 22px;font-size:15px;cursor:pointer;}
-.pc-btn:disabled{opacity:.45;cursor:not-allowed;}
-.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
-.pc-item{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--bg-card);}
+/* 商城网格 */
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;}
+.pc-item{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg-card);display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 10px rgba(15,23,42,.05);}
+.pc-item .pc-ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--gold-soft);}
 .pc-item h4{font-size:15px;}
 .pc-item p{color:var(--dim);font-size:13px;line-height:1.6;}
-.pc-item .price{color:var(--gold);font-weight:800;}
-.pc-log{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:13.5px;}
-.pc-log:last-child{border-bottom:none;}
-.pc-log .r{color:var(--dim);}
+.pc-item .pc-item-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.pc-item .price{color:var(--gold);font-weight:800;font-size:16px;}
+.pc-item .price small{font-size:12px;color:var(--dim);font-weight:400;}
+.pc-badge{position:absolute;top:12px;right:12px;font-size:11px;color:#fff;background:#f97316;border-radius:999px;padding:3px 10px;}
+/* 按钮 */
+.pc-btn{background:var(--gold);color:#fff;border:none;border-radius:12px;padding:11px 22px;font-size:15px;cursor:pointer;}
+.pc-btn:disabled{opacity:.45;cursor:not-allowed;}
+.pc-btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold);}
+/* 明细列表 */
+.pc-log-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line);font-size:13.5px;}
+.pc-log-row:last-child{border-bottom:none;}
+.pc-log-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;}
+.pc-log-ico.plus{background:#f0fdf4;color:#16a34a;}
+.pc-log-ico.minus{background:#fef2f2;color:#dc2626;}
+.pc-log-main{flex:1;min-width:0;}
+.pc-log-main .lm{font-weight:600;}
+.pc-log-main .ld{color:var(--dim);font-size:12px;margin-top:2px;}
+.pc-log-amt{font-weight:800;white-space:nowrap;}
+.pc-log-amt.plus{color:#16a34a;}
+.pc-log-amt.minus{color:var(--dim);}
+/* 邀请码 */
+.pc-code-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0;}
+.pc-code{flex:1;min-width:160px;font-size:18px;font-weight:800;letter-spacing:2px;background:var(--gold-soft);color:var(--gold);border-radius:12px;padding:12px 16px;text-align:center;}
+/* 弹窗 & 提示 */
+.pc-modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;z-index:900;padding:20px;}
+.pc-modal{background:var(--bg-card);border-radius:20px;max-width:440px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+.pc-modal h4{font-size:17px;margin-bottom:12px;}
+.pc-modal ul{padding-left:18px;color:var(--dim);font-size:13.5px;line-height:1.9;}
+.pc-modal .pc-modal-close{margin-top:16px;}
+.pc-toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg-card);border-radius:12px;padding:12px 20px;font-size:14px;z-index:950;box-shadow:0 10px 30px rgba(0,0,0,.25);}
 .pc-mute{color:var(--dim);font-size:13px;}
 </style>
 <script>
@@ -3542,17 +3590,22 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
   </div>
 
   <div class="pc-wrap">
-    <div class="pc-head">
-      <div>
-        <h2>积分中心</h2>
-        <p class="pc-mute">每日签到攒积分，可兑换 VIP 天数与工具次数包。</p>
+    <div class="pc-hero">
+      <div class="pc-hero-inner">
+        <div>
+          <div class="pc-label">我的积分</div>
+          <div class="pc-num" id="pcPoints">0</div>
+          <div class="pc-sub">连续签到 <b id="pcStreak">0</b> 天 · 累计 <b id="pcTotal">0</b> 天</div>
+        </div>
+        <button type="button" class="pc-hero-link" id="pcRuleBtn">📖 积分规则</button>
       </div>
-      <div class="pc-balance"><div class="num" id="pcPoints">0</div><div class="lbl">当前积分</div></div>
     </div>
+
     <div class="pc-tabs">
       <button type="button" class="pc-tab active" data-pc-tab="sign">📅 每日签到</button>
       <button type="button" class="pc-tab" data-pc-tab="shop">🎁 积分商城</button>
       <button type="button" class="pc-tab" data-pc-tab="log">📋 积分明细</button>
+      <button type="button" class="pc-tab" data-pc-tab="task">🎯 任务中心</button>
       <button type="button" class="pc-tab" data-pc-tab="invite">🤝 邀请有礼</button>
     </div>
 
@@ -3560,16 +3613,17 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
       <div class="pc-card">
         <div class="pc-sign-row">
           <div>
-            <div>连续签到 <b id="pcStreak">0</b> 天 · 累计 <b id="pcTotal">0</b> 天</div>
-            <div class="pc-mute" id="pcSignTip">每日签到 +10 积分；连续第 3 天额外 +5，连续第 7 天额外 +20；断签后连续天数重置。</div>
+            <h4>每日签到领积分</h4>
+            <div class="pc-mute" id="pcSignTip">每日 0 点重置；连续第 3 天额外 +5，连续第 7 天额外 +20，断签后连续天数重置。</div>
           </div>
           <button type="button" class="pc-btn" id="pcSignBtn">立即签到</button>
         </div>
-        <div class="pc-streak" id="pcStreakBar"></div>
+        <div class="pc-week" id="pcStreakBar"></div>
       </div>
     </div>
 
     <div id="pcPane-shop" style="display:none">
+      <div class="pc-cats" id="pcCats"></div>
       <div class="pc-grid" id="pcShopGrid"></div>
     </div>
 
@@ -3577,12 +3631,35 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
       <div class="pc-card" id="pcLogList"></div>
     </div>
 
+    <div id="pcPane-task" style="display:none">
+      <div class="pc-mute" style="margin-bottom:12px">使用对应工具即可完成任务，每类任务仅奖励一次基础积分。</div>
+      <div class="pc-grid" id="pcTaskGrid"></div>
+    </div>
+
     <div id="pcPane-invite" style="display:none">
       <div class="pc-card">
         <h4>🤝 邀请好友一起保研</h4>
         <p class="pc-mute">邀请注册可获得积分奖励；好友开通 VIP / SVIP 时，你还可获得额外积分与 VIP 天数。该功能正在准备中，敬请期待。</p>
+        <div class="pc-code-row">
+          <div class="pc-code" id="pcInviteCode">——</div>
+          <button type="button" class="pc-btn ghost" id="pcCopyCode" disabled>复制邀请码</button>
+        </div>
         <button type="button" class="pc-btn" disabled>即将上线</button>
       </div>
+    </div>
+  </div>
+
+  <div class="pc-modal-mask" id="pcRuleMask" style="display:none;">
+    <div class="pc-modal">
+      <h4>📖 积分规则</h4>
+      <ul>
+        <li>每日首次签到 +10 积分；连续第 3 天额外 +5，连续第 7 天额外 +20。</li>
+        <li>当天重复签到不会重复加分；断签后连续天数重新计算。</li>
+        <li>积分可在积分商城兑换 VIP 天数与工具次数包，兑换后即时到账。</li>
+        <li>兑换的 VIP 天数在原到期日上叠加；已过期则从当天起算。</li>
+        <li>积分不兑换、不提现；如有疑问请联系客服。</li>
+      </ul>
+      <button type="button" class="pc-btn pc-modal-close" id="pcRuleClose">我知道了</button>
     </div>
   </div>
 
@@ -4276,6 +4353,7 @@ async function quotaConsume(cat){
       const {error}=await sbClient.from('profiles').update({[f]:next}).eq('id',prof.id);
       if(error)prof[f]=cur; // 回写失败还原
     }catch(_){prof[f]=cur;}
+    if(typeof pcTaskAwardCat==='function')pcTaskAwardCat(cat);
     return;
   }
   const q=quotaRead();q[cat]=(q[cat]||0)+1;quotaSave(q);
@@ -11500,13 +11578,38 @@ document.addEventListener('keydown',e=>{
 </script>
 <script>
 /* ================= 积分中心（签到 / 商城 / 明细） ================= */
-const PC={points:0,streak:0,total:0,signedToday:false,lastSignAt:null,shop:[],logs:[],guest:false};
+const PC={points:0,streak:0,total:0,signedToday:false,lastSignAt:null,shop:[],logs:[],guest:false,inviteCode:'',activeCat:'all',tasksDone:{}};
+// 任务定义：cat 对应扣减次数的板块；view/sub 为去完成跳转位置
+const TASKS=[
+  {key:'profile',cat:null,view:'tools',sub:'profile',icon:'👤',title:'完善个人档案',points:5,desc:'填写背景、绩点、排名等信息，定位更精准'},
+  {key:'locate',cat:'locate',view:'tools',sub:'locate',icon:'🎯',title:'使用一次智能定位',points:5,desc:'生成你的冲刺 / 稳妥 / 保底院校方案'},
+  {key:'flow',cat:'flow',view:'tools',sub:'iv_flow',icon:'🎬',title:'完成一次模拟面试',points:5,desc:'全真模拟面试流程，接受压力追问'},
+  {key:'resume',cat:'resume',view:'tools',sub:'iv_resume',icon:'📄',title:'深挖一次简历',points:5,desc:'梳理简历亮点与薄弱项优化建议'},
+  {key:'ps',cat:'ps',view:'tools',sub:'ps',icon:'📝',title:'生成一份个人陈述',points:5,desc:'AI 辅助完成个人陈述初稿'},
+  {key:'intro',cat:'intro',view:'tools',sub:'eng',icon:'🗣️',title:'生成一份自我介绍',points:5,desc:'一键生成面试自我介绍草稿'},
+  {key:'email',cat:'email',view:'tools',sub:'email',icon:'✉️',title:'写一封套磁邮件',points:5,desc:'生成给导师的套磁邮件初稿'}
+];
 function pcTodayStr(){const d=new Date();return d.toISOString().slice(0,10);}
 function pcEl(id){return document.getElementById(id);}
 
+function pcToast(msg){let t=document.querySelector('.pc-toast');if(!t){t=document.createElement('div');t.className='pc-toast';document.body.appendChild(t);}t.textContent=msg;clearTimeout(t._tm);t._tm=setTimeout(()=>t.remove(),2200);}
+
+function pcCatOf(it){return it.type==='vip_days'?'vip':'quota';}
+function pcIconOf(it){
+  if(it.type==='vip_days')return '💳';
+  if(it.type==='quota_position')return '🎯';
+  if(it.type==='quota_resume')return '📄';
+  if(it.type==='quota_mock')return '🎤';
+  if(it.type==='quota_ps')return '📝';
+  if(it.type==='quota_intro')return '🙋';
+  if(it.type==='quota_email')return '✉️';
+  return '🎁';
+}
+function pcFmtDate(ts){if(!ts)return '';const d=new Date(ts);const p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;}
+
 async function pcLoad(){
   if(!sbReady||!currentUser){
-    PC.guest=true;PC.points=0;PC.streak=0;PC.total=0;PC.signedToday=false;PC.shop=[];PC.logs=[];
+    PC.guest=true;PC.points=0;PC.streak=0;PC.total=0;PC.signedToday=false;PC.shop=[];PC.logs=[];PC.inviteCode='';PC.tasksDone={};
     pcRender();
     const tip=pcEl('pcSignTip');if(tip)tip.textContent='请先登录后查看积分、签到与兑换。';
     return;
@@ -11514,9 +11617,9 @@ async function pcLoad(){
   PC.guest=false;
   const uid=currentUser.id;
   try{
-    const pr=await sbClient.from('profiles').select('points,sign_streak,total_sign_days,last_sign_at').eq('id',uid).single();
+    const pr=await sbClient.from('profiles').select('points,sign_streak,total_sign_days,last_sign_at,invite_code').eq('id',uid).single();
     const p=pr&&pr.data;
-    if(p){PC.points=p.points||0;PC.streak=p.sign_streak||0;PC.total=p.total_sign_days||0;PC.lastSignAt=p.last_sign_at||null;}
+    if(p){PC.points=p.points||0;PC.streak=p.sign_streak||0;PC.total=p.total_sign_days||0;PC.lastSignAt=p.last_sign_at||null;PC.inviteCode=p.invite_code||'';}
     const today=pcTodayStr();
     const sr=await sbClient.from('sign_log').select('sign_date').eq('user_id',uid).eq('sign_date',today);
     PC.signedToday=!!(sr.data&&sr.data.length);
@@ -11524,6 +11627,8 @@ async function pcLoad(){
     PC.shop=sh.data||[];
     const lg=await sbClient.from('points_log').select('*').eq('user_id',uid).order('created_at',{desc:true}).limit(50);
     PC.logs=lg.data||[];
+    const tl=await sbClient.from('points_log').select('remark').eq('user_id',uid).eq('reason','task');
+    PC.tasksDone={};(tl.data||[]).forEach(r=>{if(r.remark)PC.tasksDone[r.remark]=true;});
     pcRender();
   }catch(e){console.error('[积分] 加载失败：',e);}
 }
@@ -11533,28 +11638,86 @@ function pcRender(){
   pcEl('pcStreak').textContent=PC.streak;
   pcEl('pcTotal').textContent=PC.total;
   const bar=pcEl('pcStreakBar');bar.innerHTML='';
-  for(let i=1;i<=7;i++){const on=i<=PC.streak;bar.insertAdjacentHTML('beforeend',`<div class="pc-day ${on?'on':''}">D${i}</div>`);}
+  for(let i=1;i<=7;i++){
+    const done=i<=PC.streak;
+    const today=i===PC.streak;
+    const pt=i===3?15:i===7?30:10;
+    bar.insertAdjacentHTML('beforeend',`<div class="pc-wday ${done?'done':''} ${today?'today':''}"><div class="wd">D${i}</div><div class="wpt">${pt}</div></div>`);
+  }
   const btn=pcEl('pcSignBtn');
   if(PC.guest){btn.disabled=true;btn.textContent='登录后可签到';}
   else{btn.disabled=PC.signedToday;btn.textContent=PC.signedToday?'今日已签到':'立即签到';}
 
+  const cats=[['all','全部'],['vip','会员时长'],['quota','工具次数']];
+  const catsEl=pcEl('pcCats');
+  catsEl.innerHTML=cats.map(c=>`<button type="button" class="pc-cat ${PC.activeCat===c[0]?'active':''}" data-cat="${c[0]}">${c[1]}</button>`).join('');
+
+  const list=PC.shop.filter(it=>PC.activeCat==='all'||pcCatOf(it)===PC.activeCat);
   const grid=pcEl('pcShopGrid');
-  grid.innerHTML=PC.shop.map(it=>{
+  grid.innerHTML=list.map(it=>{
     const afford=PC.points>=it.price;
-    return `<div class="pc-item">
+    const badge=it.type==='vip_days'?'<span class="pc-badge">热门</span>':'';
+    return `<div class="pc-item">${badge}
+      <div class="pc-ico">${pcIconOf(it)}</div>
       <h4>${escHtml(it.name)}</h4>
       <p>${escHtml(it.description||'')}</p>
-      <div class="price">${it.price} 积分</div>
-      <button type="button" class="pc-btn" data-shop="${it.id}" ${afford?'':'disabled'}>兑换</button>
+      <div class="pc-item-foot">
+        <div class="price">${it.price}<small> 积分</small></div>
+        <button type="button" class="pc-btn ${afford?'':'ghost'}" data-shop="${it.id}" ${afford?'':'disabled'}>兑换</button>
+      </div>
     </div>`;
   }).join('')||'<div class="pc-mute">暂无可兑换商品</div>';
 
-  const list=pcEl('pcLogList');
-  list.innerHTML=PC.logs.map(l=>`
-    <div class="pc-log">
-      <span>${escHtml(l.reason||'')}${l.remark?' · '+escHtml(l.remark):''}</span>
-      <span class="${l.change>=0?'':'r'}">${l.change>=0?'+':''}${l.change}</span>
-    </div>`).join('')||'<div class="pc-mute">暂无积分记录</div>';
+  const logBox=pcEl('pcLogList');
+  logBox.innerHTML=PC.logs.map(l=>{
+    const plus=l.change>=0;
+    const reasonMap={sign:'签到',exchange:'兑换',task:'任务',invite:'邀请'};
+    const reason=reasonMap[l.reason]||l.reason||'';
+    return `<div class="pc-log-row">
+      <div class="pc-log-ico ${plus?'plus':'minus'}">${plus?'+':'-'}</div>
+      <div class="pc-log-main"><div class="lm">${escHtml(reason)}${l.remark?' · '+escHtml(l.remark):''}</div><div class="ld">${pcFmtDate(l.created_at)}</div></div>
+      <div class="pc-log-amt ${plus?'plus':'minus'}">${plus?'+':''}${l.change}</div>
+    </div>`;
+  }).join('')||'<div class="pc-mute">暂无积分记录</div>';
+
+  const code=pcEl('pcInviteCode');const copy=pcEl('pcCopyCode');
+  if(code)code.textContent=PC.inviteCode||'——';
+  if(copy)copy.disabled=!PC.inviteCode;
+
+  const taskGrid=pcEl('pcTaskGrid');
+  if(taskGrid){
+    taskGrid.innerHTML=TASKS.map(t=>{
+      const done=!!PC.tasksDone[t.key];
+      return `<div class="pc-item">
+        <div class="pc-ico">${t.icon}</div>
+        <h4>${escHtml(t.title)}</h4>
+        <p>${escHtml(t.desc)}</p>
+        <div class="pc-item-foot">
+          <div class="price">+${t.points}<small> 积分</small></div>
+          <button type="button" class="pc-btn ${done?'ghost':''}" data-task="${t.key}" ${done?'disabled':''}>${done?'已完成':'去完成'}</button>
+        </div>
+      </div>`;
+    }).join('')||'<div class="pc-mute">暂无任务</div>';
+  }
+}
+
+async function pcTaskAward(t){
+  if(PC.guest||!currentUser)return;
+  if(PC.tasksDone[t.key])return;
+  const uid=currentUser.id;
+  try{
+    const {error}=await sbClient.from('profiles').update({points:PC.points+t.points}).eq('id',uid);
+    if(error){console.error('[任务] 加分失败：',error.message);return;}
+    await sbClient.from('points_log').insert({user_id:uid,change:t.points,reason:'task',remark:t.key});
+    PC.points+=t.points;PC.tasksDone[t.key]=true;
+    pcRender();pcToast(`任务完成 +${t.points} 积分`);
+  }catch(e){console.error('[任务] 失败：',e);}
+}
+function pcTaskAwardCat(cat){const t=TASKS.find(x=>x.cat===cat);if(t)pcTaskAward(t);}
+function pcGoTask(t){
+  if(PC.guest||!currentUser){pcToast('请先登录');return;}
+  if(t.cat===null)pcTaskAward(t);
+  showView(t.view);if(t.sub)showSub(t.sub);
 }
 
 async function pcSign(){
@@ -11580,6 +11743,7 @@ async function pcSign(){
     await sbClient.from('points_log').insert({user_id:uid,change:pts,reason:'sign',remark:'每日签到'});
     PC.points+=pts;PC.streak=streak;PC.total+=1;PC.signedToday=true;PC.lastSignAt=now.toISOString();
     pcRender();
+    pcToast(`签到成功 +${pts} 积分`);
   }catch(e){console.error('[签到] 失败：',e);}
 }
 
@@ -11606,6 +11770,7 @@ async function pcRedeem(it){
     PC.points=newPoints;
     await loadProfile();
     pcRender();
+    pcToast(`兑换成功：${it.name} 已到账`);
   }catch(e){console.error('[兑换] 失败：',e);}
 }
 
@@ -11614,7 +11779,7 @@ document.addEventListener('DOMContentLoaded',function(){
     b.addEventListener('click',()=>{
       document.querySelectorAll('.pc-tab').forEach(x=>x.classList.remove('active'));
       b.classList.add('active');
-      ['sign','shop','log','invite'].forEach(t=>{const p=pcEl('pcPane-'+t);if(p)p.style.display=t===b.dataset.pcTab?'':'none';});
+      ['sign','shop','log','task','invite'].forEach(t=>{const p=pcEl('pcPane-'+t);if(p)p.style.display=t===b.dataset.pcTab?'':'none';});
     });
   });
   const sb=pcEl('pcSignBtn');
@@ -11624,6 +11789,34 @@ document.addEventListener('DOMContentLoaded',function(){
     const btn=e.target.closest('[data-shop]');if(!btn)return;
     const it=PC.shop.find(x=>String(x.id)===btn.dataset.shop);
     if(it)pcRedeem(it);
+  });
+  // 分类筛选（事件委托到分类条）
+  const cats=pcEl('pcCats');
+  if(cats)cats.addEventListener('click',e=>{
+    const c=e.target.closest('[data-cat]');if(!c)return;
+    PC.activeCat=c.dataset.cat;pcRender();
+  });
+  // 任务中心：去完成
+  const taskGrid=pcEl('pcTaskGrid');
+  if(taskGrid)taskGrid.addEventListener('click',e=>{
+    const b=e.target.closest('[data-task]');if(!b)return;
+    const t=TASKS.find(x=>x.key===b.dataset.task);
+    if(t)pcGoTask(t);
+  });
+  // 规则弹窗
+  const mask=pcEl('pcRuleMask');
+  const open=pcEl('pcRuleBtn');
+  const close=pcEl('pcRuleClose');
+  if(open)open.addEventListener('click',()=>{if(mask)mask.style.display='flex';});
+  if(close)close.addEventListener('click',()=>{if(mask)mask.style.display='none';});
+  if(mask)mask.addEventListener('click',e=>{if(e.target===mask)mask.style.display='none';});
+  // 复制邀请码
+  const copy=pcEl('pcCopyCode');
+  if(copy)copy.addEventListener('click',()=>{
+    if(!PC.inviteCode)return;
+    const done=()=>pcToast('邀请码已复制');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(PC.inviteCode).then(done).catch(done);}
+    else{const ta=document.createElement('textarea');ta.value=PC.inviteCode;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}document.body.removeChild(ta);done();}
   });
 });
 </script>
