@@ -1537,6 +1537,10 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
         <label for="authPass2">确认新密码</label>
         <input type="password" id="authPass2" placeholder="再次输入新密码" autocomplete="new-password">
       </div>
+      <div class="auth-field" id="authInviteField" style="display:none;">
+        <label for="authInvite">邀请码（选填）</label>
+        <input type="text" id="authInvite" placeholder="好友的邀请码，没有可不填" autocomplete="off">
+      </div>
       <div class="auth-field" id="authCodeField" style="display:none;">
         <label for="authCode">邮箱验证码</label>
         <div style="display:flex;gap:8px;">
@@ -3639,12 +3643,11 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
     <div id="pcPane-invite" style="display:none">
       <div class="pc-card">
         <h4>🤝 邀请好友一起保研</h4>
-        <p class="pc-mute">邀请注册可获得积分奖励；好友开通 VIP / SVIP 时，你还可获得额外积分与 VIP 天数。该功能正在准备中，敬请期待。</p>
+        <p class="pc-mute">每成功邀请 1 位好友注册，你可获得 <b>100 积分</b>；奖励仅以积分形式发放，不赠送 VIP / SVIP。好友在注册页填写你的邀请码即可绑定关系。</p>
         <div class="pc-code-row">
           <div class="pc-code" id="pcInviteCode">——</div>
           <button type="button" class="pc-btn ghost" id="pcCopyCode" disabled>复制邀请码</button>
         </div>
-        <button type="button" class="pc-btn" disabled>即将上线</button>
       </div>
     </div>
   </div>
@@ -10133,6 +10136,8 @@ const authEmailField=document.getElementById('authEmailField');
 const authPassField=document.getElementById('authPassField');
 const authPass2Field=document.getElementById('authPass2Field');
 const authPass2=document.getElementById('authPass2');
+const authInviteField=document.getElementById('authInviteField');
+const authInvite=document.getElementById('authInvite');
 const forgotLink=document.getElementById('forgotLink');
 const authAlt=document.getElementById('authAlt');
 const backLogin=document.getElementById('backLogin');
@@ -10164,6 +10169,7 @@ function setMode(m){
   authEmailField.style.display='';
   authPassField.style.display=isForgot?'none':'';
   authPass2Field.style.display=isSetpwd?'':'none';
+  authInviteField.style.display=m==='register'?'':'none';
   authCodeField.style.display='none';
   forgotLink.style.display=(isForgot||isSetpwd)?'none':'';
   authAlt.style.display=(isForgot||isSetpwd)?'block':'none';
@@ -10256,7 +10262,9 @@ authForm.addEventListener('submit',async e=>{
     // 注册
     if(pass.length<6){msgErr('密码至少 6 位。');return;}
     try{
-      const {data,error}=await sbClient.auth.signUp({email,password:pass});
+      const invite=authInvite.value.trim();
+      try{localStorage.setItem('xk_invite_code',invite);}catch(_){}
+      const {data,error}=await sbClient.auth.signUp({email,password:pass,options:{data:{invite_code:invite}}});
       if(error){msgErr('注册失败：'+error.message);return;}
       if(data.session){currentUser=(data&&data.user)||null;enterApp(data.user&&data.user.email||email);return;}
       // 后台开启了邮件确认：无 session，提示去邮箱点确认链接后回来登录
@@ -11578,7 +11586,7 @@ document.addEventListener('keydown',e=>{
 </script>
 <script>
 /* ================= 积分中心（签到 / 商城 / 明细） ================= */
-const PC={points:0,streak:0,total:0,signedToday:false,lastSignAt:null,shop:[],logs:[],guest:false,inviteCode:'',activeCat:'all',tasksDone:{}};
+const PC={points:0,streak:0,total:0,signedToday:false,lastSignAt:null,shop:[],logs:[],guest:false,inviteCode:'',activeCat:'all',tasksDone:{},taskBusy:{}};
 // 任务定义：cat 对应扣减次数的板块；view/sub 为去完成跳转位置
 const TASKS=[
   {key:'profile',cat:null,view:'tools',sub:'profile',icon:'👤',title:'完善个人档案',points:5,desc:'填写背景、绩点、排名等信息，定位更精准'},
@@ -11587,7 +11595,8 @@ const TASKS=[
   {key:'resume',cat:'resume',view:'tools',sub:'iv_resume',icon:'📄',title:'深挖一次简历',points:5,desc:'梳理简历亮点与薄弱项优化建议'},
   {key:'ps',cat:'ps',view:'tools',sub:'ps',icon:'📝',title:'生成一份个人陈述',points:5,desc:'AI 辅助完成个人陈述初稿'},
   {key:'intro',cat:'intro',view:'tools',sub:'eng',icon:'🗣️',title:'生成一份自我介绍',points:5,desc:'一键生成面试自我介绍草稿'},
-  {key:'email',cat:'email',view:'tools',sub:'email',icon:'✉️',title:'写一封套磁邮件',points:5,desc:'生成给导师的套磁邮件初稿'}
+  {key:'email',cat:'email',view:'tools',sub:'email',icon:'✉️',title:'写一封套磁邮件',points:5,desc:'生成给导师的套磁邮件初稿'},
+  {key:'rec',cat:null,view:'tools',sub:'rec',icon:'🤝',title:'生成推荐信素材',points:5,desc:'整理推荐信要点与素材清单'}
 ];
 function pcTodayStr(){const d=new Date();return d.toISOString().slice(0,10);}
 function pcEl(id){return document.getElementById(id);}
@@ -11620,6 +11629,11 @@ async function pcLoad(){
     const pr=await sbClient.from('profiles').select('points,sign_streak,total_sign_days,last_sign_at,invite_code').eq('id',uid).single();
     const p=pr&&pr.data;
     if(p){PC.points=p.points||0;PC.streak=p.sign_streak||0;PC.total=p.total_sign_days||0;PC.lastSignAt=p.last_sign_at||null;PC.inviteCode=p.invite_code||'';}
+    // 老档案缺邀请码时按用户 ID 生成一个，保证可分享
+    if(!PC.inviteCode){
+      const code='XK'+uid.slice(0,6).toUpperCase();
+      try{await sbClient.from('profiles').update({invite_code:code}).eq('id',uid);PC.inviteCode=code;}catch(_){}
+    }
     const today=pcTodayStr();
     const sr=await sbClient.from('sign_log').select('sign_date').eq('user_id',uid).eq('sign_date',today);
     PC.signedToday=!!(sr.data&&sr.data.length);
@@ -11629,6 +11643,7 @@ async function pcLoad(){
     PC.logs=lg.data||[];
     const tl=await sbClient.from('points_log').select('remark').eq('user_id',uid).eq('reason','task');
     PC.tasksDone={};(tl.data||[]).forEach(r=>{if(r.remark)PC.tasksDone[r.remark]=true;});
+    await pcResolveInvite();
     pcRender();
   }catch(e){console.error('[积分] 加载失败：',e);}
 }
@@ -11703,17 +11718,44 @@ function pcRender(){
 
 async function pcTaskAward(t){
   if(PC.guest||!currentUser)return;
-  if(PC.tasksDone[t.key])return;
+  if(PC.tasksDone[t.key]||PC.taskBusy[t.key])return;
+  PC.taskBusy[t.key]=true;
   const uid=currentUser.id;
   try{
-    const {error}=await sbClient.from('profiles').update({points:PC.points+t.points}).eq('id',uid);
+    // 先查数据库，避免本地状态丢失导致重复加分
+    const ex=await sbClient.from('points_log').select('id').eq('user_id',uid).eq('reason','task').eq('remark',t.key).limit(1);
+    if(ex.data&&ex.data.length){PC.tasksDone[t.key]=true;pcRender();return;}
+    // 以云端积分为准累加，避免并发覆盖
+    const cur=await sbClient.from('profiles').select('points').eq('id',uid).single();
+    const base=(cur.data&&cur.data.points)||0;
+    const {error}=await sbClient.from('profiles').update({points:base+t.points}).eq('id',uid);
     if(error){console.error('[任务] 加分失败：',error.message);return;}
     await sbClient.from('points_log').insert({user_id:uid,change:t.points,reason:'task',remark:t.key});
-    PC.points+=t.points;PC.tasksDone[t.key]=true;
+    PC.points=base+t.points;PC.tasksDone[t.key]=true;
     pcRender();pcToast(`任务完成 +${t.points} 积分`);
   }catch(e){console.error('[任务] 失败：',e);}
+  finally{delete PC.taskBusy[t.key];}
 }
 function pcTaskAwardCat(cat){const t=TASKS.find(x=>x.cat===cat);if(t)pcTaskAward(t);}
+
+async function pcResolveInvite(){
+  let code='';try{code=localStorage.getItem('xk_invite_code')||'';}catch(_){}
+  if(!code||!currentUser)return;
+  const uid=currentUser.id;
+  try{
+    const ref=await sbClient.from('profiles').select('id,points').eq('invite_code',code).neq('id',uid).single();
+    if(ref.data){
+      const refId=ref.data.id;
+      const dup=await sbClient.from('points_log').select('id').eq('user_id',refId).eq('reason','invite').eq('remark',uid).limit(1);
+      if(!(dup.data&&dup.data.length)){
+        const base=ref.data.points||0;
+        await sbClient.from('profiles').update({points:base+100}).eq('id',refId);
+        await sbClient.from('points_log').insert({user_id:refId,change:100,reason:'invite',remark:uid});
+      }
+    }
+  }catch(e){console.error('[邀请] 处理失败：',e);}
+  finally{try{localStorage.removeItem('xk_invite_code');}catch(_){}}
+}
 function pcGoTask(t){
   if(PC.guest||!currentUser){pcToast('请先登录');return;}
   if(t.cat===null)pcTaskAward(t);
