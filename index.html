@@ -1228,6 +1228,7 @@ a.res-card{display:block;text-decoration:none;color:var(--ink);transition:border
 a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .res-card .rc-ico{font-size:26px;margin-bottom:12px;}
 .res-card h3{font-size:16.5px;margin-bottom:8px;}
+.res-tag-svip{display:inline-block;font-size:11px;color:#fff;background:#f97316;border-radius:6px;padding:1px 7px;margin-left:4px;vertical-align:middle;}
 .res-card p{color:var(--dim);font-size:13.5px;line-height:1.6;}
 .res-soon{display:inline-block;margin-top:auto;font-size:12.5px;color:var(--dim);border:1px dashed var(--line);border-radius:99px;padding:5px 12px;align-self:flex-start;}
 
@@ -1311,6 +1312,24 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .tu-lock p{color:var(--dim);font-size:13px;margin:0 0 10px;line-height:1.6;}
 .tu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
 .tu-empty{color:var(--dim);font-size:13.5px;padding:30px 0;text-align:center;}
+/* SVIP 门禁卡片 */
+.tu-gate{max-width:520px;margin:30px auto;background:var(--bg-soft);border:1px dashed var(--line);border-radius:18px;padding:36px 24px;text-align:center;}
+.tu-gate-ico{font-size:34px;margin-bottom:12px;}
+.tu-gate h3{font-size:17px;margin:0 0 10px;}
+.tu-gate p{color:var(--dim);font-size:13.5px;line-height:1.7;margin:0 0 18px;}
+/* 第一级：院校网格 */
+.tu-school-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.tu-school-card{display:flex;gap:14px;align-items:center;background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:border-color .15s,transform .15s;}
+.tu-school-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.tu-school-main{flex:1;min-width:0;}
+.tu-school-name{font-size:15px;font-weight:700;}
+.tu-school-meta{font-size:12.5px;color:var(--dim);margin-top:3px;}
+.tu-school-arrow{color:var(--dim);font-size:20px;flex:none;}
+.tu-back-link{background:none;border:none;color:var(--gold);font-size:13.5px;cursor:pointer;padding:0 0 12px;}
+.tu-back-link:hover{text-decoration:underline;}
+.tu-home-link{display:inline-flex;align-items:center;margin-left:6px;font-size:13px;text-decoration:none;}
+@media(max-width:760px){.tu-school-grid{grid-template-columns:repeat(2,1fr);gap:10px;}}
+@media(max-width:480px){.tu-school-grid{grid-template-columns:1fr;}}
 /* 导师库：校徽徽章 */
 .tu-badge{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--bg-card);border:1px solid var(--gold-soft);}
 .tu-badge img{width:38px;height:38px;object-fit:contain;}
@@ -3817,7 +3836,7 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
     <a class="res-card" href="#past" data-view="past"><div class="rc-ico">📝</div><h3>真题回忆</h3><p>20 余所食品院校夏令营 / 预推免的笔试面试高频题、面试形式与英语翻译考查，按学校与学院整理。</p><span class="res-soon">查看真题回忆 →</span></a>
     <a class="res-card" href="#proRes" data-view="tools" data-sub="pro_res"><div class="rc-ico">🔬</div><h3>科研实验</h3><p>食品专属科研面试题：色谱质谱与微生物分离、PCR、感官 / 质构评定、实验设计与数据处理、科研经历深挖。</p><span class="res-soon">进入专项训练 →</span></a>
     <a class="res-card" href="#mentor" data-view="mentor"><div class="rc-ico">🧑‍🏫</div><h3>意向导师库</h3><p>自行收藏想联系的目标导师，记录研究方向、招生偏好与联系方式；可跟踪套磁进度并一键生成套磁邮件，信息仅保存在本机。</p><span class="res-soon">查看意向导师 →</span></a>
-    <a class="res-card" href="#tutors" data-view="tutors"><div class="rc-ico">🗃️</div><h3>导师信息库</h3><p>食品院校导师名录：按院校与研究方向检索，查看职称、方向简介与难度参考；代表性成果、招生偏好与套磁建议为 VIP 内容。</p><span class="res-soon">浏览导师名录 →</span></a>
+    <a class="res-card" href="#tutors" data-view="tutors"><div class="rc-ico">🗃️</div><h3>导师信息库 <span class="res-tag-svip">SVIP 专属</span></h3><p>按院校查看食品专业导师名录：研究方向、职称、学生口碑调研与官方主页链接，SVIP 全程班专属。</p><span class="res-soon">进入导师名录 →</span></a>
     <a class="res-card" href="#forum" data-view="forum"><div class="rc-ico">💬</div><h3>保研问答互助</h3><p>院校投递、面试经验、文书技巧等互助交流；VIP / SVIP 可发帖回复，普通同学可浏览。</p><span class="res-soon">进入问答 →</span></a>
     <a class="res-card" href="#grad" data-view="grad"><div class="rc-ico">🎓</div><h3>研究生就读细则</h3><p>各食品院校学制、学费、奖助学金、学业津贴、毕业要求与读博机会，判断读这个学院值不值得。</p><span class="res-soon">查看细则 →</span></a>
   </div>
@@ -3897,20 +3916,29 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
   <div id="mentorGrid" class="campus-grid"></div>
 </section>
 
-<!-- ======= 导师信息库 · 云端导师名录 ======= -->
+<!-- ======= 导师信息库 · 云端导师名录（SVIP 专属） ======= -->
 <section id="tutors" data-view="tutors" class="wrap fade">
   <div class="campus-head">
     <a class="campus-back" href="#resources" data-view="resources">← 返回学习资源</a>
     <span class="sec-tag">Supervisor Directory</span>
     <h2 class="sec-title">导师信息库 · 食品院校导师名录</h2>
-    <p class="sec-sub">收录食品院校导师的研究方向、职称与难度参考；基础信息免费浏览，代表性成果、招生偏好、联系方式备注与套磁建议为 VIP / SVIP 内容。导师信息以院校官网为准，联系前请自行核对最新动态。</p>
+    <p class="sec-sub">SVIP 全程班专属：按院校查看导师的研究方向、职称、学生口碑调研与官方主页链接；导师信息以院校官网为准，联系前请自行核对最新动态。</p>
   </div>
-  <div class="campus-filters">
-    <select id="tuSchool"><option value="">院校：全部</option></select>
-    <select id="tuDir"><option value="">研究方向：全部</option></select>
-    <select id="tuDiff"><option value="">难度：全部</option><option>热门</option><option>推荐</option><option>强烈推荐</option><option>适中</option><option>保底</option><option>慎选</option></select>
+  <div id="tuGate" class="tu-gate" style="display:none;">
+    <div class="tu-gate-ico">🔒</div>
+    <h3>导师信息库为 SVIP 全程班专属</h3>
+    <p>本板块收录院校导师名录、口碑调研与主页链接，仅对 SVIP 全程班学员开放；VIP 年卡与普通用户暂不可查看。</p>
+    <button type="button" class="btn btn-gold" data-vip-gate>🔓 了解 SVIP 全程班</button>
   </div>
-  <div id="tuList" class="tu-list"></div>
+  <div id="tuSchoolGrid" class="tu-school-grid"></div>
+  <div id="tuListWrap" style="display:none;">
+    <button type="button" class="tu-back-link" id="tuBack">← 返回院校列表</button>
+    <div class="campus-filters">
+      <select id="tuDir"><option value="">研究方向：全部</option></select>
+      <select id="tuDiff"><option value="">难度：全部</option><option>热门</option><option>推荐</option><option>强烈推荐</option><option>适中</option><option>保底</option><option>慎选</option></select>
+    </div>
+    <div id="tuList" class="tu-list"></div>
+  </div>
 </section>
 <section id="forum" data-view="forum" class="wrap fade">
   <div class="campus-head">
@@ -12520,7 +12548,7 @@ document.addEventListener('DOMContentLoaded',function(){
 </script>
 <script>
 /* ===== 导师信息库 · 云端导师名录 ===== */
-const TU={all:[],openId:null};
+const TU={all:[],openId:null,view:'school',curSchool:''};
 const TU_LOGO={
   "浙江大学":"data:image/jpeg;base64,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",
   "中国农业大学":"data:image/jpeg;base64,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",
@@ -12540,11 +12568,14 @@ const TU_SHORT={
   "上海交通大学": "上交"
 };
 
-const tuSchoolSel=document.getElementById('tuSchool');
+const tuGate=document.getElementById('tuGate');
+const tuSchoolGrid=document.getElementById('tuSchoolGrid');
+const tuListWrap=document.getElementById('tuListWrap');
+const tuBack=document.getElementById('tuBack');
 const tuDirSel=document.getElementById('tuDir');
 const tuDiffSel=document.getElementById('tuDiff');
 const tuList=document.getElementById('tuList');
-function tuVipUnlock(){return currentTier()==='vip'||currentTier()==='svip';}
+function tuIsSvip(){return currentTier()==='svip';}
 function tuDiffClass(t){
   if(t==='热门')return 'hot';
   if(t==='推荐'||t==='强烈推荐')return 'rec';
@@ -12558,49 +12589,98 @@ function tuBadgeHtml(school){
   const short=TU_SHORT[s]||(s?s.slice(0,1):'校');
   return `<div class="tu-badge mono" style="background:linear-gradient(135deg,#165dff,#4d8bff)">${escHtml(short)}</div>`;
 }
+function tuShowGate(){
+  if(tuGate)tuGate.style.display='';
+  if(tuSchoolGrid)tuSchoolGrid.style.display='none';
+  if(tuListWrap)tuListWrap.style.display='none';
+}
+function tuHideGate(){
+  if(tuGate)tuGate.style.display='none';
+  if(tuSchoolGrid)tuSchoolGrid.style.display='';
+}
 async function loadTutors(){
+  if(!tuIsSvip()){tuShowGate();return;}
   if(!tuList)return;
-  if(!sbReady||!currentUser){tuList.innerHTML='<div class="tu-empty">请先登录后浏览导师信息库。</div>';return;}
-  tuList.innerHTML='<div class="tu-empty">导师名录加载中…</div>';
+  if(!sbReady||!currentUser){tuSchoolGrid.innerHTML='<div class="tu-empty">请先登录后浏览导师信息库。</div>';return;}
+  tuSchoolGrid.innerHTML='<div class="tu-empty">导师名录加载中…</div>';
   try{
     const {data,error}=await sbClient.from('supervisors').select('*').order('school_name',{ascending:true});
     if(error)throw error;
     TU.all=data||[];
+    TU.view='school';TU.curSchool='';TU.openId=null;
     tuFillFilters();
-    tuRender();
-  }catch(e){console.error('[导师库] 加载失败：',e);tuList.innerHTML='<div class="tu-empty">导师名录加载失败，请稍后重试。</div>';}
+    tuRenderSchool();
+  }catch(e){console.error('[导师库] 加载失败：',e);tuSchoolGrid.innerHTML='<div class="tu-empty">导师名录加载失败，请稍后重试。</div>';}
 }
 function tuFillFilters(){
-  const schools=[...new Set(TU.all.map(t=>t.school_name).filter(Boolean))].sort();
-  const dirs=[...new Set(TU.all.flatMap(t=>t.research_directions||[]).filter(Boolean))].sort();
-  if(tuSchoolSel)tuSchoolSel.innerHTML='<option value="">院校：全部</option>'+schools.map(s=>`<option>${escHtml(s)}</option>`).join('');
+  const dirs=[...new Set(TU.all.flatMap(t=>(t.research_directions||[]).filter(Boolean)))].sort();
   if(tuDirSel)tuDirSel.innerHTML='<option value="">研究方向：全部</option>'+dirs.map(d=>`<option>${escHtml(d)}</option>`).join('');
 }
-function tuFiltered(){
-  const sc=tuSchoolSel?tuSchoolSel.value:'';
+function tuGroups(){
+  const map=new Map();
+  TU.all.forEach(t=>{
+    const k=t.school_name||'其他';
+    if(!map.has(k))map.set(k,[]);
+    map.get(k).push(t);
+  });
+  return [...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],'zh'));
+}
+function tuRenderSchool(){
+  tuHideGate();
+  if(tuListWrap)tuListWrap.style.display='none';
+  if(!tuSchoolGrid)return;
+  const groups=tuGroups();
+  if(!groups.length){tuSchoolGrid.innerHTML='<div class="tu-empty">导师名录待补充。</div>';return;}
+  tuSchoolGrid.innerHTML=groups.map(([school,list])=>{
+    const dirs=[...new Set(list.flatMap(t=>(t.research_directions||[]).filter(Boolean)))].slice(0,3);
+    const dirTags=dirs.map(d=>`<span class="tu-dir-tag">${escHtml(d)}</span>`).join('');
+    return `<div class="tu-school-card" data-tu-school="${escHtml(school)}">
+      ${tuBadgeHtml(school)}
+      <div class="tu-school-main">
+        <div class="tu-school-name">${escHtml(school)}</div>
+        <div class="tu-school-meta">${list.length} 位导师</div>
+        <div class="tu-tags">${dirTags}</div>
+      </div>
+      <div class="tu-school-arrow">›</div>
+    </div>`;
+  }).join('');
+}
+function tuEnterSchool(school){
+  TU.curSchool=school;TU.view='list';TU.openId=null;
+  if(tuSchoolGrid)tuSchoolGrid.style.display='none';
+  if(tuListWrap)tuListWrap.style.display='';
+  tuRenderList();
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function tuBackSchool(){
+  TU.view='school';TU.curSchool='';TU.openId=null;
+  tuRenderSchool();
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function tuFilteredList(){
   const dr=tuDirSel?tuDirSel.value:'';
   const diff=tuDiffSel?tuDiffSel.value:'';
   return TU.all.filter(t=>{
-    if(sc&&t.school_name!==sc)return false;
+    if((t.school_name||'')!==TU.curSchool)return false;
     if(dr&&!(t.research_directions||[]).includes(dr))return false;
     if(diff&&t.difficulty_tag!==diff)return false;
     return true;
   });
 }
-function tuRender(){
+function tuRenderList(){
   if(!tuList)return;
-  const rows=tuFiltered();
-  if(!rows.length){tuList.innerHTML='<div class="tu-empty">暂无符合条件的导师，可调整筛选条件。</div>';return;}
-  const vip=tuVipUnlock();
+  const rows=tuFilteredList();
+  if(!rows.length){tuList.innerHTML='<div class="tu-empty">该校暂无符合条件的导师。</div>';return;}
   tuList.innerHTML=rows.map(t=>{
     const dirs=(t.research_directions||[]).map(d=>`<span class="tu-dir-tag">${escHtml(d)}</span>`).join('');
     const diff=t.difficulty_tag?`<span class="tu-diff ${tuDiffClass(t.difficulty_tag)}">${escHtml(t.difficulty_tag)}</span>`:'';
     const open=TU.openId===t.id;
+    const homeLink=t.official_url?`<a class="tu-home-link" href="${escHtml(t.official_url)}" target="_blank" rel="noopener noreferrer" title="查看导师官方主页">🔗</a>`:'';
     const head=`<div class="tu-card-head" data-tu-open="${t.id}">
       ${tuBadgeHtml(t.school_name)}
       <div class="tu-head-main">
-        <div class="tu-name">${escHtml(t.name)} <span style="font-weight:400;font-size:13px;color:var(--dim);">· ${escHtml(t.title||'')}</span></div>
-        <div class="tu-sub">${escHtml(t.school_name||'')} · ${escHtml(t.college||'')}</div>
+        <div class="tu-name">${escHtml(t.name)} <span style="font-weight:400;font-size:13px;color:var(--dim);">· ${escHtml(t.title||'')}</span> ${homeLink}</div>
+        <div class="tu-sub">${escHtml(t.college||'')}</div>
         <div class="tu-tags">${dirs}${diff}</div>
       </div>
       <div style="color:var(--dim);font-size:13px;">${open?'收起 ▲':'展开 ▼'}</div>
@@ -12609,20 +12689,15 @@ function tuRender(){
     if(open){
       const summary=t.research_summary?`<div><div class="tu-field-label">研究方向简介</div><div class="tu-field-body">${escHtml(t.research_summary)}</div></div>`:'';
       const review=t.student_review?`<div class="tu-review"><div class="tu-review-label">💬 学生口碑调研</div><div class="tu-review-body">${escHtml(t.student_review)}</div><div class="tu-review-note">信息来源于学生调研，仅供参考，请以导师本人实际情况为准。</div></div>`:'';
-      let vipBody;
-      if(vip){
-        vipBody=[
-          t.representative_works?`<div><div class="tu-field-label">代表性成果</div><div class="tu-field-body">${escHtml(t.representative_works)}</div></div>`:'',
-          t.admission_preference?`<div><div class="tu-field-label">招生偏好</div><div class="tu-field-body">${escHtml(t.admission_preference)}</div></div>`:'',
-          t.contact_note?`<div><div class="tu-field-label">联系方式备注</div><div class="tu-field-body">${escHtml(t.contact_note)}</div></div>`:'',
-          t.application_tip?`<div><div class="tu-field-label">套磁建议</div><div class="tu-field-body">${escHtml(t.application_tip)}</div></div>`:''
-        ].join('');
-        if(!vipBody)vipBody='<div class="tu-field-body" style="color:var(--dim)">该导师的进阶信息待补充。</div>';
-      }else{
-        vipBody=`<div class="tu-lock"><p>代表性成果、招生偏好、联系方式与套磁建议为 VIP / SVIP 内容。</p><button type="button" class="btn btn-gold" data-vip-gate>🔓 开通会员查看</button></div>`;
-      }
+      const adv=[
+        t.representative_works?`<div><div class="tu-field-label">代表性成果</div><div class="tu-field-body">${escHtml(t.representative_works)}</div></div>`:'',
+        t.admission_preference?`<div><div class="tu-field-label">招生偏好</div><div class="tu-field-body">${escHtml(t.admission_preference)}</div></div>`:'',
+        t.contact_note?`<div><div class="tu-field-label">联系方式备注</div><div class="tu-field-body">${escHtml(t.contact_note)}</div></div>`:'',
+        t.application_tip?`<div><div class="tu-field-label">套磁建议</div><div class="tu-field-body">${escHtml(t.application_tip)}</div></div>`:''
+      ].join('');
+      const advBody=adv||'<div class="tu-field-body" style="color:var(--dim)">该导师的进阶信息待补充。</div>';
       const homeBtn=t.official_url?`<a class="tu-home-btn" href="${escHtml(t.official_url)}" target="_blank" rel="noopener noreferrer">🔗 查看导师官方主页</a>`:'';
-      detail=`<div class="tu-detail">${summary}${review}${vipBody}<div class="tu-actions"><button type="button" class="btn btn-ghost" data-tu-mail="${t.id}">✉️ 生成定制套磁信</button>${homeBtn}</div></div>`;
+      detail=`<div class="tu-detail">${summary}${review}${advBody}<div class="tu-actions"><button type="button" class="btn btn-ghost" data-tu-mail="${t.id}">✉️ 生成定制套磁信</button>${homeBtn}</div></div>`;
     }
     return `<div class="tu-card">${head}${detail}</div>`;
   }).join('');
@@ -12635,17 +12710,25 @@ function tuMail(t){
   setEm('em_tdir',(t.research_directions||[]).join('、')||(t.research_summary||''));
   if(typeof renderEmail==='function')renderEmail();
 }
+if(tuSchoolGrid){
+  tuSchoolGrid.addEventListener('click',e=>{
+    const sc=e.target.closest('[data-tu-school]');
+    if(sc){tuEnterSchool(sc.dataset.tuSchool);return;}
+  });
+}
 if(tuList){
   tuList.addEventListener('click',e=>{
     const open=e.target.closest('[data-tu-open]');
-    if(open){TU.openId=TU.openId===open.dataset.tuOpen?null:open.dataset.tuOpen;tuRender();return;}
+    if(open){TU.openId=TU.openId===open.dataset.tuOpen?null:open.dataset.tuOpen;tuRenderList();return;}
     const mail=e.target.closest('[data-tu-mail]');
     if(mail){const t=TU.all.find(x=>String(x.id)===String(mail.dataset.tuMail));if(t)tuMail(t);return;}
     const gate=e.target.closest('[data-vip-gate]');
     if(gate){e.preventDefault();showView('vip');}
   });
 }
-[tuSchoolSel,tuDirSel,tuDiffSel].forEach(s=>{if(s)s.addEventListener('change',tuRender);});
+if(tuBack)tuBack.addEventListener('click',tuBackSchool);
+[tuDirSel,tuDiffSel].forEach(s=>{if(s)s.addEventListener('change',tuRenderList);});
+
 
 /* ===== 保研问答互助 ===== */
 const FRM={cat:'全部',posts:[],replies:[],current:null,authors:{},chipsBuilt:false};
