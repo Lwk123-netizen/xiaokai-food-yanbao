@@ -93,7 +93,7 @@
 .frm-post:hover{border-color:var(--gold);}
 .frm-post-title{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
 .frm-post-meta{color:var(--dim);font-size:12.5px;margin:8px 0;}
-.frm-post-excerpt{color:var(--dim);font-size:13.5px;line-height:1.7;}
+.frm-post-excerpt{color:var(--dim);font-size:13.5px;line-height:1.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
 .frm-badge{font-size:11px;color:#fff;border-radius:999px;padding:2px 9px;font-weight:700;}
 .frm-badge.top{background:#f97316;}
 .frm-badge.essence{background:#16a34a;}
@@ -1585,8 +1585,22 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
         <a href="#" id="backLogin">← 返回登录</a>
       </div>
       <a href="#" class="auth-forgot" id="forgotLink">忘记密码？</a>
+      <a href="#" class="auth-forgot" id="resendLink" style="display:none;margin-left:12px;">重发确认邮件</a>
     </form>
     <div class="auth-note" id="authNote">本地演示版：账号与密码仅保存在当前浏览器，不跨设备同步，请勿使用重要密码。</div>
+  </div>
+</div>
+
+<!-- ======= 首次登录取昵称弹层 ======= -->
+<div id="nickMask" class="frm-modal-mask" style="display:none">
+  <div class="frm-modal">
+    <h4>取一个你的昵称</h4>
+    <p class="frm-mute" style="margin-bottom:12px">昵称会显示在问答互助、帖子和回复里；之后也可在「设置」里修改。</p>
+    <div class="field"><label>昵称（16 字以内）</label><input id="nickInput" maxlength="16" autocomplete="off" placeholder="例如：小凯的食品保研搭子"></div>
+    <div class="frm-modal-actions">
+      <button type="button" class="btn btn-ghost" id="nickLater">稍后再说</button>
+      <button type="button" class="btn btn-gold" id="nickSave">保存昵称</button>
+    </div>
   </div>
 </div>
 
@@ -3152,6 +3166,12 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
     <div class="guard-panel">
       <h3 class="em-h">账号信息</h3>
       <div class="set-row"><span>登录邮箱</span><b id="setEmail">—</b></div>
+      <div class="set-row"><span>我的昵称</span>
+        <div style="display:flex;gap:8px;align-items:center;flex:1;max-width:320px;">
+          <input id="setNickname" maxlength="16" placeholder="取一个喜欢的名字（16字内）" autocomplete="off" style="flex:1;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 12px;font-size:14px;font-family:inherit;">
+          <button type="button" class="btn btn-ghost" id="setNickSave" style="white-space:nowrap;">保存</button>
+        </div>
+      </div>
       <div class="set-row"><span>当前身份</span><b id="setRole">普通用户</b></div>
       <button type="button" class="btn btn-ghost" id="setLogout" style="margin-top:14px;">退出登录</button>
       <button type="button" class="btn btn-ghost" id="setGuide" style="margin-top:10px;">📖 重新查看新手引导</button>
@@ -10203,6 +10223,7 @@ const authPass2=document.getElementById('authPass2');
 const authInviteField=document.getElementById('authInviteField');
 const authInvite=document.getElementById('authInvite');
 const forgotLink=document.getElementById('forgotLink');
+const resendLink=document.getElementById('resendLink');
 const authAlt=document.getElementById('authAlt');
 const backLogin=document.getElementById('backLogin');
 
@@ -10236,6 +10257,7 @@ function setMode(m){
   authInviteField.style.display=m==='register'?'':'none';
   authCodeField.style.display='none';
   forgotLink.style.display=(isForgot||isSetpwd)?'none':'';
+  resendLink.style.display=(m==='login')?'':'none';
   authAlt.style.display=(isForgot||isSetpwd)?'block':'none';
   authSubmit.textContent=m==='login'?'登录':m==='register'?'注册':m==='forgot'?'发送重置链接':'保存新密码';
   authMsg.className='';authMsg.textContent='';
@@ -10244,9 +10266,36 @@ tabLogin.addEventListener('click',()=>setMode('login'));
 tabRegister.addEventListener('click',()=>setMode('register'));
 forgotLink.addEventListener('click',e=>{e.preventDefault();setMode('forgot');});
 backLogin.addEventListener('click',e=>{e.preventDefault();setMode('login');});
+resendLink.addEventListener('click',async e=>{
+  e.preventDefault();
+  const em=authEmail.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msgErr('请先输入需要确认的邮箱。');return;}
+  if(!sbReady){msgErr('当前为演示模式，无法发送邮件。');return;}
+  try{
+    const {error}=await sbClient.auth.resend({type:'signup',email:em,options:{emailRedirectTo:confirmRedirect()}});
+    if(error){msgErr('发送失败：'+error.message);return;}
+    msgOk('确认邮件已重发，请查收并点击链接后再登录。');
+  }catch(ex){msgErr('发送失败：'+(ex.message||ex));}
+});
 
 function msgErr(t){authMsg.className='err';authMsg.textContent=t;}
 function msgOk(t){authMsg.className='ok';authMsg.textContent=t;}
+// 邮箱是否已点击确认链接（Supabase 写入 email_confirmed_at）
+function emailConfirmed(u){
+  u=u||currentUser;
+  if(!u)return false;
+  if(u.email_confirmed_at)return true;
+  const am=u.app_metadata||{}, um=u.user_metadata||{};
+  return am.email_verified===true||um.email_verified===true;
+}
+// 确认链接 / 重置链接点击后跳回本站地址
+function confirmRedirect(){return location.origin+location.pathname;}
+// 未确认邮箱：登出并停留在登录页
+async function forceSignOutUnconfirmed(){
+  try{await sbClient.auth.signOut();}catch(_){}
+  currentUser=null;currentEmail='';profile=null;
+  navUser.style.display='none';authMask.style.display='flex';
+}
 function getUsers(){try{return JSON.parse(localStorage.getItem('xk_users')||'{}');}catch(_){return {};}}
 function enterApp(email){
   // 真实登录时清掉本地演示身份/次数缓存，避免覆盖云端档案
@@ -10276,6 +10325,9 @@ if(sbReady){
   try{
     sbClient.auth.onAuthStateChange((event,session)=>{
       currentUser=(session&&session.user)||null;
+      if((event==='SIGNED_IN'||event==='INITIAL_SESSION')&&currentUser&&!emailConfirmed(currentUser)){
+        forceSignOutUnconfirmed();return;
+      }
       if(event==='PASSWORD_RECOVERY'&&session){setMode('setpwd');authMask.style.display='flex';}
     });
     if(/type=recovery|access_token=/.test(location.hash)&&currentUser){setMode('setpwd');}
@@ -10319,6 +10371,11 @@ authForm.addEventListener('submit',async e=>{
         const {data,error}=await sbClient.auth.signInWithPassword({email,password:pass});
         if(error){msgErr('登录失败：'+error.message);return;}
         currentUser=(data&&data.user)||null;
+        if(!emailConfirmed(currentUser)){
+          await forceSignOutUnconfirmed();
+          msgErr('邮箱尚未确认，请先点击确认邮件中的链接；未收到可点「重发确认邮件」。');
+          setMode('login');return;
+        }
         const u=(currentUser||{});
         enterApp(u.email||email);return;
       }catch(e){msgErr('登录失败：'+(e.message||e));return;}
@@ -10328,9 +10385,17 @@ authForm.addEventListener('submit',async e=>{
     try{
       const invite=authInvite.value.trim();
       try{localStorage.setItem('xk_invite_code',invite);}catch(_){}
-      const {data,error}=await sbClient.auth.signUp({email,password:pass,options:{data:{invite_code:invite}}});
+      const {data,error}=await sbClient.auth.signUp({email,password:pass,options:{data:{invite_code:invite},emailRedirectTo:confirmRedirect()}});
       if(error){msgErr('注册失败：'+error.message);return;}
-      if(data.session){currentUser=(data&&data.user)||null;enterApp(data.user&&data.user.email||email);return;}
+      if(data.session){
+        currentUser=(data&&data.user)||null;
+        if(!emailConfirmed(currentUser)){
+          await forceSignOutUnconfirmed();
+          msgOk('注册成功！请前往邮箱查收确认邮件，点击链接后回来登录。');
+          setMode('login');return;
+        }
+        enterApp(data.user&&data.user.email||email);return;
+      }
       // 后台开启了邮件确认：无 session，提示去邮箱点确认链接后回来登录
       msgOk('注册成功！请前往邮箱查收确认邮件，点击链接后回来登录。');
       setMode('login');return;
@@ -10389,10 +10454,59 @@ async function loadProfile(){
   refreshDemoToggle();
   renderSettings();refreshVipTag();refreshVipLocks();
   pcLoad();
+  refreshNavName();
+  maybePromptNickname();
 }
+
+/* ===== 昵称（个人资料 + 论坛显示名） ===== */
+let _nickPrompted=false;
+function refreshNavName(){
+  const nick=profile&&profile.nickname?String(profile.nickname).trim():'';
+  if(!navEmail)return;
+  navEmail.textContent=nick||currentEmail;
+  navEmail.title=nick?(currentEmail||''):(currentEmail||'');
+}
+async function saveNickname(name){
+  name=(name||'').trim();
+  if(!name){pcToast('昵称不能为空');return false;}
+  if(name.length>16){pcToast('昵称 16 字以内');return false;}
+  if(!sbReady||!currentUser){pcToast('请先登录');return false;}
+  try{
+    const {error}=await sbClient.from('profiles').update({nickname:name}).eq('id',currentUser.id);
+    if(error){pcToast('保存失败：'+error.message);return false;}
+    if(profile)profile.nickname=name;
+    pcToast('昵称已保存');
+    refreshNavName();
+    renderSettings();refreshVipTag();
+    return true;
+  }catch(e){pcToast('保存失败，请稍后重试');return false;}
+}
+function maybePromptNickname(){
+  if(_nickPrompted||!sbReady||!currentUser)return;
+  if(profile&&profile.nickname&&String(profile.nickname).trim())return;
+  _nickPrompted=true;
+  const mask=document.getElementById('nickMask');const inp=document.getElementById('nickInput');
+  if(!mask||!inp)return;
+  inp.value='';mask.style.display='flex';
+}
+(function(){
+  const ns=document.getElementById('nickSave');
+  if(ns)ns.addEventListener('click',async()=>{
+    const ok=await saveNickname(document.getElementById('nickInput').value);
+    if(ok)document.getElementById('nickMask').style.display='none';
+  });
+  const nl=document.getElementById('nickLater');
+  if(nl)nl.addEventListener('click',()=>{document.getElementById('nickMask').style.display='none';});
+  const sn=document.getElementById('setNickSave');
+  if(sn)sn.addEventListener('click',async()=>{
+    const ok=await saveNickname(document.getElementById('setNickname').value);
+    if(ok){const i=document.getElementById('setNickname');if(i)i.value=profile.nickname;}
+  });
+})();
 function renderSettings(){
   const el=id=>document.getElementById(id);
   if(el('setEmail'))el('setEmail').textContent=currentEmail||'—';
+  const nickEl=el('setNickname');if(nickEl)nickEl.value=profile&&profile.nickname?String(profile.nickname):'';
   const tier=currentTier();
   const tierLabel=TIER_LABEL[tier];
   if(el('setRole'))el('setRole').textContent=tierLabel;
@@ -11229,6 +11343,11 @@ if(recSave)recSave.addEventListener('click',()=>{saveDraft(TOOL_DRAFTS.rec);cons
       if(data&&data.session&&data.session.user){
         currentUser=data.session.user;
         if(isRecovery){setMode('setpwd');authMask.style.display='flex';showView('home');return;}
+        if(!emailConfirmed(currentUser)){
+          await forceSignOutUnconfirmed();
+          msgErr('邮箱尚未确认，请先点击确认邮件中的链接；未收到可点「重发确认邮件」。');
+          authMask.style.display='flex';showView('home');return;
+        }
         enterApp(data.session.user.email||'');return;
       }
     }catch(_){}
@@ -11932,14 +12051,36 @@ const FRM={cat:'全部',posts:[],replies:[],current:null,authors:{},chipsBuilt:f
 const FRM_CATS=['全部','院校投递','面试经验','文书技巧','其他'];
 const FRM_MAX_POST=3, FRM_MAX_REPLY=10;
 function frmEl(id){return document.getElementById(id);}
-function frmCanPost(){return currentTier()==='vip'||currentTier()==='svip';}
+function frmCanPost(){return emailConfirmed()&&(currentTier()==='vip'||currentTier()==='svip');}
 function frmIsAdmin(){return !!(currentEmail&&ADMIN_EMAILS.includes(currentEmail));}
 function frmMaskName(email){
-  if(!email)return '匿名同学';
+  if(!email)return '';
   const at=email.indexOf('@');
   const head=at>0?email.slice(0,at):email;
   const mask=head.length<=2?head:head.slice(0,2)+'***';
   return at>0?mask+'@'+email.slice(at+1):mask;
+}
+// 发帖/回复时落库的作者名（优先个人昵称，不依赖读取他人档案）
+function frmMyAuthorName(){
+  const n=profile&&profile.nickname?String(profile.nickname).trim():'';
+  return n||frmMaskName(currentEmail)||'保研同学';
+}
+// 作者显示：帖子自带 author_name → 对方档案昵称 → 脱敏邮箱 → 兜底
+function frmAuthorOf(id,stored){
+  if(stored&&String(stored).trim())return stored;
+  const a=FRM.authors[id];
+  if(a&&a.nickname&&String(a.nickname).trim())return a.nickname;
+  const m=frmMaskName(a&&a.email);
+  return m||'保研同学';
+}
+// 列表/详情精简时间：当年显示 MM-DD HH:mm，跨年年显示 YYYY-MM-DD
+function frmFmtDate(ts){
+  if(!ts)return '';
+  const d=new Date(ts);if(isNaN(d.getTime()))return '';
+  const p=n=>String(n).padStart(2,'0');
+  const now=new Date();
+  const md=`${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  return d.getFullYear()===now.getFullYear()?md:`${d.getFullYear()}-${md}`;
 }
 function frmTodayStart(){const d=new Date();d.setHours(0,0,0,0);return d.toISOString();}
 
@@ -11947,8 +12088,8 @@ async function frmAuthorMap(ids){
   const set=[...new Set((ids||[]).filter(Boolean))];
   if(!set.length)return {};
   try{
-    const r=await sbClient.from('profiles').select('id,email').in('id',set);
-    const map={};(r.data||[]).forEach(p=>{map[p.id]=p.email||'';});
+    const r=await sbClient.from('profiles').select('id,email,nickname').in('id',set);
+    const map={};(r.data||[]).forEach(p=>{map[p.id]={email:p.email||'',nickname:p.nickname||''};});
     return map;
   }catch(_){return {};}
 }
@@ -11994,12 +12135,12 @@ function frmRenderList(){
     list.innerHTML='<div class="frm-mute" style="padding:24px">该分类下暂无提问，欢迎成为第一个分享经验的同学。</div>';return;
   }
   list.innerHTML=FRM.posts.map(p=>{
-    const author=frmMaskName(FRM.authors[p.author_id]||'');
-    const excerpt=escHtml((p.content||'').replace(/\s+/g,' ').slice(0,90));
+    const author=frmAuthorOf(p.author_id,p.author_name);
+    const excerpt=escHtml((p.content||'').replace(/\s+/g,' ').slice(0,120));
     const badges=(p.is_top?'<span class="frm-badge top">顶</span>':'')+(p.is_essence?'<span class="frm-badge essence">精</span>':'');
     return `<div class="frm-post" data-pid="${p.id}">
       <div class="frm-post-title">${badges}${escHtml(p.title)}</div>
-      <div class="frm-post-meta"><span class="frm-tag">${escHtml(p.category)}</span> · ${author} · ${pcFmtDate(p.created_at)} · 回复 ${p.reply_count||0} · 浏览 ${p.view_count||0}</div>
+      <div class="frm-post-meta"><span class="frm-tag">${escHtml(p.category)}</span> · ${escHtml(author)} · ${frmFmtDate(p.created_at)} · 回复 ${p.reply_count||0} · 浏览 ${p.view_count||0}</div>
       <div class="frm-post-excerpt">${excerpt}</div>
     </div>`;
   }).join('');
@@ -12017,6 +12158,8 @@ async function frmOpenPost(pid){
   list.style.display='none';detail.style.display='';
   detail.innerHTML='<div class="frm-mute" style="padding:24px">加载中…</div>';
   try{
+    // 浏览量自增（数据库 RPC，只 +1 不动其他字段）
+    try{await sbClient.rpc('bump_view',{pid:pid});p.view_count=(p.view_count||0)+1;}catch(_){}
     const rr=await sbClient.from('forum_replies').select('*').eq('post_id',pid).order('created_at',{ascending:true});
     FRM.replies=rr.data||[];
     const ids=[p.author_id,...FRM.replies.map(r=>r.author_id)];
@@ -12028,17 +12171,17 @@ async function frmOpenPost(pid){
 function frmRenderDetail(){
   const p=FRM.current;if(!p)return;
   const detail=frmEl('frmDetail');
-  const author=frmMaskName(FRM.authors[p.author_id]||'');
+  const author=frmAuthorOf(p.author_id,p.author_name);
   const mine=currentUser&&p.author_id===currentUser.id;
   const canDel=frmIsAdmin()||mine;
   const badges=(p.is_top?'<span class="frm-badge top">顶</span>':'')+(p.is_essence?'<span class="frm-badge essence">精</span>':'');
 
   const replies=FRM.replies.map((r,i)=>{
-    const rauthor=frmMaskName(FRM.authors[r.author_id]||'');
+    const rauthor=frmAuthorOf(r.author_id,r.author_name);
     const rmine=currentUser&&r.author_id===currentUser.id;
     const rdel=frmIsAdmin()||rmine;
     return `<div class="frm-reply">
-      <div class="frm-reply-meta">${i+1} 楼 · ${rauthor} · ${pcFmtDate(r.created_at)} ${rdel?`<button type="button" class="btn btn-ghost" data-rdel="${r.id}" style="padding:3px 10px;font-size:12px;margin-left:8px">删除</button>`:''}</div>
+      <div class="frm-reply-meta">${i+1} 楼 · ${escHtml(rauthor)} · ${frmFmtDate(r.created_at)} ${rdel?`<button type="button" class="btn btn-ghost" data-rdel="${r.id}" style="padding:3px 10px;font-size:12px;margin-left:8px">删除</button>`:''}</div>
       <div class="frm-reply-content">${escHtml(r.content)}</div>
     </div>`;
   }).join('');
@@ -12054,7 +12197,7 @@ function frmRenderDetail(){
     <a class="campus-back" href="#forum" data-view="forum">← 返回问答列表</a>
     <div style="margin-top:12px">
       <div class="frm-post-title">${badges}${escHtml(p.title)}</div>
-      <div class="frm-post-meta"><span class="frm-tag">${escHtml(p.category)}</span> · ${author} · ${pcFmtDate(p.created_at)} · 浏览 ${p.view_count||0} ${canDel?`<button type="button" class="btn btn-ghost" data-pdel="${p.id}" style="padding:3px 10px;font-size:12px;margin-left:8px">删除帖子</button>`:''}</div>
+      <div class="frm-post-meta"><span class="frm-tag">${escHtml(p.category)}</span> · ${escHtml(author)} · ${frmFmtDate(p.created_at)} · 浏览 ${p.view_count||0} ${canDel?`<button type="button" class="btn btn-ghost" data-pdel="${p.id}" style="padding:3px 10px;font-size:12px;margin-left:8px">删除帖子</button>`:''}</div>
       <div class="frm-reply-content" style="margin:12px 0;white-space:pre-line">${escHtml(p.content)}</div>
       <h4 style="margin:18px 0 6px">回复（${FRM.replies.length}）</h4>
       <div id="frmReplyList">${replies||'<div class="frm-mute">暂无回复，来抢首评。</div>'}</div>
@@ -12073,6 +12216,7 @@ function frmRenderDetail(){
 
 function frmOpenComposer(){
   if(!currentUser){pcToast('请先登录');return;}
+  if(!emailConfirmed()){pcToast('请先完成邮箱确认后再发帖');return;}
   if(!frmCanPost()){pcToast('开通 VIP / SVIP 后可发帖');return;}
   frmEl('frmTitle').value='';frmEl('frmContent').value='';
   frmEl('frmComposerMask').style.display='flex';
@@ -12091,7 +12235,7 @@ async function frmSubmitPost(){
     const r=await sbClient.from('forum_posts').select('id').eq('author_id',currentUser.id).gte('created_at',frmTodayStart());
     if((r.data||[]).length>=FRM_MAX_POST){pcToast('今日发帖已达上限（3 帖），明天再来');return;}
     const ins=await sbClient.from('forum_posts').insert({
-      category:cat,title:title,content:content,author_id:currentUser.id
+      category:cat,title:title,content:content,author_id:currentUser.id,author_name:frmMyAuthorName()
     }).select('*').single();
     if(ins.error){pcToast('发布失败：'+ins.error.message);return;}
     frmCloseComposer();pcToast('发布成功');
@@ -12106,15 +12250,15 @@ async function frmSubmitReply(){
   if(!content){pcToast('请填写回复内容');return;}
   if(content.length>500){pcToast('正文 500 字以内');return;}
   if(!sbReady||!currentUser){pcToast('请先登录');return;}
+  if(!emailConfirmed()){pcToast('请先完成邮箱确认后再回复');return;}
   try{
     const r=await sbClient.from('forum_replies').select('id').eq('author_id',currentUser.id).gte('created_at',frmTodayStart());
     if((r.data||[]).length>=FRM_MAX_REPLY){pcToast('今日回复已达上限（10 条），明天再来');return;}
     const floor=FRM.replies.length+1;
     const ins=await sbClient.from('forum_replies').insert({
-      post_id:p.id,content:content,author_id:currentUser.id,floor:floor
+      post_id:p.id,content:content,author_id:currentUser.id,floor:floor,author_name:frmMyAuthorName()
     }).select('*').single();
     if(ins.error){pcToast('回复失败：'+ins.error.message);return;}
-    sbClient.from('forum_posts').update({reply_count:(p.reply_count||0)+1}).eq('id',p.id).then(()=>{},()=>{});
     pcToast('回复成功');
     frmOpenPost(p.id);
   }catch(e){console.error(e);pcToast('回复失败，请稍后重试');}
