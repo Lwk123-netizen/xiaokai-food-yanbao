@@ -12,7 +12,7 @@
 .pc-wrap{margin:24px 0 8px;}
 /* 顶部积分头卡 */
 .pc-hero{position:relative;overflow:hidden;border-radius:20px;padding:24px 26px;color:#fff;
-  background:linear-gradient(135deg,#2563eb 0%,#3b82f6 60%,#60a5fa 100%);box-shadow:0 12px 28px rgba(37,99,235,.22);}
+  background:linear-gradient(135deg,#165dff 0%,#3b82f6 60%,#60a5fa 100%);box-shadow:0 12px 28px rgba(22,93,255,.22);}
 .pc-hero::before,.pc-hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13);}
 .pc-hero::before{width:150px;height:150px;right:-40px;top:-50px;}
 .pc-hero::after{width:90px;height:90px;right:90px;bottom:-40px;background:rgba(255,255,255,.1);}
@@ -27,7 +27,7 @@
 .pc-tabs{display:flex;gap:10px;margin:20px 0 16px;flex-wrap:wrap;}
 .pc-tab{border:none;background:var(--bg-card);color:var(--dim);border-radius:999px;padding:9px 18px;font-size:14px;cursor:pointer;transition:all .18s;}
 .pc-tab:hover{color:var(--gold);}
-.pc-tab.active{background:var(--gold);color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(37,99,235,.25);}
+.pc-tab.active{background:var(--gold);color:#fff;font-weight:700;box-shadow:0 6px 14px rgba(22,93,255,.25);}
 /* 分类标签 */
 .pc-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
 .pc-cat{border:1px solid var(--line);background:var(--bg-card);color:var(--dim);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;}
@@ -139,15 +139,18 @@
 <style>
 /* ============ 全局变量：换主色改这里 ============ */
 :root{
-  --bg:#f2f5f9;
+  --bg:#f5f7fa;
   --bg-soft:#ffffff;
   --bg-card:#ffffff;
-  --line:#e3e9f2;
-  --ink:#1c2733;
+  --line:#e5eaf1;
+  --ink:#1d2129;
   --dim:#5f7186;
-  --gold:#2563eb;
-  --gold-soft:#e3edff;
-  --blue:#2563eb;
+  --gold:#165dff;
+  --gold-soft:#e8f0ff;
+  --blue:#165dff;
+  --success:#00b42a;
+  --warning:#ff7d00;
+  --error:#f53f3f;
   --base-font:16px;
 }
 [data-theme="dark"]{
@@ -160,6 +163,9 @@
   --gold:#5b9bff;
   --gold-soft:#1e3350;
   --blue:#5b9bff;
+  --success:#23c343;
+  --warning:#ff9a2e;
+  --error:#f76565;
 }
 [data-theme="dark"] nav{background:rgba(14,21,29,.9);}
 [data-theme="dark"] .c-badge{background:#fff;}
@@ -184,6 +190,78 @@ section[id],header[id]{scroll-margin-top:64px;}
 h2.sec-title{font-size:30px;font-weight:700;letter-spacing:1px;margin-bottom:8px;}
 p.sec-sub{color:var(--dim);margin-bottom:40px;font-size:15px;}
 .sec-tag{display:inline-block;font-size:13px;color:var(--gold);letter-spacing:3px;margin-bottom:14px;text-transform:uppercase;}
+
+/* ===== 统一组件规范层（UI 升级） ===== */
+a,button,input,select,textarea,label{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease;}
+::selection{background:var(--gold-soft);color:var(--gold);}
+
+/* 按钮：主按钮 / 次按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.4;}
+.btn-gold{background:var(--gold);color:#fff;font-weight:700;box-shadow:0 6px 16px rgba(22,93,255,.22);}
+.btn-gold:hover{background:#0e4bd6;box-shadow:0 8px 20px rgba(22,93,255,.30);opacity:1;}
+.btn-gold:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(22,93,255,.22);}
+.btn-gold:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;}
+.btn-ghost{border:1px solid var(--line);color:var(--ink);background:var(--bg-card);}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-soft);}
+.btn-ghost:active{transform:translateY(1px);}
+
+/* 表单控件：统一聚焦反馈 */
+.field input,.field select,.field textarea,
+.frm-modal input,.frm-modal select,.frm-modal textarea,
+.campus-filters input,.daily-card textarea{border:1px solid var(--line);}
+.field input:focus,.field select:focus,.field textarea:focus,
+.frm-modal input:focus,.frm-modal select:focus,.frm-modal textarea:focus,
+.campus-filters input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(22,93,255,.12);outline:none;}
+
+/* 卡片：统一悬停反馈 */
+.home-card,.res-card,.campus-card,.grad-school,.grad-college{box-shadow:0 2px 10px rgba(15,23,42,.05);}
+.home-card:hover,.res-card:hover,.campus-card:hover{border-color:var(--gold);box-shadow:0 10px 26px rgba(22,93,255,.12);transform:translateY(-3px);}
+
+/* 滚动条（桌面端细条） */
+::-webkit-scrollbar{width:10px;height:10px;}
+::-webkit-scrollbar-thumb{background:#c8d2de;border-radius:8px;border:2px solid var(--bg);}
+::-webkit-scrollbar-thumb:hover{background:#aab8c8;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* ===== Phase1：投递管理 / offer 对比 / 成绩换算 ===== */
+.apply-wrap,.offer-wrap,.gpa-wrap{display:grid;grid-template-columns:380px 1fr;gap:18px;margin-top:18px;}
+.apply-form,.offer-form,.gpa-form{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;align-self:start;}
+.apply-form-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.field-wide{grid-column:1/-1;}
+.apply-limit-tip{font-size:12.5px;color:var(--dim);line-height:1.6;}
+.apply-list{display:flex;flex-direction:column;gap:12px;}
+.apply-item{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;}
+.apply-item-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.apply-item-school{font-size:15px;font-weight:700;}
+.apply-item-meta{color:var(--dim);font-size:13px;line-height:1.7;}
+.apply-item-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.mini-btn{border:1px solid var(--line);background:var(--bg-card);color:var(--dim);border-radius:9px;padding:6px 12px;font-size:12.5px;cursor:pointer;}
+.mini-btn:hover{border-color:var(--gold);color:var(--gold);}
+.mini-btn.danger:hover{border-color:var(--error);color:var(--error);}
+.status-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--gold-soft);color:var(--gold);}
+.status-badge.s-done{background:#e8f7ec;color:var(--success);}
+.status-badge.s-fail{background:#fdecec;color:var(--error);}
+.status-badge.s-drop{background:#f2f4f7;color:var(--dim);}
+.offer-dims{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.offer-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.offer-card{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;}
+.offer-card.lead{border-color:var(--gold);box-shadow:0 8px 22px rgba(22,93,255,.12);}
+.offer-card h4{font-size:15px;}
+.offer-score{font-size:26px;font-weight:800;color:var(--gold);}
+.offer-dim-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);}
+.offer-suggest{font-size:13px;line-height:1.7;color:var(--ink);background:var(--bg-soft);border-radius:12px;padding:10px 12px;}
+.gpa-result{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;align-self:start;}
+.gpa-row{display:flex;justify-content:space-between;gap:16px;font-size:14px;}
+.gpa-row b{color:var(--gold);font-size:18px;}
+.gpa-note{font-size:12.5px;color:var(--dim);line-height:1.7;}
+.empty-note{background:var(--bg-soft);border:1px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--dim);font-size:13.5px;}
+.archive-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:18px 0;}
+.archive-stat{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;}
+.archive-stat .as-num{font-size:26px;font-weight:800;color:var(--gold);}
+.archive-stat .as-lbl{font-size:12.5px;color:var(--dim);margin-top:4px;}
+@media(max-width:760px){.archive-stats{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){.apply-wrap,.offer-wrap,.gpa-wrap{grid-template-columns:1fr;}}
+@media(max-width:480px){.offer-dims{grid-template-columns:1fr;}}
 
 /* 顶部导航 */
 nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
@@ -212,8 +290,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Hero 首屏 */
 .hero{padding:110px 0 60px;text-align:center;position:relative;overflow:hidden;}
 .hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(620px 320px at 50% -10%,rgba(37,99,235,.14),transparent 70%),
-  radial-gradient(420px 260px at 12% 20%,rgba(37,99,235,.07),transparent 70%);
+  radial-gradient(620px 320px at 50% -10%,rgba(22,93,255,.14),transparent 70%),
+  radial-gradient(420px 260px at 12% 20%,rgba(22,93,255,.07),transparent 70%);
   pointer-events:none;}
 .hero>*{position:relative;}
 .hero-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:26px;}
@@ -239,8 +317,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cd-days #cdDays{font-size:clamp(52px,9vw,76px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1;}
 .cd-unit{font-size:20px;color:var(--dim);}
 .cd-hms{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:2px;}
-.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:60px;}
-@media(max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr);}}
+.hero-side{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:stretch;margin:36px auto 0;max-width:880px;}
+.hero-countdown{margin:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--bg-soft);border:1px solid var(--line);border-radius:22px;padding:24px 28px;box-shadow:0 10px 30px rgba(15,23,42,.08);}
+.hero-notice{background:var(--bg-card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:0 10px 30px rgba(15,23,42,.08);display:flex;flex-direction:column;gap:10px;}
+.hn-head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;}
+.hn-edit{margin-left:auto;border:1px solid var(--line);background:var(--bg-soft);color:var(--dim);border-radius:10px;padding:4px 12px;font-size:12.5px;cursor:pointer;}
+.hn-body{font-size:14px;color:var(--ink);line-height:1.8;white-space:pre-line;}
+.hn-editbox textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:10px 12px;font-size:14px;font-family:inherit;}
+.hn-edit-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px;}
+@media(max-width:640px){.hero-side{grid-template-columns:1fr;}}
 .dash-overview{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 28px;}
 .do-item{background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-align:center;}
 .do-num{font-size:26px;font-weight:700;color:var(--gold);}
@@ -461,7 +546,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .intro-stat .t{color:var(--dim);font-size:12.5px;margin-top:4px;}
 /* 小红书主页入口卡片 */
 .xhs-card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg-soft);transition:border-color .25s,box-shadow .25s;}
-.xhs-card:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(37,99,235,.18);}
+.xhs-card:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(22,93,255,.18);}
 .xhs-card img{width:100%;display:block;object-fit:cover;}
 .xhs-cap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border-top:1px solid var(--line);}
 .xhs-cap b{color:var(--ink);font-size:15px;}
@@ -531,6 +616,20 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 0;border-t
 .loc-sw-title.ok~.loc-sw-list li::before{content:"✓";color:#2f8f46;}
 .loc-sw-title.warn~.loc-sw-list li::before{content:"!";color:#c06a2a;}
 @media(max-width:640px){.loc-sw{grid-template-columns:1fr;}}
+
+/* 定位页分项得分明细 */
+.loc-detail{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;}
+.loc-detail-title{font-size:13.5px;font-weight:700;margin-bottom:12px;}
+.loc-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;}
+.ld-row{display:flex;flex-direction:column;gap:5px;}
+.ld-head{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--dim);}
+.ld-head b{color:var(--ink);font-weight:700;}
+.ld-bar{height:6px;background:var(--bg-soft);border-radius:4px;overflow:hidden;}
+.ld-fill{display:block;height:100%;border-radius:4px;}
+.ld-fill.hi{background:#2f8f46;}
+.ld-fill.mid{background:#c9a94f;}
+.ld-fill.lo{background:#c06a2a;}
+@media(max-width:640px){.loc-detail-grid{grid-template-columns:1fr;}}
 
 /* ============ 手机端细化：去拥挤、留呼吸感 ============ */
 @media(max-width:640px){
@@ -701,7 +800,29 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 0;border-t
 .past-school-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;}
 .past-head{display:flex;gap:12px;align-items:center;}
 .past-school-name{font-size:15px;font-weight:700;line-height:1.35;}
+.past-lvl-badge{font-size:11px;font-weight:700;color:var(--gold);background:var(--gold-soft);border-radius:999px;padding:2px 9px;margin-left:4px;vertical-align:middle;}
 .past-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px;}
+#gradGrid{display:flex;flex-direction:column;gap:14px;margin-top:18px;}
+.grad-school,.grad-college{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;}
+.grad-school:hover,.grad-college:hover{border-color:var(--gold);box-shadow:0 6px 16px rgba(22,93,255,.10);transform:translateY(-1px);}
+.gs-main{min-width:0;}
+.gs-name{font-size:15px;font-weight:700;}
+.gs-sub{color:var(--dim);font-size:12.5px;margin-top:3px;}
+.gs-arrow{color:var(--dim);font-size:20px;flex-shrink:0;}
+.grad-college .gc-dept{font-size:14px;font-weight:600;}
+.grad-college .gc-major{color:var(--dim);font-size:12.5px;margin-top:3px;}
+.grad-back{background:var(--bg-card);border:1px solid var(--line);color:var(--dim);border-radius:10px;padding:7px 14px;font-size:12.5px;cursor:pointer;margin-bottom:18px;transition:color .15s,border-color .15s;}
+.grad-back:hover{color:var(--gold);border-color:var(--gold);}
+/* 标题：蓝色居中圆框包裹 */
+.grad-title{display:flex;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:0 auto 22px;padding:9px 24px;font-size:15px;font-weight:700;text-align:center;color:var(--gold);background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:999px;line-height:1.5;}
+.grad-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.grad-field{background:var(--bg-card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-height:124px;}
+.grad-field .gf-k{font-size:12.5px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:7px;}
+.grad-field .gf-k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;}
+.grad-field .gf-v{font-size:13.5px;line-height:1.7;color:var(--ink);}
+.grad-field .gf-v.dim{color:var(--dim);}
+@media(max-width:640px){.grad-fields{grid-template-columns:1fr 1fr;}.grad-field{min-height:0;}}
+@media(max-width:480px){.grad-fields{grid-template-columns:1fr;}}
 .past-depts{display:flex;flex-direction:column;gap:8px;}
 .past-dept{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-family:inherit;color:var(--ink);text-align:left;cursor:pointer;transition:border-color .15s,background .15s;}
 .past-dept:not(:disabled):hover{border-color:var(--gold);background:var(--gold-soft);}
@@ -737,10 +858,10 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 0;border-t
   transition:transform .25s,border-color .25s,box-shadow .25s;
 }
 .teacher:hover,.case-card:hover,.highlights .hl:hover,.review:hover,.plan:hover,.pool-item:hover,.audience div:hover,.stage:hover,.s-badge:hover{
-  transform:translateY(-3px);border-color:rgba(37,99,235,.4);box-shadow:0 14px 30px rgba(15,23,42,.1);
+  transform:translateY(-3px);border-color:rgba(22,93,255,.4);box-shadow:0 14px 30px rgba(15,23,42,.1);
 }
 .gallery .card{overflow:hidden;transition:border-color .25s,transform .25s;}
-.gallery .card:hover{border-color:rgba(37,99,235,.4);transform:translateY(-3px);}
+.gallery .card:hover{border-color:rgba(22,93,255,.4);transform:translateY(-3px);}
 .gallery .card img{transition:transform .3s;}
 .gallery .card:hover img{transform:scale(1.03);}
 
@@ -826,6 +947,8 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 0;border-t
 .phase-banner h3{font-size:17px;margin-bottom:4px;}
 .phase-banner p{color:var(--dim);font-size:13.5px;line-height:1.7;}
 .home-sub-title{font-size:15px;color:var(--ink);margin:22px 0 12px;}
+.value-added{margin-top:32px;}
+.value-added .home-sub-title{margin-top:0;}
 @media(max-width:820px){.home-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:560px){.home-grid{grid-template-columns:1fr;}}
 .home-card{display:block;background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.2s;}
@@ -1069,6 +1192,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 0;border-t
 .guide-slot label{font-size:12.5px;color:var(--dim);}
 .guide-slot select{background:var(--bg-card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--ink);}
 .guide-sim-tip{background:var(--gold-soft);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--ink);}
+.guide-sim-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;}
 @media(max-width:1024px){.guide-steps{grid-template-columns:repeat(2,1fr);}.guide-grid{grid-template-columns:1fr;}}
 
 @media(max-width:820px){.pf-grid,.em-layout,.set-grid,.em-form-col{grid-template-columns:1fr;}.em-preview-col{position:static;}.em-guide-grid{grid-template-columns:1fr;}}
@@ -1084,7 +1208,17 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 0;border-t
 .ck-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px;}
 .ck-item:last-child{border-bottom:none;}
 .ck-item input{margin-top:4px;accent-color:var(--gold);}
-.ck-item.done label{color:var(--dim);text-decoration:line-through;}
+.ck-item label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;flex:1;}
+.ck-item.done .ck-name{color:var(--dim);text-decoration:line-through;}
+.ck-name{font-weight:600;}
+.ck-tag{font-size:11px;border-radius:5px;padding:1px 7px;white-space:nowrap;}
+.ck-tag.req{background:var(--gold-soft);color:var(--gold);}
+.ck-tag.opt{background:var(--bg-soft);color:var(--dim);border:1px solid var(--line);}
+.ck-note{width:100%;font-size:12px;color:var(--dim);line-height:1.6;}
+.ck-group{margin-bottom:18px;}
+.ck-group:last-child{margin-bottom:0;}
+.ck-group-head h4{font-size:14px;margin:0 0 4px;}
+.ck-group-head p{font-size:12px;color:var(--dim);margin:0 0 10px;}
 
 /* 资源占位 */
 .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch;}
@@ -1116,13 +1250,9 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .c-depts{display:flex;flex-direction:column;gap:6px;max-height:132px;overflow-y:auto;padding-right:2px;}
 .c-dept{font-size:12.5px;color:var(--dim);line-height:1.5;}
 .c-dept b{color:var(--ink);font-weight:600;}
-.c-meta{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim);margin-top:auto;padding-top:8px;}
 .c-tags{display:flex;gap:6px;flex-wrap:wrap;}
 .c-tags .net-tag{font-size:11.5px;}
 .c-rank{font-size:11.5px;color:#fff;background:var(--gold);border-radius:8px;padding:3px 10px;font-weight:700;}
-.c-link{font-size:12.5px;}
-.c-link a{color:var(--gold);text-decoration:none;}
-.c-link a:hover{text-decoration:underline;}
 .campus-empty{color:var(--dim);font-size:13.5px;padding:30px 0;text-align:center;}
 .mentor-empty{grid-column:1/-1;background:var(--bg-soft);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:16px;}
 .me-head{font-size:17px;font-weight:700;color:var(--ink);}
@@ -1161,6 +1291,26 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .ment-form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:12px 0;}
 .ment-form-actions{display:flex;gap:10px;}
 @media(max-width:760px){.ment-form-grid{grid-template-columns:1fr;}}
+/* 导师信息库 */
+.tu-list{display:flex;flex-direction:column;gap:14px;}
+.tu-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:18px;}
+.tu-card-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;cursor:pointer;}
+.tu-name{font-size:16px;font-weight:700;}
+.tu-sub{font-size:12.5px;color:var(--dim);margin-top:4px;}
+.tu-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.tu-dir-tag{font-size:11.5px;color:var(--gold);background:var(--gold-soft);border-radius:8px;padding:2px 9px;}
+.tu-diff{font-size:11.5px;border-radius:8px;padding:2px 9px;font-weight:700;white-space:nowrap;}
+.tu-diff.hot{color:#f53f3f;background:#ffece8;}
+.tu-diff.mid{color:var(--gold);background:var(--gold-soft);}
+.tu-diff.low{color:#00b42a;background:#e8f7ec;}
+.tu-summary{font-size:13px;color:var(--dim);line-height:1.7;margin-top:10px;}
+.tu-detail{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:12px;}
+.tu-field-label{font-size:12px;color:var(--dim);font-weight:600;margin-bottom:4px;}
+.tu-field-body{font-size:13.5px;color:var(--ink);line-height:1.7;}
+.tu-lock{background:var(--bg-card);border:1px dashed var(--line);border-radius:12px;padding:16px;text-align:center;}
+.tu-lock p{color:var(--dim);font-size:13px;margin:0 0 10px;line-height:1.6;}
+.tu-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.tu-empty{color:var(--dim);font-size:13.5px;padding:30px 0;text-align:center;}
 @media(max-width:1024px){.campus-grid{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:760px){.campus-grid{grid-template-columns:repeat(2,1fr);gap:14px;}}
 @media(max-width:480px){.campus-grid{grid-template-columns:1fr;}}
@@ -1316,6 +1466,11 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .net-tag.lvl{color:#fff;background:var(--ink);opacity:.85;font-weight:700;}
 .net-tag.st-open{color:#16a34a;background:#e7f6ec;font-weight:700;}
 .net-tag.st-closed{color:#64748b;background:#eef2f6;font-weight:700;}
+.net-tag.diff{font-weight:700;}
+.net-tag.diff.d-high{color:#f53f3f;background:#ffece8;}
+.net-tag.diff.d-midhigh{color:#ff7d00;background:#fff3e6;}
+.net-tag.diff.d-mid{color:var(--gold);background:var(--gold-soft);}
+.net-tag.diff.d-low{color:#00b42a;background:#e8f7ec;}
 .nc-link{margin-top:10px;font-size:13px;}
 .nc-link a{color:var(--gold);text-decoration:none;}
 .nc-link a:hover{text-decoration:underline;}
@@ -1497,7 +1652,7 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .nc-mats-note{color:var(--dim);font-size:12px;margin-top:8px;}
 
 /* ===== 页脚多栏 ===== */
-.site-footer{border-top:1px solid var(--line);background:var(--bg-soft);}
+.site-footer{border-top:1px solid var(--line);background:var(--bg-soft);margin-top:56px;flex-shrink:0;min-height:0;}
 .ft-wrap{max-width:1080px;margin:0 auto;padding:40px 20px 24px;}
 .ft-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:28px;}
 .ft-brand h3{font-size:18px;margin-bottom:10px;}
@@ -1680,22 +1835,30 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
   </div>
   <div class="tag">2027 届 · 食品专业保研一站式工具站</div>
   <h1>定位、文书、刷题、投递<br/>食品保研这一套<em>就够了</em></h1>
-  <p class="lead">面向食品保研人打造的线上工具箱：从智能定位、个人陈述，到面试刷题、院校导师查询与推免填报指南，把申请季需要的工具和资料集中到一处，自助完成准备。</p>
+  <p class="lead">从智能定位、个人陈述到面试刷题、院校导师查询与推免填报指南，把申请季要用的工具和资料集中到一处，按自己的节奏自助准备，少走信息差弯路。</p>
   <div class="cta-row">
     <a class="btn btn-ghost" href="#contact" data-view="service">💬 免费 1v1 背景咨询</a>
   </div>
 
-  <div class="hero-countdown" id="heroCountdown">
-    <div class="cd-label">距 2027 年 9 月 28 日推免节点</div>
-    <div class="cd-days"><span id="cdDays">--</span><span class="cd-unit">天</span></div>
-    <div class="cd-hms" id="cdHms">-- : -- : --</div>
-  </div>
-
-  <div class="hero-stats">
-    <div class="hstat"><div class="num">232</div><div class="label">面试题库（道）</div></div>
-    <div class="hstat"><div class="num">231</div><div class="label">院校数据库（所）</div></div>
-    <div class="hstat"><div class="num">36</div><div class="label">专业英语词汇（组）</div></div>
-    <div class="hstat"><div class="num">17</div><div class="label">科研实验题（道）</div></div>
+  <div class="hero-side">
+    <div class="hero-countdown" id="heroCountdown">
+      <div class="cd-label">距 2027 年 9 月 28 日推免节点</div>
+      <div class="cd-days"><span id="cdDays">--</span><span class="cd-unit">天</span></div>
+      <div class="cd-hms" id="cdHms">-- : -- : --</div>
+    </div>
+    <div class="hero-notice" id="heroNotice">
+      <div class="hn-head"><span class="hn-ico">📢</span><span>公告</span>
+        <button type="button" class="hn-edit" id="noticeEdit" style="display:none;">编辑</button>
+      </div>
+      <div class="hn-body" id="noticeBody">加载中…</div>
+      <div class="hn-editbox" id="noticeEditBox" style="display:none;">
+        <textarea id="noticeText" rows="3" maxlength="300" placeholder="填写首页公告内容，保存后所有用户可见"></textarea>
+        <div class="hn-edit-actions">
+          <button type="button" class="btn btn-ghost" id="noticeCancel">取消</button>
+          <button type="button" class="btn btn-gold" id="noticeSave">保存公告</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="hero-badges">
@@ -1765,6 +1928,35 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
       <p>按背景、排名、英语、科研综合打分，输出冲 / 稳 / 保院校参考。</p>
       <span class="hc-go">进入工具 →</span>
     </a>
+  </div>
+  <div class="value-added">
+    <h3 class="home-sub-title">需要一对一指导？增值服务</h3>
+    <div class="home-grid">
+      <a class="home-card" href="#service" data-view="service">
+        <div class="hc-ico">💬</div>
+        <h3>1v1 背景咨询</h3>
+        <p>提交本科背景、排名与科研经历，先做定位与投递规划建议，再决定是否报名全程辅导。</p>
+        <span class="hc-go">咨询了解 →</span>
+      </a>
+      <a class="home-card" href="#service" data-view="service">
+        <div class="hc-ico">📚</div>
+        <h3>全程班辅导</h3>
+        <p>1+N 咨询师全程跟进，单校导师跟进笔面冲刺，覆盖定位、文书、套磁与志愿填报。</p>
+        <span class="hc-go">查看方案 →</span>
+      </a>
+      <a class="home-card" href="#service" data-view="service">
+        <div class="hc-ico">🗂️</div>
+        <h3>导师背调表</h3>
+        <p>目标院校导师方向、课题与选择参考，辅助判断导师与课题组，避开不合适的老师。</p>
+        <span class="hc-go">了解详情 →</span>
+      </a>
+      <a class="home-card" href="#service" data-view="service">
+        <div class="hc-ico">📝</div>
+        <h3>文书模板包</h3>
+        <p>个人陈述、自我介绍、推荐信与套磁邮件模板及素材清单，按食品方向套用修改。</p>
+        <span class="hc-go">了解详情 →</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -2602,6 +2794,14 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
         <button type="button" class="sub-tab" data-sub="mats">📋 材料清单</button>
       </div>
     </div>
+    <div class="sub-group">
+      <span class="sub-group-title">投递与决策</span>
+      <div class="sub-group-row">
+        <button type="button" class="sub-tab" data-sub="apply">📮 投递管理</button>
+        <button type="button" class="sub-tab" data-sub="offer">⚖️ offer 对比</button>
+        <button type="button" class="sub-tab" data-sub="gpa">🎓 成绩换算</button>
+      </div>
+    </div>
   </div>
   <div class="tools-grid" data-sub="locate">
 
@@ -2684,6 +2884,7 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
           <div id="locator-placeholder" class="loc-placeholder">填写左侧背景信息，这里将生成你的<b>冲刺 / 稳妥 / 保底</b>三档院校参考。</div>
           <div id="locator-result" class="loc-result">
             <div class="loc-band" id="loc-band" hidden></div>
+            <div class="loc-detail" id="loc-detail" hidden></div>
             <div class="loc-tier"><span class="t-reach">冲刺档</span><div class="loc-schools" id="loc-reach"></div></div>
             <div class="loc-tier"><span class="t-match">稳妥档</span><div class="loc-schools" id="loc-match"></div></div>
             <div class="loc-tier"><span class="t-safety">保底档</span><div class="loc-schools" id="loc-safety"></div></div>
@@ -2921,7 +3122,13 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
     <h3 id="pastTitle">院校真题回忆</h3>
     <p class="past-sub" id="pastSub"></p>
     <div class="past-filters">
-      <div class="past-chip-row" id="pastSchoolChips"></div>
+      <div class="past-chip-row" id="pastYearChips">
+        <button type="button" class="past-chip" data-yr="2022">2022</button>
+        <button type="button" class="past-chip" data-yr="2023">2023</button>
+        <button type="button" class="past-chip" data-yr="2024">2024</button>
+        <button type="button" class="past-chip" data-yr="2025">2025</button>
+        <button type="button" class="past-chip active" data-yr="2026">2026</button>
+      </div>
       <div class="past-chip-row" id="pastPhaseChips">
         <button type="button" class="past-chip active" data-ph="all">全部阶段</button>
         <button type="button" class="past-chip" data-ph="夏令营">夏令营</button>
@@ -2993,7 +3200,7 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 <section id="mats" data-view="tools" data-sub="mats" class="wrap fade">
   <span class="sec-tag">Materials Checklist</span>
   <h2 class="sec-title">通用申请材料清单</h2>
-  <p class="sec-sub">按材料类型逐项准备，完成进度自动保存到本地浏览器。</p>
+  <p class="sec-sub">按夏令营、预推免分组列出必备与可选材料及注意事项，完成进度自动保存到本地浏览器。</p>
   <div class="tool-head">
     <h2>通用申请材料清单</h2>
     <p>保研申请通常需要提前备齐以下材料，逐项勾选后完成度会自动同步到「院校管家」的材料进度。请按目标院校当年通知核对清单与份数。</p>
@@ -3071,6 +3278,7 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
     <div class="sys-bar"><span class="sys-bar-tag">推免服务系统</span><span class="sys-bar-title">志愿填报</span></div>
     <div class="guide-slots" id="guideSlots"></div>
     <div class="guide-sim-tip" id="guideSimTip"></div>
+    <div class="guide-sim-actions"><button type="button" class="btn btn-ghost" id="guideCopy">复制志愿方案</button></div>
   </div>
   <div class="tl-card">
     <div class="tl-head"><span class="tl-stage">⚠️ 常见翻车点自查</span><span class="tl-window" id="guidePitCount"></span></div>
@@ -3503,19 +3711,107 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 
 
 
+<!-- ======= 投递进度管理器 ======= -->
+<section id="apply" data-view="tools" data-sub="apply" class="wrap fade">
+  <div class="tool-head">
+    <h2>投递进度管理器</h2>
+    <p>记录夏令营 / 预推免 / 九推的投递院校与状态，避免漏材料、错过截止日；数据保存在你的账号下，换设备可同步。</p>
+  </div>
+  <div class="archive-stats" id="applyArchive"></div>
+  <div class="apply-wrap">
+    <form id="applyForm" class="apply-form">
+      <div class="field"><label for="applySchool">院校名称 *</label><input id="applySchool" type="text" placeholder="如 浙江大学" required></div>
+      <div class="field"><label for="applyCollege">学院 / 院系</label><input id="applyCollege" type="text" placeholder="如 生物系统工程与食品科学学院"></div>
+      <div class="field"><label for="applyMajor">专业 / 方向</label><input id="applyMajor" type="text" placeholder="如 食品科学与工程"></div>
+      <div class="field"><label for="applyBatch">投递批次</label>
+        <select id="applyBatch"><option>夏令营</option><option>预推免</option><option>九推</option></select>
+      </div>
+      <div class="field"><label for="applyStatus">当前状态</label>
+        <select id="applyStatus">
+          <option>待投递</option><option>已投递</option><option>入营</option><option>优营</option><option>未通过</option><option>放弃</option>
+        </select>
+      </div>
+      <div class="field"><label for="applyDeadline">投递截止日</label><input id="applyDeadline" type="date"></div>
+      <div class="field field-wide"><label for="applyRemark">备注</label><textarea id="applyRemark" rows="2" placeholder="材料要求、联系导师、进度备注等"></textarea></div>
+      <div class="apply-form-actions">
+        <button type="submit" class="btn btn-gold" id="applySubmit">＋ 添加投递</button>
+        <button type="button" class="btn btn-ghost" id="applyReset">清空表单</button>
+      </div>
+      <div class="apply-limit-tip" id="applyLimitTip"></div>
+    </form>
+    <div class="apply-list" id="applyList"></div>
+  </div>
+</section>
+
+<!-- ======= offer 选择决策助手 ======= -->
+<section id="offer" data-view="tools" data-sub="offer" class="wrap fade">
+  <div class="tool-head">
+    <h2>offer 对比决策助手</h2>
+    <p>把手上的 2–4 个 offer 放进同一对比表，按学科实力、就读成本、地理位置、就业前景、读博机会、导师资源六个维度打分，系统加权给出参考排序与建议。评分仅保存在本机浏览器。</p>
+  </div>
+  <div class="offer-wrap">
+    <form id="offerForm" class="offer-form">
+      <div class="field"><label for="offerName">院校 / offer 名称 *</label><input id="offerName" type="text" placeholder="如 江南大学 食品学院" required></div>
+      <div class="offer-dims" id="offerDims"></div>
+      <div class="apply-form-actions">
+        <button type="submit" class="btn btn-gold" id="offerSubmit">＋ 加入对比</button>
+        <button type="button" class="btn btn-ghost" id="offerClear">清空全部</button>
+      </div>
+    </form>
+    <div class="offer-list" id="offerList"></div>
+  </div>
+</section>
+
+<!-- ======= 绩点 / 排名换算器 ======= -->
+<section id="gpa" data-view="tools" data-sub="gpa" class="wrap fade">
+  <div class="tool-head">
+    <h2>成绩换算与排名百分比</h2>
+    <p>按常用口径换算百分制加权均分到 4 分制 / 5 分制，并计算专业排名百分比；换算结果仅供材料准备与定位参考，最终以学校成绩单为准。</p>
+  </div>
+  <div class="gpa-wrap">
+    <form id="gpaForm" class="gpa-form">
+      <div class="field"><label for="gpaScore">百分制加权均分（0–100）*</label><input id="gpaScore" type="number" min="0" max="100" step="0.1" placeholder="如 86.5" required></div>
+      <div class="field"><label for="gpaScale">换算口径</label>
+        <select id="gpaScale">
+          <option value="4std">标准 4 分制（均分 / 100 × 4）</option>
+          <option value="4pku">北大 4 分制（分段折算）</option>
+          <option value="5">5 分制（均分 / 100 × 5）</option>
+        </select>
+      </div>
+      <div class="field"><label for="gpaRank">专业排名（第 N 名）</label><input id="gpaRank" type="number" min="1" step="1" placeholder="如 8"></div>
+      <div class="field"><label for="gpaTotal">专业总人数</label><input id="gpaTotal" type="number" min="1" step="1" placeholder="如 120"></div>
+      <div class="apply-form-actions"><button type="submit" class="btn btn-gold" id="gpaCalc">开始换算</button></div>
+    </form>
+    <div class="gpa-result" id="gpaResult"></div>
+  </div>
+</section>
+
+
+
 <!-- ======= 学习资源（占位） ======= -->
 <section id="resources" data-view="resources" class="wrap fade">
   <span class="sec-tag">Learning Materials</span>
   <h2 class="sec-title">学习资源</h2>
   <p class="sec-sub">面向大一大二与申请季同学，专业英语、刷题题库、每日打卡与院校导师信息持续更新中。</p>
   <div class="res-grid">
-    <a class="res-card" href="#experiences" data-view="experiences"><div class="rc-ico">📖</div><h3>经验干货</h3><p>21 篇公众号上岸专访，按双非 / 211 / 985 本科背景分类，真实复盘定位、文书、面试全流程。</p><span class="res-soon">查看经验贴 →</span></a>
+    <a class="res-card" href="#experiences" data-view="experiences"><div class="rc-ico">📖</div><h3>经验干货</h3><p>21 篇食品保研上岸专访，按双非 / 211 / 985 背景归类，对照自己的背景找可复用的定位、文书与面试经验。</p><span class="res-soon">查看经验贴 →</span></a>
     <a class="res-card" href="#daily" data-view="daily"><div class="rc-ico">📅</div><h3>每日打卡</h3><p>中英文专业词汇与面试题每日一练，养成长期积累习惯。</p><span class="res-soon">进入打卡 →</span></a>
     <a class="res-card" href="#campus" data-view="campus"><div class="rc-ico">🎓</div><h3>院校数据库</h3><p>231 条食品 / 跨专业保研院校分析，含层次、院系、报名时间与官方通知链接。</p><span class="res-soon">查看全部院校 →</span></a>
     <a class="res-card" href="#past" data-view="past"><div class="rc-ico">📝</div><h3>真题回忆</h3><p>20 余所食品院校夏令营 / 预推免的笔试面试高频题、面试形式与英语翻译考查，按学校与学院整理。</p><span class="res-soon">查看真题回忆 →</span></a>
     <a class="res-card" href="#proRes" data-view="tools" data-sub="pro_res"><div class="rc-ico">🔬</div><h3>科研实验</h3><p>食品专属科研面试题：色谱质谱与微生物分离、PCR、感官 / 质构评定、实验设计与数据处理、科研经历深挖。</p><span class="res-soon">进入专项训练 →</span></a>
     <a class="res-card" href="#mentor" data-view="mentor"><div class="rc-ico">🧑‍🏫</div><h3>意向导师库</h3><p>自行收藏想联系的目标导师，记录研究方向、招生偏好与联系方式；可跟踪套磁进度并一键生成套磁邮件，信息仅保存在本机。</p><span class="res-soon">查看意向导师 →</span></a>
+    <a class="res-card" href="#tutors" data-view="tutors"><div class="rc-ico">🗃️</div><h3>导师信息库</h3><p>食品院校导师名录：按院校与研究方向检索，查看职称、方向简介与难度参考；代表性成果、招生偏好与套磁建议为 VIP 内容。</p><span class="res-soon">浏览导师名录 →</span></a>
     <a class="res-card" href="#forum" data-view="forum"><div class="rc-ico">💬</div><h3>保研问答互助</h3><p>院校投递、面试经验、文书技巧等互助交流；VIP / SVIP 可发帖回复，普通同学可浏览。</p><span class="res-soon">进入问答 →</span></a>
+    <a class="res-card" href="#grad" data-view="grad"><div class="rc-ico">🎓</div><h3>研究生就读细则</h3><p>各食品院校学制、学费、奖助学金、学业津贴、毕业要求与读博机会，判断读这个学院值不值得。</p><span class="res-soon">查看细则 →</span></a>
+  </div>
+  <div class="value-added">
+    <h3 class="home-sub-title">增值服务 · 一对一指导</h3>
+    <div class="res-grid">
+      <a class="res-card" href="#service" data-view="service"><div class="rc-ico">💬</div><h3>1v1 背景咨询</h3><p>提交本科背景、排名与科研经历，先做定位与投递规划建议，再决定是否报名全程辅导。</p><span class="res-soon">咨询了解 →</span></a>
+      <a class="res-card" href="#service" data-view="service"><div class="rc-ico">📚</div><h3>全程班辅导</h3><p>1+N 咨询师全程跟进，单校导师跟进笔面冲刺，覆盖定位、文书、套磁与志愿填报。</p><span class="res-soon">查看方案 →</span></a>
+      <a class="res-card" href="#service" data-view="service"><div class="rc-ico">🗂️</div><h3>导师背调表</h3><p>目标院校导师方向、课题与选择参考，辅助判断导师与课题组，避开不合适的老师。</p><span class="res-soon">了解详情 →</span></a>
+      <a class="res-card" href="#service" data-view="service"><div class="rc-ico">📝</div><h3>文书模板包</h3><p>个人陈述、自我介绍、推荐信与套磁邮件模板及素材清单，按食品方向套用修改。</p><span class="res-soon">了解详情 →</span></a>
+    </div>
   </div>
 </section>
 
@@ -3584,7 +3880,21 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
   <div id="mentorGrid" class="campus-grid"></div>
 </section>
 
-<!-- ======= 保研问答互助 ======= -->
+<!-- ======= 导师信息库 · 云端导师名录 ======= -->
+<section id="tutors" data-view="tutors" class="wrap fade">
+  <div class="campus-head">
+    <a class="campus-back" href="#resources" data-view="resources">← 返回学习资源</a>
+    <span class="sec-tag">Supervisor Directory</span>
+    <h2 class="sec-title">导师信息库 · 食品院校导师名录</h2>
+    <p class="sec-sub">收录食品院校导师的研究方向、职称与难度参考；基础信息免费浏览，代表性成果、招生偏好、联系方式备注与套磁建议为 VIP / SVIP 内容。导师信息以院校官网为准，联系前请自行核对最新动态。</p>
+  </div>
+  <div class="campus-filters">
+    <select id="tuSchool"><option value="">院校：全部</option></select>
+    <select id="tuDir"><option value="">研究方向：全部</option></select>
+    <select id="tuDiff"><option value="">难度：全部</option><option>热门</option><option>适中</option><option>保底</option></select>
+  </div>
+  <div id="tuList" class="tu-list"></div>
+</section>
 <section id="forum" data-view="forum" class="wrap fade">
   <div class="campus-head">
     <a class="campus-back" href="#resources" data-view="resources">← 返回学习资源</a>
@@ -3613,6 +3923,20 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
       </div>
     </div>
   </div>
+</section>
+
+<!-- ======= 研究生就读细则 ======= -->
+<section id="grad" data-view="grad" class="wrap fade">
+  <div class="campus-head">
+    <a class="campus-back" href="#resources" data-view="resources">← 返回学习资源</a>
+    <span class="sec-tag">Graduate Programs</span>
+    <h2 class="sec-title">研究生就读细则 · 值不值得读</h2>
+    <p class="sec-sub">汇总各食品院校的学制、学费、奖助学金、学业津贴、毕业要求与读博机会；未标注项为待补充，具体以当年研究生招生简章为准。</p>
+  </div>
+  <div class="campus-filters">
+    <input type="text" id="gradSearch" placeholder="搜索院校 / 方向，如 江南、发酵" autocomplete="off">
+  </div>
+  <div id="gradGrid" class="campus-grid"></div>
 </section>
 
 <!-- ======= 会员中心 / VIP 充值 ======= -->
@@ -4056,16 +4380,36 @@ locForm.addEventListener('submit',function(e){
   const pub=document.getElementById('loc-pub').value;
   const comp=document.getElementById('loc-comp').value;
   const patent=document.getElementById('loc-patent').value;
-  let score=0;
-  score += level==='985'?30:level==='211'?22:level==='双一流'?18:10;
-  score += tier==='A'?12:tier==='B'?8:tier==='C'?4:0;
-  score += rank==='1'?30:rank==='10'?25:rank==='20'?15:rank==='35'?8:3;
-  score += eng==='top'?15:eng==='high'?12:eng==='pass'?8:3;
-  score += pub==='sci'?15:pub==='cn'?10:pub==='project'?5:2;
-  score += comp==='national'?10:comp==='provincial'?6:comp==='school'?3:1;
-  score += patent==='yes'?5:patent==='applying'?2:0;
+  const dimLevel = level==='985'?30:level==='211'?22:level==='双一流'?18:10;
+  const dimTier = tier==='A'?12:tier==='B'?8:tier==='C'?4:0;
+  const dimRank = rank==='1'?30:rank==='10'?25:rank==='20'?15:rank==='35'?8:3;
+  const dimEng = eng==='top'?15:eng==='high'?12:eng==='pass'?8:3;
+  const dimPub = pub==='sci'?15:pub==='cn'?10:pub==='project'?5:2;
+  const dimComp = comp==='national'?10:comp==='provincial'?6:comp==='school'?3:1;
+  const dimPatent = patent==='yes'?5:patent==='applying'?2:0;
+  const score=dimLevel+dimTier+dimRank+dimEng+dimPub+dimComp+dimPatent;
   const band=score>=62?'high':score>=42?'mid':'low';
   const t=tierData[band];
+  // 分项得分明细
+  const dims=[
+    {label:'本科院校层次',got:dimLevel,max:30},
+    {label:'本科学科档位',got:dimTier,max:12},
+    {label:'专业排名',got:dimRank,max:30},
+    {label:'英语成绩',got:dimEng,max:15},
+    {label:'科研 / 论文产出',got:dimPub,max:15},
+    {label:'竞赛获奖',got:dimComp,max:10},
+    {label:'专利情况',got:dimPatent,max:5}
+  ];
+  const detailEl=document.getElementById('loc-detail');
+  if(detailEl){
+    detailEl.hidden=false;
+    detailEl.innerHTML='<div class="loc-detail-title">📊 分项得分明细</div><div class="loc-detail-grid">'+
+      dims.map(d=>{
+        const pct=d.max?Math.round(d.got/d.max*100):0;
+        const cls=pct>=70?'hi':pct>=40?'mid':'lo';
+        return `<div class="ld-row"><div class="ld-head"><span>${d.label}</span><b>${d.got}/${d.max}</b></div><div class="ld-bar"><i class="ld-fill ${cls}" style="width:${pct}%"></i></div></div>`;
+      }).join('')+'</div>';
+  }
   function locCard(name){
     return `<div class="loc-card"><div class="loc-name">${name}</div></div>`;
   }
@@ -4104,20 +4448,21 @@ locForm.addEventListener('submit',function(e){
 
   // AI 短板与提升建议
   const weaknesses=[];
-  if(rank==='35')weaknesses.push('排名处于 20%–35%，成绩竞争力一般，建议用科研经历与文书表达弥补，多投递中科院院所与行业强校。');
-  else if(rank==='99')weaknesses.push('排名在 35% 以后，是当前主要短板，建议优先打磨文书与套磁话术，主攻竞争相对温和的院所与食品强校。');
-  if(eng==='none')weaknesses.push('英语尚未通过，是明显短板，建议尽早刷六级分数，同步准备专业英语与面试口语。');
-  else if(eng==='pass')weaknesses.push('英语仅刚过线，在高分段院校竞争中不占优，建议争取刷分并强化口语表达。');
-  if(pub==='none')weaknesses.push('暂无论文等科研产出，建议尽快补充一段大创 / 实验室项目，争取中文 / 英文论文位次，重点抓住预推免批次。');
-  if(comp==='none')weaknesses.push('缺少竞赛奖项背书，建议投递前补充相关学科竞赛或项目成果，丰富综合素质材料。');
-  if(level==='双非')weaknesses.push('双非背景在名校筛选中处于劣势，建议多投食品强校与中科院 / 联培项目，避开扎堆热门院校，用排名和科研拉开差距。');
-  if(tier==='C'||tier==='D')weaknesses.push('本科学科档位偏弱，文书需重点突出排名、科研经历与个人能力，优先投递食品强校与中科院联培项目。');
-  if(patent==='none')weaknesses.push('暂无专利产出，可在现有大创 / 项目中争取论文位次或专利申请，进一步丰富科研成果。');
+  if(rank==='35')weaknesses.push({w:'排名处于 20%–35%，成绩竞争力一般，建议用科研经历与文书表达弥补，多投递中科院院所与行业强校。',p:5});
+  else if(rank==='99')weaknesses.push({w:'排名在 35% 以后，是当前主要短板，建议优先打磨文书与套磁话术，主攻竞争相对温和的院所与食品强校。',p:5});
+  if(eng==='none')weaknesses.push({w:'英语尚未通过，是明显短板，建议尽早刷六级分数，同步准备专业英语与面试口语。',p:5});
+  else if(eng==='pass')weaknesses.push({w:'英语仅刚过线，在高分段院校竞争中不占优，建议争取刷分并强化口语表达。',p:3});
+  if(pub==='none')weaknesses.push({w:'暂无论文等科研产出，建议尽快补充一段大创 / 实验室项目，争取中文 / 英文论文位次，重点抓住预推免批次。',p:4});
+  if(comp==='none')weaknesses.push({w:'缺少竞赛奖项背书，建议投递前补充相关学科竞赛或项目成果，丰富综合素质材料。',p:3});
+  if(level==='双非')weaknesses.push({w:'双非背景在名校筛选中处于劣势，建议多投食品强校与中科院 / 联培项目，避开扎堆热门院校，用排名和科研拉开差距。',p:4});
+  if(tier==='C'||tier==='D')weaknesses.push({w:'本科学科档位偏弱，文书需重点突出排名、科研经历与个人能力，优先投递食品强校与中科院联培项目。',p:4});
+  if(patent==='none')weaknesses.push({w:'暂无专利产出，可在现有大创 / 项目中争取论文位次或专利申请，进一步丰富科研成果。',p:2});
   if(strengths.length===0)strengths.push('当前背景以均衡为主，建议结合排名、英语与科研进一步评估冲刺空间。');
-  if(weaknesses.length===0)weaknesses.push('背景整体较均衡，暂无明显短板，建议按冲 / 稳 / 保三档并行投递，重点打磨文书与模拟面试。');
+  if(weaknesses.length===0)weaknesses.push({w:'背景整体较均衡，暂无明显短板，建议按冲 / 稳 / 保三档并行投递，重点打磨文书与模拟面试。',p:0});
+  weaknesses.sort((a,b)=>b.p-a.p);
 
   document.getElementById('loc-strengths').innerHTML=strengths.map(a=>`<li>${a}</li>`).join('');
-  document.getElementById('loc-weaknesses').innerHTML=weaknesses.map(a=>`<li>${a}</li>`).join('');
+  document.getElementById('loc-weaknesses').innerHTML=weaknesses.map(a=>`<li>${a.w}</li>`).join('');
 
   const advice=[];
   if(rank==='35'||rank==='99')advice.push('排名是当前主要短板，建议优先打磨文书与套磁话术，多投递中科院院所与食品行业强校。');
@@ -4558,6 +4903,8 @@ function showView(name){
   else if(name==='past'){renderPastIndex();window.scrollTo({top:0,behavior:'auto'});}
   else if(name==='vip'){pcLoad();window.scrollTo({top:0,behavior:'auto'});}
   else if(name==='forum'){frmInit();window.scrollTo({top:0,behavior:'auto'});}
+  else if(name==='grad'){gradSchool='';gradCollege=-1;renderGrad();window.scrollTo({top:0,behavior:'auto'});}
+  else if(name==='tutors'){loadTutors();window.scrollTo({top:0,behavior:'auto'});}
   else{window.scrollTo({top:0,behavior:'auto'});}
   refreshVipLocks();
 }
@@ -8617,6 +8964,14 @@ function renderDue(){
     </div>`;
   }).join('');
 }
+/* 难度评级标签分级（数据待录入；空值不展示标签） */
+function diffClass(d){
+  if(/冲刺|偏高|高|5/.test(d))return 'd-high';
+  if(/热门|较高|4/.test(d))return 'd-midhigh';
+  if(/稳妥|中等|3/.test(d))return 'd-mid';
+  if(/保底|偏低|低|2|1/.test(d))return 'd-low';
+  return 'd-mid';
+}
 function renderLib(){
   const mats=[
     '成绩单（前五学期 · 盖章件）','排名 / 综测证明','英语成绩证明（四六级 / 雅思托福）',
@@ -8639,7 +8994,7 @@ function renderLib(){
         <div class="nc-title">【${x.n}】——${x.d}</div>
         <div class="nc-desc">2026 届推免 / 夏令营报名参考；招生名额、报录比与考核形式以该校官方通知为准，本站不列未经核实的数字。</div>
         <div class="nc-time">${x.t}</div>
-        <div class="net-tags"><span class="net-tag lvl">${x.lvl||''}</span><span class="net-tag">${x.cat||''}</span><span class="net-tag">${x.sess||''}</span></div>
+        <div class="net-tags"><span class="net-tag lvl">${x.lvl||''}</span><span class="net-tag">${x.cat||''}</span><span class="net-tag">${x.sess||''}</span>${x.diff?`<span class="net-tag diff ${diffClass(x.diff)}">${escHtml(x.diff)}</span>`:''}</div>
         ${x.url?`<div class="nc-link"><a href="${x.url}" target="_blank" rel="noopener noreferrer">🔗 查看官方通知</a></div>`:''}
         <details class="nc-mats">
           <summary>📋 该校投递材料清单</summary>
@@ -8699,16 +9054,21 @@ const pastMask=document.getElementById('pastMask');
 const pastList=document.getElementById('pastList');
 const pastTitle=document.getElementById('pastTitle');
 const pastSub=document.getElementById('pastSub');
-let pastSchool='',pastDept='',pastPh='all',pastTy='all';
-function pastSchoolNames(){return Object.keys(PAST_LIB);}
+let pastSchool='',pastDept='',pastPh='all',pastTy='all',pastYear='2026';
+function pastSchoolNames(){return Object.keys(PAST_CAMPUS);}
+function pastLvlOf(sch){
+  const g=(typeof GS_LIB!=='undefined'&&GS_LIB||[]).find(x=>x.n===sch);
+  return (g&&g.lvl)||'一本';
+}
 function renderPastIndex(){
   const grid=document.getElementById('pastGrid');if(!grid)return;
-  const schools=Object.keys(PAST_CAMPUS);
+  const schools=pastSchoolNames();
   if(!schools.length){grid.innerHTML='<div class="campus-empty">暂无回忆，欢迎投稿补充。</div>';return;}
-  const sorted=schools.slice().sort((a,b)=>((PAST_LIB[a]?0:1)-(PAST_LIB[b]?0:1)));
+  const sorted=schools.slice().sort((a,b)=>rankOf(a)-rankOf(b));
   grid.innerHTML=sorted.map(sch=>{
     const depts=PAST_CAMPUS[sch];
     const hasPast=!!PAST_LIB[sch];
+    const lvl=pastLvlOf(sch);
     const sessSet=[...new Set(depts.flatMap(d=>d.sess))];
     const sessTags=sessSet.map(s=>`<span class="net-tag">${escHtml(s)}</span>`).join('');
     const short=campusShort(sch);
@@ -8724,7 +9084,7 @@ function renderPastIndex(){
     }).join('');
     return `<div class="past-school-card">
       <div class="past-head">${badge}
-        <div><div class="past-school-name">${escHtml(sch)}</div><div class="past-tags">${sessTags}</div></div>
+        <div><div class="past-school-name">${escHtml(sch)} <span class="past-lvl-badge">${escHtml(lvl)}</span></div><div class="past-tags">${sessTags}</div></div>
       </div>
       <div class="past-depts">${deptHtml}</div>
     </div>`;
@@ -8734,18 +9094,14 @@ function renderPastIndex(){
     openPast(b.dataset.school,b.dataset.dept);
   }));
 }
-function renderSchoolChips(){
-  const row=document.getElementById('pastSchoolChips');
-  row.innerHTML=pastSchoolNames().map(n=>`<button type="button" class="past-chip ${n===pastSchool?'active':''}" data-school="${escHtml(n)}">${escHtml(n)}</button>`).join('');
-}
 function openPast(school,dept){
-  pastSchool=school;pastDept=dept||'';pastPh='all';pastTy='all';
+  pastSchool=school;pastDept=dept||'';pastPh='all';pastTy='all';pastYear='2026';
   document.body.style.overflow='hidden';
   pastTitle.textContent=school+' · 真题回忆';
   pastSub.textContent=(pastDept&&pastDept!=='（全院方向）')?pastDept:'';
   document.querySelectorAll('#pastPhaseChips .past-chip').forEach(c=>c.classList.toggle('active',c.dataset.ph==='all'));
   document.querySelectorAll('#pastTypeChips .past-chip').forEach(c=>c.classList.toggle('active',c.dataset.ty==='all'));
-  renderSchoolChips();
+  document.querySelectorAll('#pastYearChips .past-chip').forEach(c=>c.classList.toggle('active',c.dataset.yr==='2026'));
   renderPastList();
   pastMask.classList.add('open');
 }
@@ -8760,8 +9116,12 @@ function openPastIndex(){
   openPast(names[0],'');
 }
 function renderPastList(){
-  const items=(PAST_LIB[pastSchool]||[]).filter(it=>(pastPh==='all'||it.ph===pastPh)&&(pastTy==='all'||it.ty===pastTy));
-  if(!items.length){pastList.innerHTML='<div class="past-empty">该院校此分类暂无回忆，欢迎投稿补充。</div>';return;}
+  const items=(PAST_LIB[pastSchool]||[]).filter(it=>{
+    const y=String(it.year||'2026');
+    if(y!==pastYear)return false;
+    return (pastPh==='all'||it.ph===pastPh)&&(pastTy==='all'||it.ty===pastTy);
+  });
+  if(!items.length){pastList.innerHTML=`<div class="past-empty">${escHtml(pastYear)} 年该院校暂无回忆，欢迎投稿补充。</div>`;return;}
   pastList.innerHTML=items.map(it=>{
     const qs=(it.qs||[]).map(q=>`<li>${escHtml(q)}</li>`).join('');
     return `<div class="past-item">
@@ -8773,6 +9133,12 @@ function renderPastList(){
   }).join('');
   refreshVipLocks();
 }
+document.getElementById('pastYearChips').addEventListener('click',e=>{
+  const c=e.target.closest('.past-chip');if(!c)return;
+  pastYear=c.dataset.yr;
+  document.querySelectorAll('#pastYearChips .past-chip').forEach(x=>x.classList.toggle('active',x===c));
+  renderPastList();
+});
 document.getElementById('pastPhaseChips').addEventListener('click',e=>{
   const c=e.target.closest('.past-chip');if(!c)return;
   pastPh=c.dataset.ph;
@@ -8784,10 +9150,6 @@ document.getElementById('pastTypeChips').addEventListener('click',e=>{
   pastTy=c.dataset.ty;
   document.querySelectorAll('#pastTypeChips .past-chip').forEach(x=>x.classList.toggle('active',x===c));
   renderPastList();
-});
-document.getElementById('pastSchoolChips').addEventListener('click',e=>{
-  const c=e.target.closest('.past-chip');if(!c)return;
-  openPast(c.dataset.school,'');
 });
 function closePast(){pastMask.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('pastClose').addEventListener('click',closePast);
@@ -8889,6 +9251,32 @@ const PE_VOCAB=[
   {w:"sensory evaluation",ipa:"/ˈsɛnsəri ɪˌvæljuˈeɪʃn/",cn:"感官评定；由评定人员通过味觉、嗅觉、视觉等评价产品品质"},
   {w:"peroxide value",ipa:"/pəˈrɒksaɪd ˈvæljuː/",cn:"过氧化值；衡量油脂初期氧化酸败程度的指标"},
   {w:"free fatty acid",ipa:"/friː ˈfæti ˈæsɪd/",cn:"游离脂肪酸；油脂水解释放的脂肪酸，其含量反映脂肪水解变质"}
+ ]},
+ {cat:"酶学与发酵工程",words:[
+  {w:"enzyme immobilization",ipa:"/ˈenzaɪm ɪˌmoʊbəlaɪˈzeɪʃn/",cn:"酶固定化；将酶结合到载体上以提高稳定性并便于回收重复使用"},
+  {w:"optimum pH",ipa:"/ˈɑːptɪməm piː eɪtʃ/",cn:"最适 pH；酶催化活性达到最高时的酸碱度"},
+  {w:"optimum temperature",ipa:"/ˈɑːptɪməm ˈtemprətʃər/",cn:"最适温度；酶催化效率最高、又不致失活的温度范围"},
+  {w:"substrate specificity",ipa:"/ˈsʌbstreɪt ˌspesɪˈfɪsəti/",cn:"底物特异性；一种酶通常只作用于特定结构底物的特性"},
+  {w:"kinetic parameter",ipa:"/kɪˈnɛtɪk pəˈræmɪtər/",cn:"动力学参数；如米氏常数 Km、最大反应速率 Vmax，用于描述酶反应速度"},
+  {w:"metabolite",ipa:"/məˈtæbəlaɪt/",cn:"代谢产物；微生物发酵过程中生成的有机酸、醇、酯等物质"},
+  {w:"fermentation broth",ipa:"/ˌfɜːrmenˈteɪʃn brɔːθ/",cn:"发酵液；含有菌体、代谢产物与残余培养基的液态发酵体系"},
+  {w:"batch fermentation",ipa:"/bætʃ ˌfɜːrmenˈteɪʃn/",cn:"分批发酵；一次性投料、培养结束后放罐的发酵方式"},
+  {w:"continuous fermentation",ipa:"/kənˈtɪnjuəs ˌfɜːrmenˈteɪʃn/",cn:"连续发酵；连续补料并连续放罐、维持稳定培养状态的发酵方式"},
+  {w:"downstream processing",ipa:"/ˈdaʊnstriːm ˈprɑːsesɪŋ/",cn:"下游加工；发酵结束后分离、提取、纯化目标产物的工艺环节"},
+  {w:"strain improvement",ipa:"/streɪn ɪmˈpruːvmənt/",cn:"菌种改良；通过选育、诱变或基因改造提高菌株产量与性能"}
+ ]},
+ {cat:"食品分析与质量控制",words:[
+  {w:"analytical method",ipa:"/ˌænəˈlɪtɪkl ˈmɛθəd/",cn:"分析方法；用于定量或定性测定食品成分的实验方法"},
+  {w:"recovery rate",ipa:"/rɪˈkʌvəri reɪt/",cn:"回收率；加标测得量与理论加入量之比，反映方法准确度"},
+  {w:"precision",ipa:"/prɪˈsɪʒn/",cn:"精密度；多次平行测定结果之间的一致程度"},
+  {w:"accuracy",ipa:"/ˈækjərəsi/",cn:"准确度；测定值与真实值之间的接近程度"},
+  {w:"limit of detection",ipa:"/ˈlɪmɪt əv dɪˈtɛkʃn/",cn:"检出限（LOD）；方法能够可靠检出目标物的最低浓度"},
+  {w:"calibration",ipa:"/ˌkælɪˈbreɪʃn/",cn:"校准；用标准溶液建立仪器响应与浓度之间对应关系的过程"},
+  {w:"spike recovery",ipa:"/spaɪk rɪˈkʌvəri/",cn:"加标回收；向样品中加入已知量标准品后测定，以验证方法可靠性"},
+  {w:"quality control",ipa:"/ˈkwɑːləti kənˈtroʊl/",cn:"质量控制；监控原料、过程与成品是否符合标准的管理活动"},
+  {w:"specification",ipa:"/ˌspesɪfɪˈkeɪʃn/",cn:"规格标准；对产品成分、指标与性状作出的明确规定"},
+  {w:"shelf-life test",ipa:"/ʃelf laɪf test/",cn:"货架期试验；通过贮藏加速试验预测产品保持品质与安全的期限"},
+  {w:"panelist",ipa:"/ˈpænəlɪst/",cn:"评定员；参加感官评定、对产品品质进行打分或描述的人员"}
  ]}
 ];
 const PE_ABS=[
@@ -8900,7 +9288,13 @@ const PE_ABS=[
   cn:"发酵食品通过微生物的受控生长与代谢制成，微生物将原料转化为风味、质地与营养特性更佳的产品。发酵剂因酸化稳定、产香可控且安全性良好而被选用，并在工业化发酵的标准化过程中发挥核心作用。"},
  {src:"练习节选 · 脂质氧化与抗氧化",
   en:"Lipid oxidation is a major cause of quality deterioration in oils and fat-containing foods, leading to off-flavors, rancidity, and reduced nutritional value. Natural antioxidants such as polyphenols and tocopherols can scavenge free radicals and slow the oxidation rate, while the storage conditions also affect the final shelf life.",
-  cn:"脂质氧化是油脂及含脂食品品质劣变的主要原因，会导致异味、酸败并降低营养价值；多酚、生育酚等天然抗氧化剂可清除自由基、延缓氧化速率，而贮藏条件同样影响最终货架期。"}
+  cn:"脂质氧化是油脂及含脂食品品质劣变的主要原因，会导致异味、酸败并降低营养价值；多酚、生育酚等天然抗氧化剂可清除自由基、延缓氧化速率，而贮藏条件同样影响最终货架期。"},
+ {src:"练习节选 · 淀粉糊化与老化",
+  en:"Starch gelatinization occurs when starch granules absorb water and swell under heating, forming a viscous paste. Upon cooling, the starch molecules reassociate and the paste gradually hardens, a process known as retrogradation. Controlling retrogradation is important for extending the soft texture of staple foods.",
+  cn:"淀粉在加热下吸水溶胀、形成黏稠糊状物，即淀粉糊化；冷却后淀粉分子重新缔合、糊体逐渐变硬，这一过程称为老化（回生）。控制老化对于延长主食类食品的柔软质地十分重要。"},
+ {src:"练习节选 · 功能性食品与膳食纤维",
+  en:"Functional foods provide not only basic nutrition but also physiological benefits, such as improving gut function or reducing the risk of chronic disease. Dietary fiber, a key component of many functional products, resists digestion in the small intestine and contributes to intestinal health and blood glucose regulation.",
+  cn:"功能性食品不仅提供基础营养，还带来生理益处，例如改善肠道功能或降低慢性病风险。膳食纤维是许多功能性产品的重要成分，在小肠中不易被消化，并有助于肠道健康与血糖调节。"}
 ];
 const PE_SENT=[
  {en:"The extent to which the Maillard reaction proceeds is largely determined by the temperature and water activity of the system.",
@@ -8920,7 +9314,13 @@ const PE_SENT=[
   cn:"人们普遍认为，稳定的发酵剂连同标准化的工艺参数，对于工业生产中再现一致的感官品质至关重要。"},
  {en:"Food safety relies on the systematic identification of hazards, which may arise from raw materials, processing, or storage, and on the implementation of corresponding control measures.",
   parts:["主句：Food safety relies on A and on B（食品安全依赖于 A，并依赖于 B）","A：the systematic identification of hazards（对危害的系统识别）","非限制性定语从句：which may arise from raw materials, processing, or storage，修饰 hazards（危害可能来自原料、加工或贮藏）","B：the implementation of corresponding control measures（相应控制措施的落实）"],
-  cn:"食品安全依赖于对危害的系统识别（危害可能来自原料、加工或贮藏），并依赖于相应控制措施的落实。"}
+  cn:"食品安全依赖于对危害的系统识别（危害可能来自原料、加工或贮藏），并依赖于相应控制措施的落实。"},
+ {en:"The enzyme retained its activity over a wide range of pH values, although the reaction rate decreased sharply when the temperature exceeded the optimum level.",
+  parts:["主句：The enzyme retained its activity over a wide range of pH values（该酶在较宽 pH 范围内保持活性）","让步状语从句：although the reaction rate decreased sharply（但反应速率急剧下降）","时间状语：when the temperature exceeded the optimum level（当温度超过最适水平时）"],
+  cn:"该酶在较宽 pH 范围内保持活性；不过当温度超过最适水平后，反应速率急剧下降。"},
+ {en:"Sensory panelists were asked to score the samples according to appearance, aroma, taste and texture, and the results were compared with the instrumental measurements.",
+  parts:["主句被动语态：Sensory panelists were asked to score the samples（要求感官评定员对样品打分）","状语：according to appearance, aroma, taste and texture（按外观、香气、滋味与质地）","并列分句：and the results were compared with the instrumental measurements（并将结果与仪器测定值进行比较）"],
+  cn:"要求感官评定员按外观、香气、滋味与质地对样品打分，并将评定结果与仪器测定值进行比较。"}
 ];
 let peCat=0;
 function renderPeCat(){
@@ -9206,19 +9606,51 @@ function bindGuideSlots(){
     guideTip();
   });
 }
+function slotLabel(s){
+  const x=GS_LIB[+s.school];
+  const school=x?x.n:(s.dept||'未填单位');
+  const dept=s.dept?(' · '+s.dept):'';
+  const major=s.major?(' · '+s.major):'';
+  const mode=s.mode?('（'+s.mode+'）'):'';
+  return school+dept+major+mode;
+}
 function guideTip(){
   const tip=document.getElementById('guideSimTip');if(!tip)return;
   const vals=guideSlotsData.map(s=>s.level);
   if(vals.every(v=>v==='未定')){tip.textContent='先按冲 / 稳 / 保确定三个志愿定位，再核对系统内志愿个数与排序规则。';return;}
   const order={冲刺:1,稳妥:2,保底:3,未定:4};
   const named=vals.filter(v=>v!=='未定');
-  const bad=named.some((v,i)=>named.slice(i+1).some(x=>order[x]<order[v]));
+  const badOrder=named.some((v,i)=>named.slice(i+1).some(x=>order[x]<order[v]));
   const has=k=>vals.includes(k);
-  let msg=bad?'⚠️ 志愿定位顺序可能靠前：保底 / 稳妥尽量排在冲刺之后，避免保底占住冲刺位。':'建议志愿顺序：冲刺 → 稳妥 → 保底，保底院校不要挤占冲刺位。';
-  if(!has('保底'))msg+=' 目前未安排保底志愿，建议补充一所稳妥可上岸的院校。';
-  if(!has('冲刺'))msg+=' 目前未安排冲刺志愿，可结合自身条件考虑一所目标院校。';
-  tip.textContent=msg;
+  const msgs=[];
+  if(badOrder)msgs.push('⚠️ 志愿定位顺序可能靠前：保底 / 稳妥尽量排在冲刺之后，避免保底占住冲刺位。');
+  else msgs.push('建议志愿顺序：冲刺 → 稳妥 → 保底，保底院校不要挤占冲刺位。');
+  if(!has('冲刺'))msgs.push('目前未安排冲刺志愿，可结合自身条件考虑一所目标院校。');
+  if(!has('稳妥'))msgs.push('目前未安排稳妥志愿，建议补充一所与自身条件匹配的院校，避免两头落空。');
+  if(!has('保底'))msgs.push('目前未安排保底志愿，建议补充一所稳妥可上岸的院校。');
+  // 重复院校检测
+  const seen={};
+  guideSlotsData.forEach(s=>{
+    if(!s.school)return;
+    const key=s.school+'|'+(s.dept||'');
+    seen[key]=(seen[key]||0)+1;
+  });
+  const dup=Object.keys(seen).filter(k=>seen[k]>1);
+  if(dup.length)msgs.push('⚠️ 有重复填报的招生单位 / 院系，请确认是否为同一志愿重复填写。');
+  tip.textContent=msgs.join(' ');
 }
+const guideCopy=document.getElementById('guideCopy');
+if(guideCopy)guideCopy.addEventListener('click',()=>{
+  const titles=['志愿一 · 第一志愿','志愿二 · 平行志愿','志愿三 · 平行志愿'];
+  const lines=guideSlotsData.map((s,i)=>{
+    const loc=s.level&&s.level!=='未定'?s.level:'';
+    const head=titles[i]+(loc?'（'+loc+'）':'');
+    const body=slotFilled(s)?slotLabel(s):'未填报';
+    return head+'：'+body;
+  });
+  const text='【小凯食品保研 · 志愿填报模拟方案】\n'+lines.join('\n')+'\n（模拟方案，正式填报以教育部推免服务系统与目标院校通知为准。）';
+  copyText(text,guideCopy);
+});
 function renderGuidePit(){
   const box=document.getElementById('guidePitfalls');
   box.innerHTML=GUIDE_PITFALLS.map((p,i)=>{
@@ -9497,12 +9929,6 @@ function renderCampus(){
         </div>
       </div>
       <div class="c-depts">${depts}</div>
-      <div class="c-meta">
-        <div>招生名额：以官方通知为准</div>
-        <div>报录比：以官方通知为准</div>
-        <div>考核形式：以官方通知为准</div>
-      </div>
-      ${x0.url?`<div class="c-link"><a href="${escHtml(x0.url)}" target="_blank" rel="noopener noreferrer">🔗 查看官方通知</a></div>`:''}
     </div>`;
   }).join('');
   if(pager){
@@ -9761,28 +10187,54 @@ fillMentSchoolSelect();
 renderMentor();
 
 /* ================= P0：保研管家 · 材料清单 ================= */
-const CK_ITEMS=['成绩单（前五学期）盖章件','排名证明 / 综测排名','英语成绩证明（四六级 / 雅思托福）','个人陈述 / 自我介绍稿','简历（CV）','推荐信 / 推荐人联系方式','科研 / 大创 / 竞赛证明材料','专利 / 论文 / 获奖证书扫描件','身份证 / 学生证复印件','报名材料归档备份'];
+const CK_GROUPS=[
+ {key:'summer',title:'夏令营申请材料',note:'6–7 月夏令营投递前备齐；份数与格式以目标院校当年通知为准。',items:[
+  {name:'本科成绩单（前五学期 · 盖章件）',req:true,note:'教务系统打印并加盖公章；建议 PDF 与纸质各备一份'},
+  {name:'专业排名 / 综测排名证明',req:true,note:'由学院或教务出具，注明排名与总人数'},
+  {name:'英语成绩证明（四六级 / 雅思托福）',req:true,note:'附成绩单扫描件；未出分可先填预估分数'},
+  {name:'个人陈述 / 自我介绍稿',req:true,note:'突出研究兴趣、科研经历与报考动机'},
+  {name:'简历（CV）',req:true,note:'一页为主，教育背景、科研、竞赛与成果分列'},
+  {name:'推荐信 / 推荐人联系方式',req:false,note:'部分院校要求 1–2 封，提前与推荐老师沟通'},
+  {name:'科研 / 大创 / 竞赛证明材料',req:true,note:'立项书、结题报告、获奖证书等扫描件'},
+  {name:'专利 / 论文 / 获奖证书扫描件',req:false,note:'有成果再附，标注本人位次与署名'},
+  {name:'身份证 / 学生证复印件',req:true,note:'正反面复印，随纸质材料一并归档'},
+  {name:'报名材料归档备份',req:true,note:'PDF 按「院校-材料名」命名，本地与云盘双备份'}
+ ]},
+ {key:'pre',title:'预推免 / 九推补充材料',note:'8–9 月预推免与九推阶段按需补充；与夏令营材料合并归档。',items:[
+  {name:'新增学期成绩单与排名更新',req:true,note:'若已出第六学期成绩，及时更新排名证明'},
+  {name:'夏令营经历与面试记录复盘',req:false,note:'记录入营、考核反馈与待补短板，便于预推免改进'},
+  {name:'套磁邮件往来记录',req:false,note:'保存与导师沟通的邮件正文与回复，便于跟进'},
+  {name:'获奖 / 成果补充扫描件',req:false,note:'新增论文、专利、奖项等材料及时补入'},
+  {name:'推免系统填报信息预填表',req:true,note:'预填招生单位、院系所、专业与学习方式，正式填报时核对'}
+ ]}
+];
+const CK_TOTAL=CK_GROUPS.reduce((s,g)=>s+g.items.length,0);
 const ckList=document.getElementById('ckList');
 const ckBar=document.getElementById('ckBar');
 let ckDone=new Set();
 try{ckDone=new Set(JSON.parse(localStorage.getItem('xk_mats')||'[]'));}catch(_){}
 function saveCk(){try{localStorage.setItem('xk_mats',JSON.stringify([...ckDone]));}catch(_){}}
 function renderCk(){
-  ckList.innerHTML=CK_ITEMS.map((it,i)=>{
-    const done=ckDone.has(i);
-    return `<div class="ck-item ${done?'done':''}">
-      <input type="checkbox" id="ck${i}" data-i="${i}" ${done?'checked':''}/>
-      <label for="ck${i}">${it}</label>
-    </div>`;
+  ckList.innerHTML=CK_GROUPS.map((g,gi)=>{
+    const rows=g.items.map((it,ii)=>{
+      const key=gi+'-'+ii;
+      const done=ckDone.has(key);
+      const tag=it.req?'<span class="ck-tag req">必备</span>':'<span class="ck-tag opt">可选</span>';
+      return `<div class="ck-item ${done?'done':''}">
+        <input type="checkbox" id="ck${gi}-${ii}" data-k="${key}" ${done?'checked':''}/>
+        <label for="ck${gi}-${ii}"><span class="ck-name">${it.name}</span>${tag}<span class="ck-note">${it.note}</span></label>
+      </div>`;
+    }).join('');
+    return `<div class="ck-group"><div class="ck-group-head"><h4>${g.title}</h4><p>${g.note}</p></div><div class="ck-rows">${rows}</div></div>`;
   }).join('');
-  const pct=Math.round(ckDone.size/CK_ITEMS.length*100);
+  const pct=Math.round(ckDone.size/CK_TOTAL*100);
   ckBar.style.width=pct+'%';
   renderDash();
 }
 ckList.addEventListener('change',e=>{
   const c=e.target.closest('input[type=checkbox]');if(!c)return;
-  const i=+c.dataset.i;
-  c.checked?ckDone.add(i):ckDone.delete(i);
+  const k=c.dataset.k;
+  c.checked?ckDone.add(k):ckDone.delete(k);
   saveCk();renderCk();
 });
 renderCk();
@@ -9792,7 +10244,7 @@ function renderDash(){
   const keys=Object.keys(mine);
   const applied=keys.filter(k=>['已投递','待面试','已录取'].includes(mine[k].status)).length;
   let pending=0,pct=0;
-  try{pending=CK_ITEMS.length-ckDone.size;pct=Math.round(ckDone.size/CK_ITEMS.length*100);}catch(_){}
+  try{pending=CK_TOTAL-ckDone.size;pct=Math.round(ckDone.size/CK_TOTAL*100);}catch(_){}
   const now=new Date();now.setHours(0,0,0,0);
   const week=now.getTime()+7*86400000;
   const due=GS_LIB.map(x=>parseDue(x.t)).filter(d=>d&&d>=now&&d<=week).length;
@@ -11614,7 +12066,7 @@ function renderOverview(){
     try{
       const tlTotal=TL_PLAN.reduce((s,st)=>s+st.tasks.length,0);
       const tlDoneN=Object.keys(tlDone||{}).filter(k=>tlDone[k]).length;
-      todo=Math.max(0,CK_ITEMS.length-ckDone.size)+Math.max(0,tlTotal-tlDoneN);
+      todo=Math.max(0,CK_TOTAL-ckDone.size)+Math.max(0,tlTotal-tlDoneN);
     }catch(_){}
     o('ovTodo').textContent=todo;
   }
@@ -11779,7 +12231,11 @@ const TASKS=[
   {key:'ps',cat:'ps',view:'tools',sub:'ps',icon:'📝',title:'生成一份个人陈述',points:5,desc:'AI 辅助完成个人陈述初稿'},
   {key:'intro',cat:'intro',view:'tools',sub:'eng',icon:'🗣️',title:'生成一份自我介绍',points:5,desc:'一键生成面试自我介绍草稿'},
   {key:'email',cat:'email',view:'tools',sub:'email',icon:'✉️',title:'写一封套磁邮件',points:5,desc:'生成给导师的套磁邮件初稿'},
-  {key:'rec',cat:null,view:'tools',sub:'rec',icon:'🤝',title:'生成推荐信素材',points:5,desc:'整理推荐信要点与素材清单'}
+  {key:'rec',cat:null,view:'tools',sub:'rec',icon:'🤝',title:'生成推荐信素材',points:5,desc:'整理推荐信要点与素材清单'},
+  {key:'interview',cat:null,view:'tools',sub:'iv_bank',icon:'📝',title:'刷3道面试真题',points:5,desc:'抽练专业与科研经历面试题'},
+  {key:'english',cat:null,view:'tools',sub:'pro_eng',icon:'🔤',title:'背10个专业单词',points:5,desc:'食品专业核心词汇打卡'},
+  {key:'school',cat:null,view:'campus',sub:null,icon:'🏫',title:'查看1所目标院校',points:5,desc:'浏览院校库招生信息'},
+  {key:'application',cat:null,view:'tools',sub:'apply',icon:'📮',title:'更新1条投递状态',points:5,desc:'在投递管理中更新进展'}
 ];
 function pcTodayStr(){const d=new Date();return d.toISOString().slice(0,10);}
 function pcEl(id){return document.getElementById(id);}
@@ -12046,6 +12502,101 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 </script>
 <script>
+/* ===== 导师信息库 · 云端导师名录 ===== */
+const TU={all:[],openId:null};
+const tuSchoolSel=document.getElementById('tuSchool');
+const tuDirSel=document.getElementById('tuDir');
+const tuDiffSel=document.getElementById('tuDiff');
+const tuList=document.getElementById('tuList');
+function tuVipUnlock(){return currentTier()==='vip'||currentTier()==='svip';}
+function tuDiffClass(t){if(t==='热门')return 'hot';if(t==='保底')return 'low';return 'mid';}
+async function loadTutors(){
+  if(!tuList)return;
+  if(!sbReady||!currentUser){tuList.innerHTML='<div class="tu-empty">请先登录后浏览导师信息库。</div>';return;}
+  tuList.innerHTML='<div class="tu-empty">导师名录加载中…</div>';
+  try{
+    const {data,error}=await sbClient.from('supervisors').select('*').order('school_name',{ascending:true});
+    if(error)throw error;
+    TU.all=data||[];
+    tuFillFilters();
+    tuRender();
+  }catch(e){console.error('[导师库] 加载失败：',e);tuList.innerHTML='<div class="tu-empty">导师名录加载失败，请稍后重试。</div>';}
+}
+function tuFillFilters(){
+  const schools=[...new Set(TU.all.map(t=>t.school_name).filter(Boolean))].sort();
+  const dirs=[...new Set(TU.all.flatMap(t=>t.research_directions||[]).filter(Boolean))].sort();
+  if(tuSchoolSel)tuSchoolSel.innerHTML='<option value="">院校：全部</option>'+schools.map(s=>`<option>${escHtml(s)}</option>`).join('');
+  if(tuDirSel)tuDirSel.innerHTML='<option value="">研究方向：全部</option>'+dirs.map(d=>`<option>${escHtml(d)}</option>`).join('');
+}
+function tuFiltered(){
+  const sc=tuSchoolSel?tuSchoolSel.value:'';
+  const dr=tuDirSel?tuDirSel.value:'';
+  const diff=tuDiffSel?tuDiffSel.value:'';
+  return TU.all.filter(t=>{
+    if(sc&&t.school_name!==sc)return false;
+    if(dr&&!(t.research_directions||[]).includes(dr))return false;
+    if(diff&&t.difficulty_tag!==diff)return false;
+    return true;
+  });
+}
+function tuRender(){
+  if(!tuList)return;
+  const rows=tuFiltered();
+  if(!rows.length){tuList.innerHTML='<div class="tu-empty">暂无符合条件的导师，可调整筛选条件。</div>';return;}
+  const vip=tuVipUnlock();
+  tuList.innerHTML=rows.map(t=>{
+    const dirs=(t.research_directions||[]).map(d=>`<span class="tu-dir-tag">${escHtml(d)}</span>`).join('');
+    const diff=t.difficulty_tag?`<span class="tu-diff ${tuDiffClass(t.difficulty_tag)}">${escHtml(t.difficulty_tag)}</span>`:'';
+    const open=TU.openId===t.id;
+    const head=`<div class="tu-card-head" data-tu-open="${t.id}">
+      <div>
+        <div class="tu-name">${escHtml(t.name)} <span style="font-weight:400;font-size:13px;color:var(--dim);">· ${escHtml(t.title||'')}</span></div>
+        <div class="tu-sub">${escHtml(t.school_name||'')} · ${escHtml(t.college||'')}</div>
+        <div class="tu-tags">${dirs}${diff}</div>
+      </div>
+      <div style="color:var(--dim);font-size:13px;">${open?'收起 ▲':'展开 ▼'}</div>
+    </div>`;
+    let detail='';
+    if(open){
+      const summary=t.research_summary?`<div><div class="tu-field-label">研究方向简介</div><div class="tu-field-body">${escHtml(t.research_summary)}</div></div>`:'';
+      let vipBody;
+      if(vip){
+        vipBody=[
+          t.representative_works?`<div><div class="tu-field-label">代表性成果</div><div class="tu-field-body">${escHtml(t.representative_works)}</div></div>`:'',
+          t.admission_preference?`<div><div class="tu-field-label">招生偏好</div><div class="tu-field-body">${escHtml(t.admission_preference)}</div></div>`:'',
+          t.contact_note?`<div><div class="tu-field-label">联系方式备注</div><div class="tu-field-body">${escHtml(t.contact_note)}</div></div>`:'',
+          t.official_url?`<div><div class="tu-field-label">官方主页</div><div class="tu-field-body"><a href="${escHtml(t.official_url)}" target="_blank" rel="noopener noreferrer">${escHtml(t.official_url)} ↗</a></div></div>`:'',
+          t.application_tip?`<div><div class="tu-field-label">套磁建议</div><div class="tu-field-body">${escHtml(t.application_tip)}</div></div>`:''
+        ].join('');
+        if(!vipBody)vipBody='<div class="tu-field-body" style="color:var(--dim)">该导师的进阶信息待补充。</div>';
+      }else{
+        vipBody=`<div class="tu-lock"><p>代表性成果、招生偏好、联系方式与套磁建议为 VIP / SVIP 内容。</p><button type="button" class="btn btn-gold" data-vip-gate>🔓 开通会员查看</button></div>`;
+      }
+      detail=`<div class="tu-detail">${summary}${vipBody}<div class="tu-actions"><button type="button" class="btn btn-ghost" data-tu-mail="${t.id}">✉️ 生成定制套磁信</button></div></div>`;
+    }
+    return `<div class="tu-card">${head}${detail}</div>`;
+  }).join('');
+}
+function tuMail(t){
+  showView('tools');showSub('email');
+  const setEm=(idf,v)=>{const f=document.getElementById(idf);if(f){f.value=v;f.dataset.touched='1';}};
+  setEm('em_tname',t.name||'');
+  setEm('em_ttitle',t.title||'');
+  setEm('em_tdir',(t.research_directions||[]).join('、')||(t.research_summary||''));
+  if(typeof renderEmail==='function')renderEmail();
+}
+if(tuList){
+  tuList.addEventListener('click',e=>{
+    const open=e.target.closest('[data-tu-open]');
+    if(open){TU.openId=TU.openId===open.dataset.tuOpen?null:open.dataset.tuOpen;tuRender();return;}
+    const mail=e.target.closest('[data-tu-mail]');
+    if(mail){const t=TU.all.find(x=>String(x.id)===String(mail.dataset.tuMail));if(t)tuMail(t);return;}
+    const gate=e.target.closest('[data-vip-gate]');
+    if(gate){e.preventDefault();showView('vip');}
+  });
+}
+[tuSchoolSel,tuDirSel,tuDiffSel].forEach(s=>{if(s)s.addEventListener('change',tuRender);});
+
 /* ===== 保研问答互助 ===== */
 const FRM={cat:'全部',posts:[],replies:[],current:null,authors:{},chipsBuilt:false};
 const FRM_CATS=['全部','院校投递','面试经验','文书技巧','其他'];
@@ -12291,6 +12842,424 @@ document.addEventListener('DOMContentLoaded',function(){
   if(sub)sub.addEventListener('click',frmSubmitPost);
   const mask=frmEl('frmComposerMask');
   if(mask)mask.addEventListener('click',e=>{if(e.target===mask)frmCloseComposer();});
+});
+</script>
+
+<script>
+/* ================= Phase1：投递管理 / offer对比 / 成绩换算 / 成长档案 ================= */
+(function(){
+  const APPLY_LIMIT_FREE=10;
+  let applyRows=[];
+  let editingId=null;
+
+  function applyEl(id){return document.getElementById(id);}
+  function isVipUser(){return currentTier()==='vip'||currentTier()==='svip';}
+
+  async function awardTask(key,points){
+    if(typeof PC==='undefined'||PC.guest||!currentUser)return;
+    if(PC.tasksDone[key])return;
+    const uid=currentUser.id;
+    const pts=points||5;
+    try{
+      const ex=await sbClient.from('points_log').select('id').eq('user_id',uid).eq('reason','task').eq('remark',key).limit(1);
+      if(ex.data&&ex.data.length){PC.tasksDone[key]=true;return;}
+      const cur=await sbClient.from('profiles').select('points').eq('id',uid).single();
+      const base=(cur.data&&cur.data.points)||0;
+      await sbClient.from('profiles').update({points:base+pts}).eq('id',uid);
+      await sbClient.from('points_log').insert({user_id:uid,change:pts,reason:'task',remark:key});
+      await sbClient.from('user_task_log').upsert({user_id:uid,task_id:key,task_date:new Date().toISOString().slice(0,10)},{onConflict:'user_id,task_id,task_date'});
+      PC.points=base+pts;PC.tasksDone[key]=true;
+      if(typeof pcRender==='function')pcRender();
+    }catch(e){console.error('[任务] 记录失败：',e);}
+  }
+
+  function statusBadge(status){
+    let cls='';
+    if(status==='优营')cls='s-done';
+    else if(status==='未通过')cls='s-fail';
+    else if(status==='放弃')cls='s-drop';
+    return `<span class="status-badge ${cls}">${escHtml(status)}</span>`;
+  }
+
+  function applyRenderArchive(){
+    const box=applyEl('applyArchive');if(!box)return;
+    const total=applyRows.length;
+    const ry=applyRows.filter(r=>r.status==='入营').length;
+    const yy=applyRows.filter(r=>r.status==='优营').length;
+    const streak=(typeof PC!=='undefined'?PC.streak:0);
+    const points=(typeof PC!=='undefined'?PC.points:0);
+    box.innerHTML=[
+      ['📮',total,'投递院校'],
+      ['🎓',ry,'已入营'],
+      ['🏆',yy,'拿到优营'],
+      ['🔥',streak,'连续签到'],
+      ['⭐',points,'累计积分']
+    ].map(s=>`<div class="archive-stat"><div class="as-num">${s[1]}</div><div class="as-lbl">${s[0]} ${s[2]}</div></div>`).join('');
+  }
+
+  function applyRenderList(){
+    const list=applyEl('applyList');if(!list)return;
+    if(!applyRows.length){list.innerHTML='<div class="empty-note">还没有投递记录，在左侧添加第一所目标院校吧。</div>';return;}
+    list.innerHTML=applyRows.map(r=>{
+      const meta=[r.college||'',r.major||'',r.batch, r.deadline?('截止 '+escHtml(r.deadline)):'' ].filter(Boolean).join(' · ');
+      const remark=r.remark?`<div class="apply-item-meta">备注：${escHtml(r.remark)}</div>`:'';
+      return `<div class="apply-item" data-id="${r.id}">
+        <div class="apply-item-top">
+          <div class="apply-item-school">${escHtml(r.school_name)}</div>
+          ${statusBadge(r.status)}
+        </div>
+        <div class="apply-item-meta">${meta}</div>
+        ${remark}
+        <div class="apply-item-actions">
+          <button type="button" class="mini-btn" data-edit="${r.id}">编辑</button>
+          <button type="button" class="mini-btn danger" data-del="${r.id}">删除</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  async function applyLoad(){
+    const list=applyEl('applyList');if(!list)return;
+    if(!sbReady||!currentUser){applyRows=[];applyRenderArchive();list.innerHTML='<div class="empty-note">登录后可同步你的投递记录；当前为演示状态。</div>';return;}
+    try{
+      const res=await sbClient.from('user_applications').select('*').eq('user_id',currentUser.id).order('created_at',{ascending:false});
+      applyRows=res.data||[];
+      applyRenderArchive();applyRenderList();
+      applyLimitTip();
+    }catch(e){console.error('[投递] 加载失败：',e);list.innerHTML='<div class="empty-note">投递记录加载失败，请稍后重试。</div>';}
+  }
+
+  function applyLimitTip(){
+    const tip=applyEl('applyLimitTip');if(!tip)return;
+    if(isVipUser()){tip.textContent='会员已解锁投递记录不限条数。';return;}
+    const left=Math.max(0,APPLY_LIMIT_FREE-applyRows.length);
+    tip.textContent=`免费版最多记录 ${APPLY_LIMIT_FREE} 所院校，当前还可添加 ${left} 所；升级会员不限条数。`;
+  }
+
+  function applyFormData(){
+    return {
+      school_name:applyEl('applySchool').value.trim(),
+      college:applyEl('applyCollege').value.trim(),
+      major:applyEl('applyMajor').value.trim(),
+      batch:applyEl('applyBatch').value,
+      status:applyEl('applyStatus').value,
+      deadline:applyEl('applyDeadline').value||null,
+      remark:applyEl('applyRemark').value.trim()
+    };
+  }
+
+  function applyResetForm(){
+    editingId=null;
+    const f=applyEl('applyForm');if(f)f.reset();
+    const btn=applyEl('applySubmit');if(btn)btn.textContent='＋ 添加投递';
+  }
+
+  async function applySubmit(e){
+    e.preventDefault();
+    if(!sbReady||!currentUser){if(typeof pcToast==='function')pcToast('请先登录后再记录投递');return;}
+    const data=applyFormData();
+    if(!data.school_name){if(typeof pcToast==='function')pcToast('请填写院校名称');return;}
+    if(!isVipUser()&&!editingId&&applyRows.length>=APPLY_LIMIT_FREE){if(typeof pcToast==='function')pcToast('免费版最多记录 10 所院校，升级会员不限条数');return;}
+    try{
+      if(editingId){
+        await sbClient.from('user_applications').update(data).eq('id',editingId).eq('user_id',currentUser.id);
+      }else{
+        await sbClient.from('user_applications').insert({user_id:currentUser.id,...data});
+      }
+      await applyLoad();
+      applyResetForm();
+      awardTask('application',5);
+      if(typeof pcToast==='function')pcToast(editingId?'投递记录已更新':'已添加投递');
+    }catch(err){console.error('[投递] 保存失败：',err);if(typeof pcToast==='function')pcToast('保存失败，请稍后重试');}
+  }
+
+  function applyBind(){
+    const form=applyEl('applyForm');if(form)form.addEventListener('submit',applySubmit);
+    const reset=applyEl('applyReset');if(reset)reset.addEventListener('click',applyResetForm);
+    const list=applyEl('applyList');
+    if(list)list.addEventListener('click',async e=>{
+      const edit=e.target.closest('[data-edit]');
+      const del=e.target.closest('[data-del]');
+      if(edit){
+        const row=applyRows.find(r=>String(r.id)===edit.dataset.edit);if(!row)return;
+        editingId=row.id;
+        applyEl('applySchool').value=row.school_name||'';
+        applyEl('applyCollege').value=row.college||'';
+        applyEl('applyMajor').value=row.major||'';
+        applyEl('applyBatch').value=row.batch||'夏令营';
+        applyEl('applyStatus').value=row.status||'待投递';
+        applyEl('applyDeadline').value=row.deadline||'';
+        applyEl('applyRemark').value=row.remark||'';
+        const btn=applyEl('applySubmit');if(btn)btn.textContent='保存修改';
+        window.scrollTo({top:0,behavior:'smooth'});
+      }
+      if(del){
+        if(!confirm('确定删除这条投递记录吗？'))return;
+        try{
+          await sbClient.from('user_applications').delete().eq('id',del.dataset.del).eq('user_id',currentUser.id);
+          await applyLoad();if(typeof pcToast==='function')pcToast('已删除');
+        }catch(err){console.error('[投递] 删除失败：',err);}
+      }
+    });
+  }
+
+  /* ---- offer 对比 ---- */
+  const OFFER_DIMS=[['discipline','学科实力'],['cost','就读成本'],['city','地理位置'],['job','就业前景'],['phd','读博机会'],['advisor','导师资源']];
+  let offers=[];
+  function offerLoad(){try{offers=JSON.parse(localStorage.getItem('xk_offers')||'[]');}catch(_){offers=[];}}
+  function offerSave(){try{localStorage.setItem('xk_offers',JSON.stringify(offers));}catch(_){}}
+  function offerBuildDims(){
+    const box=applyEl('offerDims');if(!box)return;
+    box.innerHTML=OFFER_DIMS.map(([k,label])=>`<div class="field"><label for="offer-${k}">${label}（1–5）</label>
+      <select id="offer-${k}" data-dim="${k}">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} 分${n>=4?'（强）':n===3?'（一般）':'（弱）'}</option>`).join('')}</select></div>`).join('');
+  }
+  function offerAvg(d){const vals=OFFER_DIMS.map(([k])=>Number(d[k]||3));return vals.reduce((a,b)=>a+b,0)/vals.length;}
+  function offerRender(){
+    const box=applyEl('offerList');if(!box)return;
+    if(!offers.length){box.innerHTML='<div class="empty-note">还没有加入对比的 offer，在左侧添加第一所院校。</div>';return;}
+    const ranked=offers.slice().sort((a,b)=>offerAvg(b.dims)-offerAvg(a.dims));
+    const top=offerAvg(ranked[0].dims);
+    const second=ranked.length>1?offerAvg(ranked[1].dims):0;
+    box.innerHTML=ranked.map((o,idx)=>{
+      const avg=offerAvg(o.dims);
+      const score=Math.round(avg/5*100);
+      const lead=idx===0;
+      const dimRows=OFFER_DIMS.map(([k,label])=>`<div class="offer-dim-row"><span>${label}</span><b>${o.dims[k]||3}</b></div>`).join('');
+      let suggest;
+      if(offers.length===1){suggest='先记录这一个 offer，后续拿到新 offer 可加入同表对比。';}
+      else if(lead&&top-second>=0.5){suggest='综合评分领先，可作为优先考虑方向，再结合城市、导师与读博机会确认。';}
+      else if(lead){suggest='与其他 offer 比较接近，建议重点对比导师方向、培养方案与就业地域后再决定。';}
+      else{suggest='综合评分略低于首选，可作为保底方案保留。';}
+      return `<div class="offer-card ${lead?'lead':''}">
+        <div class="offer-top"><h4>${escHtml(o.name)}</h4><div class="offer-score">${score}<small style="font-size:12px;color:var(--dim)">/100</small></div></div>
+        ${dimRows}
+        <div class="offer-suggest">💡 ${suggest}</div>
+      </div>`;
+    }).join('');
+  }
+  function offerSubmit(e){
+    e.preventDefault();
+    const name=applyEl('offerName').value.trim();if(!name){if(typeof pcToast==='function')pcToast('请填写 offer 名称');return;}
+    const dims={};
+    OFFER_DIMS.forEach(([k])=>{const s=applyEl('offer-'+k);dims[k]=s?Number(s.value):3;});
+    offers.push({id:Date.now(),name,dims});offerSave();offerRender();
+    applyEl('offerName').value='';
+    if(typeof pcToast==='function')pcToast('已加入对比');
+  }
+  function offerBind(){
+    const form=applyEl('offerForm');if(form)form.addEventListener('submit',offerSubmit);
+    const clear=applyEl('offerClear');if(clear)clear.addEventListener('click',()=>{if(!confirm('清空全部对比 offer 吗？'))return;offers=[];offerSave();offerRender();});
+  }
+
+  /* ---- 成绩换算 ---- */
+  function pkuGpa(score){
+    const anchors=[[60,1],[65,1.5],[70,2],[75,2.5],[80,3],[85,3.5],[90,4]];
+    if(score<=60)return score>=60?1:0;
+    if(score>=90)return 4;
+    for(let i=0;i<anchors.length-1;i++){
+      const [s0,g0]=anchors[i],[s1,g1]=anchors[i+1];
+      if(score>=s0&&score<=s1){const t=(score-s0)/(s1-s0);return +(g0+t*(g1-g0)).toFixed(2);}
+    }
+    return 4;
+  }
+  function gpaCalc(e){
+    e.preventDefault();
+    const score=Number(applyEl('gpaScore').value);
+    const scale=applyEl('gpaScale').value;
+    const rank=Number(applyEl('gpaRank').value);
+    const total=Number(applyEl('gpaTotal').value);
+    const box=applyEl('gpaResult');
+    if(isNaN(score)||score<0||score>100){box.innerHTML='<div class="gpa-note">请输入 0–100 之间的百分制均分。</div>';return;}
+    let gpa;
+    if(scale==='4std')gpa=+(score/100*4).toFixed(2);
+    else if(scale==='4pku')gpa=pkuGpa(score);
+    else gpa=+(score/100*5).toFixed(2);
+    let rankLine='';
+    if(rank>0&&total>0){const pct=(rank/total*100).toFixed(1);rankLine=`<div class="gpa-row"><span>专业排名百分比</span><b>前 ${pct}%</b></div>`;}
+    box.innerHTML=`<div class="gpa-row"><span>换算绩点</span><b>${gpa}</b></div>${rankLine}
+      <div class="gpa-note">换算口径仅供材料准备与定位参考，正式申请以学校出具的成绩单与排名证明为准。</div>`;
+  }
+  function gpaBind(){const form=applyEl('gpaForm');if(form)form.addEventListener('submit',gpaCalc);}
+
+  function init(){
+    applyBind();offerBind();gpaBind();
+    offerBuildDims();offerLoad();offerRender();
+  }
+  document.addEventListener('DOMContentLoaded',function(){init();applyLoad();});
+})();
+</script>
+<script>
+/* ===== 研究生就读细则 ===== */
+/* ===== 研究生就读细则：学校 → 学院 → 板块信息 ===== */
+const GRAD_FIELDS=[
+  ['years','学制'],['tuition','学费 / 年'],['stipend','学业津贴 / 补助'],
+  ['scholarship','奖学金制度'],['graduation','毕业要求'],['phd','读博 / 转博机会']
+];
+// 各院校学院细则；未填项前端显示“待补充”，数字以当年研究生招生简章为准
+const GS_GRAD={
+ "中国农业大学":{colleges:[
+   {dept:"工学院", major:"农业工程（学硕）", years:"3年", tuition:"8000元/年", stipend:"基础助学金800元/月（发12个月）；科研助学金由导师发放；学校助学金全覆盖，一等10000元/年、二等8000元/年、三等4000元/年（二年级及以上）。", scholarship:"国家奖学金：博士30000元、硕士20000元；校长奖学金：博士/硕士8000元；研究生学业奖学金：博士一等8000元、二等4000元（比例≥30%），硕士一等4000元、二等2000元（比例≥40%）；一年级直博生、保研生第一年直接获硕士二等奖学金；另有企业奖学金（如干燥团队上海三久奖学金）。", graduation:"待补充", phd:"待补充"},
+   {dept:"食品学院", major:"食品科学与工程（各专项）", years:"学硕3年；烟台/产业/四川/健康专项2年", tuition:"食品科学与工程（学硕）8000元/年；食品工程（烟台专项）6000元/年；食品加工与安全（产业专项）6000元/年；食品工程（四川专项）6000元/年；食品加工与安全（健康专项）6000元/年", stipend:"各方向均为800元/月。", scholarship:"待补充", graduation:"待补充", phd:"待补充"},
+  ]},
+ "中国海洋大学":{colleges:[
+   {dept:"食品科学与工程学院", major:"食品科学与工程（学硕）", years:"3年", tuition:"8000元/年", stipend:"国家补贴500元/月（发12个月）；学校补贴500元/月（发10个月）；导师补助每年最低2000元。", scholarship:"国家奖学金：博士30000元/年、硕士20000元/年；学业奖学金前40%获8000元；科研奖学金前40%获8000元。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "江南大学":{colleges:[
+   {dept:"生物工程学院", major:"发酵工程（学硕）", years:"3年", tuition:"8000元/年", stipend:"6000元低保（分10个月发放，7、8月不发）；导师补助按年级300/400/500元/月。", scholarship:"学业奖学金5000/7000/10000元：研一统一5000元，研二、研三按综测评定（志愿、运动、讲座、论文等）；国家奖学金按国家统一标准；另有名人奖学金，名额较少。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "上海交通大学":{colleges:[
+   {dept:"农业与生物学院", major:"食品科学与工程（学硕）", years:"2.5年", tuition:"8000元/年", stipend:"6000元低保（十个月发放）；导师补助3000-5000元；奖学金一等12000元（30%）、二等6000元（70%）。", scholarship:"一等12000元、二等6000元。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "南京农业大学":{colleges:[
+   {dept:"食品科技学院", major:"食品科学与工程（学硕）", years:"3年", tuition:"8000元/年", stipend:"国家补贴500元/月；导师津贴200元/月；参与项目可获劳务费（视导师）；学业奖学金研一统一5000元，研二研三一等30%7000元、二等70%5000元。", scholarship:"国家奖学金20000元；校长奖学金30000元；学业奖学金一等7000元（30%）、二等5000元（70%），研一统一5000元；另有企业、名人奖学金，金额不等。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "浙江大学":{colleges:[
+   {dept:"生物系统工程与食品科学学院", major:"食品科学与工程（直博）", years:"5年", tuition:"10000元/年", stipend:"基础助学金：博士2500元/月、硕士1375元/月；科研助学金：博士中期考核前1600元/月、中期后2600元/月，硕士400元/月；学业优秀奖助金（中期考核后评定）：博士前40%12000元/年、后60%8500元/年，硕士前40%1000元/年、后60%500元/年。", scholarship:"国家奖学金：博士30000元/年、硕士20000元/年。", graduation:"待补充", phd:"直博通道。"},
+   {dept:"生物系统工程与食品科学学院", major:"食品科学与工程（学硕）", years:"3年", tuition:"8000元/年", stipend:"1750元/月（基础1375+科研400）。", scholarship:"待补充", graduation:"待补充", phd:"待补充"},
+   {dept:"生物系统工程与食品科学学院", major:"生物与医药（专硕）", years:"3年", tuition:"3年共4.5万元", stipend:"1750元/月（基础1375+科研400）。", scholarship:"待补充", graduation:"待补充", phd:"待补充"},
+  ]},
+ "华中农业大学":{colleges:[
+   {dept:"食品科学技术学院", major:"农产品加工与贮藏工程（一级学科：食品科学与工程，学硕）", years:"3年", tuition:"8000元/年", stipend:"基础助学金700元/月（国家500、导师200，部分导师发300）；学硕需兼任助管（约半学期），补助400-600元/月；学业奖学金一次性发放，金额10000/8000/4000元；额外补助视导师。", scholarship:"国家奖学金20000元；学业奖学金甲等10000元、乙等8000元、丙等4000元。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "华南理工大学":{colleges:[
+   {dept:"食品科学与工程学院", major:"食品科学与工程 / 轻工技术与工程 / 生物与医药（专硕，学硕/专硕）", years:"3年", tuition:"8000元/年", stipend:"750元/月（含国家600）；基础奖学金9750元一次性发放；导师额外补助视课题组，强度大的课题组补贴较高。", scholarship:"国家奖学金、校长奖学金、五粮液奖学金、温氏筠诚奖学金。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "西北农林科技大学":{colleges:[
+   {dept:"食品科学与工程学院", major:"食品科学与工程（学硕）", years:"3年", tuition:"8000元/年", stipend:"国家600元/月+导师补助200元/月（每年按10个月发放）；学业奖学金全覆盖，社会类奖学金不全覆盖；全体研究生一起评定，考察论文、竞赛、活动等。", scholarship:"一等12000元（20%）、二等8000元（60%）、三等6000元（20%）。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "四川大学":{colleges:[
+   {dept:"公共卫生学院", major:"公共卫生（专硕）", years:"3年", tuition:"10000元/年", stipend:"国家补助600元/月；课题组补助视导师；奖学金分三等900/300/100元；一、二等奖学金学费全免，保研生奖学金二等起步；补助一般发12个月，最后一年发10个月。", scholarship:"待补充", graduation:"待补充", phd:"待补充"},
+  ]},
+ "中国科学院大学":{colleges:[
+   {dept:"生物与化学交叉研究中心", major:"细胞生物学（硕博连读·硕士阶段）", years:"5-6年", tuition:"8000元/年", stipend:"硕士学费8000元返还8000元，博士学费10000元返还13000元；硕士第一年3742元/月，第二年转博前4742元/月，第二学年下半学期转博；实际到手约比宣讲图少1000-1500元/月（夏令营宣讲数据，仅供参考）。", scholarship:"待补充", graduation:"待补充", phd:"硕博连读，第二学年下半学期转博。"},
+   {dept:"生物与化学交叉研究中心", major:"硕博连读（博士阶段）", years:"待补充", tuition:"10000元/年", stipend:"7158元/月。", scholarship:"待补充", graduation:"待补充", phd:"博士阶段。"},
+   {dept:"化学研究所", major:"见后文（硕士3年、博士5-6年）", years:"硕士3年；博士5-6年", tuition:"8000元/年", stipend:"学费以学业奖学金方式返还：硕士返还8000元、博士返还13000元；助学金由国家助学金、一年级助学金、助研津贴、300元/月补贴组成；住宿费课题组承担6852元/年/生，住青年公寓和90号楼需自付1200元/年（夏令营讲解数据，仅供参考）。", scholarship:"国家级：国家奖学金3万元/2万元，26人；院长奖1万/0.5万，7人；朱李月华奖学金0.5万，6人；所长奖学金3万，8人；冠名奖学金0.6/0.4/0.25万，135人；化学之星奖学金5/2/1/0.3万，56人；社会奖学金：唐敖庆化学奖学金2万，2人；卢嘉锡优秀研究生奖学金0.5万，1人。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "中国科学技术大学":{colleges:[
+   {dept:"生命科学与医学部-生物医学工程学院", major:"生物医学工程 / 电子信息（专硕，专硕学硕标准一致）", years:"3年", tuition:"8000元/年", stipend:"国家助学金6000元/年+校长助学金1200元/年，分12个月发放（约600元/月）；导师补助600元/月起，视导师；学业奖学金约1.1万元全覆盖，相当于返还学费（9月交学费，10-11月退回）。", scholarship:"学业奖学金一等12000元/年、二等10800元/年，全覆盖。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "厦门大学":{colleges:[
+   {dept:"生命科学学院", major:"生物学 / 生物与医药（学硕/专硕）", years:"3年", tuition:"11000元/年", stipend:"国家助学金6000元/年+校长助学金1200元/年，分12个月发放（约600元/月）；导师补助600元/月起，视导师；学业奖学金约1.1万元全覆盖，相当于返还学费。", scholarship:"国家奖学金博士3万元/年、硕士2万元/年；直博新生奖学金2万元，看考核发放；另有各类校友奖学金。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "北京协和医学院":{colleges:[
+   {dept:"病原生物研究所", major:"病原生物学 / 微生物学 / 免疫学（学硕）", years:"3年", tuition:"8000元/年", stipend:"基础补助硕士1500元/月、博士2250元/月；导师额外发放：研一500元/月起（本组1000元/月），研二研三1000元/月起，博士比硕士高500-1000元；另有劳务费、奖金、餐补等。", scholarship:"校奖学金：硕士一等15000元（8%）、二等10000元（12%）、三等5000元（20%）；博士一等20000元（15%）、二等12000元（35%）、三等6000元（40%）；新生奖学金：普博6000元、推免直博10000元、普硕3000元、推免硕士8000元；另有社会类奖学金。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "中国农业科学院":{colleges:[
+   {dept:"加工所", major:"食品工程（学硕）", years:"3年", tuition:"8000元/年", stipend:"研一1500元/月；研二研三2100元/月起（院里800+团队1300）。", scholarship:"学业奖学金一等9000元、二等8000元（最低二等，全覆盖）。", graduation:"待补充", phd:"待补充"},
+  ]},
+ "北京理工大学":{colleges:[
+   {dept:"生命学院", major:"生物学 / 生物与医药（学硕/专硕）", years:"3年", tuition:"学硕、专硕均8000元/年", stipend:"国家600元/月+学校400元/月+导师补助200-1000元/月；国家助学金6000元、学校助学金4000元，分10个月发放；住宿费900元；学院有勤工岗位约400元/月。", scholarship:"国家奖学金硕士20000元、博士30000元；徐特立奖学金50000元（全校共20名）；推免生第一年给一等或特等奖学金。", graduation:"待补充", phd:"待补充"},
+  ]},
+};
+let gradSchool='',gradCollege=-1;
+function gradAllSchools(){
+  return Object.keys(GS_GRAD).sort((a,b)=>rankOf(a)-rankOf(b));
+}
+function gradColleges(school){const g=GS_GRAD[school];return (g&&g.colleges)||[];}
+function gradLvl(n){const g=(typeof GS_LIB!=='undefined'&&GS_LIB||[]).find(x=>x.n===n);return (g&&g.lvl)||'';}
+function gradSearchKw(){const gs=document.getElementById('gradSearch');return gs?gs.value:'';}
+
+function renderGrad(kw){
+  const grid=document.getElementById('gradGrid');if(!grid)return;
+  kw=(kw||gradSearchKw()).trim().toLowerCase();
+  if(gradSchool&&gradCollege>=0){renderGradDetail();return;}
+  if(gradSchool){renderGradColleges();return;}
+  renderGradSchoolList(kw);
+}
+function renderGradSchoolList(kw){
+  let list=gradAllSchools();
+  if(kw)list=list.filter(n=>{
+    if(n.toLowerCase().includes(kw))return true;
+    return gradColleges(n).some(c=>(c.major||'').toLowerCase().includes(kw)||(c.dept||'').toLowerCase().includes(kw));
+  });
+  if(!list.length){document.getElementById('gradGrid').innerHTML='<div class="campus-empty">未找到匹配院校。</div>';return;}
+  document.getElementById('gradGrid').innerHTML=list.map(n=>{
+    const cols=gradColleges(n);const lvl=gradLvl(n);
+    return `<div class="grad-school" data-school="${escHtml(n)}">
+      <div class="gs-main">
+        <div class="gs-name">${escHtml(n)}${lvl?` <span class="past-lvl-badge">${escHtml(lvl)}</span>`:''}</div>
+        <div class="gs-sub">${cols.length?cols.length+' 个学院':'学院细则待补充'}</div>
+      </div><div class="gs-arrow">›</div>
+    </div>`;
+  }).join('');
+}
+function renderGradColleges(){
+  const cols=gradColleges(gradSchool);
+  document.getElementById('gradGrid').innerHTML=`<button class="grad-back" data-act="schools">← 全部院校</button>
+    <h3 class="grad-title">${escHtml(gradSchool)}</h3>`+
+    (cols.length? cols.map((c,i)=>`<div class="grad-college" data-i="${i}">
+      <div><div class="gc-dept">${escHtml(c.dept)}</div><div class="gc-major">${c.major?'方向：'+escHtml(c.major):''}</div></div>
+      <div class="gs-arrow">›</div></div>`).join('')
+    :'<div class="campus-empty">该院校细则待补充。</div>');
+}
+function renderGradDetail(){
+  const cols=gradColleges(gradSchool);const c=cols[gradCollege]||{};
+  const fields=GRAD_FIELDS.map(([k,label])=>{
+    const v=c[k];return `<div class="grad-field"><div class="gf-k">${label}</div><div class="gf-v ${v?'':'dim'}">${v?escHtml(v):'待补充'}</div></div>`;
+  }).join('');
+  document.getElementById('gradGrid').innerHTML=`<button class="grad-back" data-act="colleges">← 返回学院</button>
+    <h3 class="grad-title">${escHtml(gradSchool)} · ${escHtml(c.dept||'')}</h3>
+    <div class="grad-fields">${fields}</div>`;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  const gs=document.getElementById('gradSearch');
+  if(gs)gs.addEventListener('input',()=>renderGrad(gs.value));
+  const grid=document.getElementById('gradGrid');
+  if(grid)grid.addEventListener('click',e=>{
+    const back=e.target.closest('[data-act]');
+    if(back){
+      if(back.dataset.act==='schools'){gradSchool='';gradCollege=-1;}
+      else if(back.dataset.act==='colleges'){gradCollege=-1;}
+      renderGrad();return;
+    }
+    const sc=e.target.closest('[data-school]');
+    if(sc){gradSchool=sc.dataset.school;gradCollege=-1;renderGrad();return;}
+    const cl=e.target.closest('[data-i]');
+    if(cl){gradCollege=parseInt(cl.dataset.i,10);renderGrad();}
+  });
+  noticeLoad();
+});
+
+/* ===== 首页公告（site_notice 表，管理员可编辑） ===== */
+const NOTICE_DEFAULT='欢迎使用小凯食品保研工具箱；院校、真题与考核信息以各高校官方通知为准，如有出入请联系客服。';
+function noticeIsAdmin(){return !!(currentEmail&&ADMIN_EMAILS.includes(currentEmail));}
+async function noticeLoad(){
+  const body=document.getElementById('noticeBody');
+  if(!body)return;
+  let text=NOTICE_DEFAULT;
+  if(sbReady&&currentUser){
+    try{
+      const r=await sbClient.from('site_notice').select('content').order('updated_at',{descending:true}).limit(1);
+      if(r.data&&r.data.length&&r.data[0].content)text=r.data[0].content;
+    }catch(_){}
+  }
+  body.textContent=text;
+  const edit=document.getElementById('noticeEdit');
+  if(edit)edit.style.display=noticeIsAdmin()?'inline-block':'none';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  const editBtn=document.getElementById('noticeEdit');
+  const box=document.getElementById('noticeEditBox');
+  const body=document.getElementById('noticeBody');
+  const ta=document.getElementById('noticeText');
+  if(editBtn)editBtn.addEventListener('click',()=>{
+    if(ta)ta.value=body.textContent===NOTICE_DEFAULT?'':body.textContent;
+    if(box)box.style.display='block';if(body)body.style.display='none';
+  });
+  const cancel=document.getElementById('noticeCancel');
+  if(cancel)cancel.addEventListener('click',()=>{if(box)box.style.display='none';if(body)body.style.display='';});
+  const save=document.getElementById('noticeSave');
+  if(save)save.addEventListener('click',async()=>{
+    const val=(ta&&ta.value||'').trim();
+    if(!val){body.textContent=NOTICE_DEFAULT;if(box)box.style.display='none';if(body)body.style.display='';return;}
+    if(!sbReady||!currentUser){pcToast('请先登录');return;}
+    try{
+      const {error}=await sbClient.from('site_notice').upsert({id:1,content:val,updated_at:new Date().toISOString()}).select().single();
+      if(error){pcToast('保存失败：'+error.message);return;}
+      body.textContent=val;if(box)box.style.display='none';if(body)body.style.display='';
+      pcToast('公告已保存');
+    }catch(e){pcToast('保存失败，请稍后重试');}
+  });
 });
 </script>
 <script src="https://fastly.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
