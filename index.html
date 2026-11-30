@@ -3861,7 +3861,13 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
     <h2 class="sec-title">院校数据库 · 各大院校分析</h2>
     <p class="sec-sub">按学校聚合的食品 / 跨专业保研项目；招生名额、报录比、考核形式与真题以该校官方通知为准，本站不列未经核实的数字。</p>
   </div>
-  <div class="campus-filters">
+  <div id="campusGate" class="tu-gate" style="display:none;">
+    <div class="tu-gate-ico">🔒</div>
+    <h3>院校数据库对 VIP 年卡与 SVIP 全程班开放</h3>
+    <p>本板块收录 231 条食品 / 跨专业院校分析、层次院系与官方通知链接，仅对 VIP 年卡与 SVIP 全程班学员开放；普通用户暂不可查看。</p>
+    <button type="button" class="btn btn-gold" data-vip-gate>🔓 了解会员权益</button>
+  </div>
+  <div class="campus-filters" id="campusFilters">
     <select id="campusLvl"><option value="">层次：全部</option><option>985</option><option>211</option><option>中科院</option><option>科研院所</option><option>双非</option><option>境外</option></select>
     <select id="campusSess"><option value="">批次：全部</option><option>夏令营</option><option>预推免</option><option>推免</option></select>
     <select id="campusCat"><option value="">类别：全部</option><option>食品</option><option>跨专业</option></select>
@@ -4858,8 +4864,9 @@ function quotaLabel(cat){
   if(l===Infinity)return '不限次数';
   return '剩余 '+l+' 次';
 }
-// 额度守卫：放行返回 true；未授权 / 用尽时在消息元素提示并刷新遮罩
+// 额度守卫：放行返回 true；未登录先唤起登录；未授权 / 用尽时在消息元素提示并刷新遮罩
 function quotaGuard(cat, msgEl){
+  if(!currentUser){openLogin();return false;}
   if(quotaCanUse(cat))return true;
   const left=quotaLeft(cat);
   const msg= left==='locked' ? '该板块需开通会员后查看完整内容。' : '本板块次数已用完，开通会员可提升额度。';
@@ -9966,7 +9973,20 @@ let campPage=1;
 const CAMP_PAGE=12;
 function renderCampus(){
   const grid=document.getElementById('campusGrid');if(!grid)return;
+  const gate=document.getElementById('campusGate');
+  const filters=document.getElementById('campusFilters');
   const pager=document.getElementById('campusPager');
+  if(!quotaCanUse('campus')){
+    if(gate)gate.style.display='';
+    if(filters)filters.style.display='none';
+    grid.style.display='none';
+    if(pager)pager.style.display='none';
+    return;
+  }
+  if(gate)gate.style.display='none';
+  if(filters)filters.style.display='';
+  grid.style.display='';
+  if(pager)pager.style.display='';
   const g=campusGroups();
   if(!g.length){grid.innerHTML='<div class="campus-empty">当前筛选条件下暂无院校。</div>';if(pager)pager.innerHTML='';return;}
   const pages=Math.max(1,Math.ceil(g.length/CAMP_PAGE));
