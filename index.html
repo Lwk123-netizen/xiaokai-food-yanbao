@@ -169,8 +169,6 @@
 }
 [data-theme="dark"] nav{background:rgba(14,21,29,.9);}
 [data-theme="dark"] .c-badge{background:#fff;}
-[data-theme="dark"] .auth-tab{background:var(--bg-card);}
-[data-theme="dark"] .auth-tab.active{background:var(--gold-soft);}
 html[data-font="sm"]{--base-font:14px;}
 html[data-font="md"]{--base-font:16px;}
 html[data-font="lg"]{--base-font:18px;}
@@ -1408,8 +1406,31 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .due-empty{color:var(--dim);font-size:13.5px;padding:14px 0;text-align:center;}
 
 /* ===== 登录注册（本地演示） ===== */
-.auth-mask{position:fixed;inset:0;z-index:200;background:var(--bg);display:none;align-items:center;justify-content:center;padding:20px;}
-.auth-card{width:100%;max-width:400px;background:var(--bg-soft);border:1px solid var(--line);border-radius:22px;padding:34px 28px;}
+.auth-mask{position:fixed;inset:0;z-index:200;overflow:hidden;display:none;align-items:center;justify-content:center;padding:24px;background:linear-gradient(150deg,var(--gold-soft) 0%,var(--bg) 50%,var(--bg) 100%);}
+.auth-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.auth-glow{position:absolute;border-radius:50%;filter:blur(60px);}
+.auth-glow-1{width:420px;height:420px;top:-120px;left:-100px;background:radial-gradient(circle,rgba(22,93,255,.28),transparent 70%);animation:authBreathe 10s ease-in-out infinite;}
+.auth-glow-2{width:380px;height:380px;bottom:-120px;right:-80px;background:radial-gradient(circle,rgba(91,155,255,.22),transparent 70%);animation:authBreathe 10s ease-in-out infinite reverse;}
+.auth-blob{position:absolute;font-size:56px;filter:blur(5px);opacity:.1;line-height:1;}
+.auth-blob-1{top:16%;left:10%;}
+.auth-blob-2{top:64%;left:16%;}
+.auth-blob-3{top:22%;right:12%;}
+.auth-blob-4{bottom:14%;right:18%;}
+@keyframes authBreathe{0%,100%{transform:scale(1);opacity:.42;}50%{transform:scale(1.12);opacity:.55;}}
+.auth-shell{position:relative;z-index:1;width:100%;max-width:960px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+.auth-side{display:flex;flex-direction:column;gap:26px;}
+.auth-side-brand .auth-logo{display:inline-flex;width:52px;height:52px;border-radius:16px;background:var(--gold-soft);align-items:center;justify-content:center;font-size:26px;margin-bottom:14px;}
+.auth-side-brand h2{font-size:27px;font-weight:800;color:var(--ink);line-height:1.3;}
+.auth-side-brand p{color:var(--dim);font-size:14.5px;margin-top:10px;line-height:1.7;}
+.auth-perks{list-style:none;display:flex;flex-direction:column;gap:16px;}
+.auth-perks li{display:flex;gap:13px;align-items:flex-start;}
+.ap-ico{flex:0 0 40px;height:40px;border-radius:12px;background:var(--bg-card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:19px;}
+.auth-perks b{display:block;font-size:15px;color:var(--ink);}
+.auth-perks small{display:block;font-size:12.5px;color:var(--dim);margin-top:3px;}
+.auth-social{font-size:13px;color:var(--dim);}
+.auth-card{position:relative;width:100%;max-width:400px;margin-left:auto;background:var(--bg-soft);border:1px solid var(--line);border-radius:22px;padding:34px 30px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(15,23,42,.18);}
+.auth-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(22,93,255,.12);outline:none;}
+@media(max-width:860px){.auth-shell{grid-template-columns:1fr;gap:0;}.auth-side{display:none;}.auth-card{margin:0 auto;}}
 .guide-mask{position:fixed;inset:0;z-index:210;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;padding:20px;}
 .guide-mask.open{display:flex;}
 .guide-card{width:100%;max-width:520px;background:var(--bg-soft);border:1px solid var(--line);border-radius:22px;padding:30px 28px;}
@@ -1427,9 +1448,9 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .auth-brand{text-align:center;margin-bottom:22px;}
 .auth-brand h3{font-size:22px;font-weight:800;}
 .auth-brand p{color:var(--dim);font-size:13px;margin-top:6px;}
-.auth-tabs{display:flex;gap:8px;margin-bottom:24px;}
-.auth-tab{flex:1;text-align:center;padding:10px 0;border-radius:12px;color:var(--dim);cursor:pointer;font-size:15px;font-weight:700;}
-.auth-tab.active{background:var(--gold-soft);color:var(--gold);}
+.auth-tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:24px;}
+.auth-tab{background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 2px;color:var(--dim);cursor:pointer;font-size:15px;font-weight:700;font-family:inherit;}
+.auth-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
 .auth-field{margin-bottom:16px;}
 .auth-field label{display:block;font-size:13px;color:var(--dim);margin-bottom:6px;}
 .auth-field input{width:100%;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;font-size:14px;font-family:inherit;}
@@ -1740,48 +1761,71 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 
 <!-- ======= 登录 / 注册（本地演示） ======= -->
 <div class="auth-mask" id="authMask">
-  <div class="auth-card">
-    <div class="auth-brand">
-      <h3>小凯<span style="color:var(--gold)">食品保研</span></h3>
-      <p>登录后使用定位、面试与保研管家</p>
+  <div class="auth-bg" aria-hidden="true">
+    <span class="auth-glow auth-glow-1"></span>
+    <span class="auth-glow auth-glow-2"></span>
+    <span class="auth-blob auth-blob-1">🎓</span>
+    <span class="auth-blob auth-blob-2">📄</span>
+    <span class="auth-blob auth-blob-3">🏫</span>
+    <span class="auth-blob auth-blob-4">🧪</span>
+  </div>
+  <div class="auth-shell">
+    <div class="auth-side">
+      <div class="auth-side-brand">
+        <span class="auth-logo">🎓</span>
+        <h2>食品保研一站式工具箱</h2>
+        <p>从定位择校、文书打磨到导师背调，解决 90% 保研信息差</p>
+      </div>
+      <ul class="auth-perks">
+        <li><span class="ap-ico">🎯</span><div><b>230+ 院校投递信息</b><small>层次、院系与官方通知时间节点</small></div></li>
+        <li><span class="ap-ico">👨‍🏫</span><div><b>千位导师口碑调研</b><small>研究方向、口碑评价与主页直达</small></div></li>
+        <li><span class="ap-ico">📝</span><div><b>6 大文书工具</b><small>个人陈述、自我介绍、套磁邮件一键生成</small></div></li>
+      </ul>
+      <div class="auth-social">已有数百位食品保研 er 在用</div>
     </div>
-    <div class="auth-tabs" id="authTabs">
-      <button type="button" class="auth-tab active" id="tabLogin">登录</button>
-      <button type="button" class="auth-tab" id="tabRegister">注册</button>
-    </div>
-    <form id="authForm" novalidate>
-      <div class="auth-field" id="authEmailField">
-        <label for="authEmail">邮箱</label>
-        <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <h3>小凯<span style="color:var(--gold)">食品保研</span></h3>
+        <p>登录后使用定位、面试与保研管家</p>
       </div>
-      <div class="auth-field" id="authPassField">
-        <label for="authPass">密码</label>
-        <input type="password" id="authPass" placeholder="至少 6 位" autocomplete="current-password">
+      <div class="auth-tabs" id="authTabs">
+        <button type="button" class="auth-tab active" id="tabLogin">登录</button>
+        <button type="button" class="auth-tab" id="tabRegister">注册</button>
       </div>
-      <div class="auth-field" id="authPass2Field" style="display:none;">
-        <label for="authPass2">确认新密码</label>
-        <input type="password" id="authPass2" placeholder="再次输入新密码" autocomplete="new-password">
-      </div>
-      <div class="auth-field" id="authInviteField" style="display:none;">
-        <label for="authInvite">邀请码（选填）</label>
-        <input type="text" id="authInvite" placeholder="好友的邀请码，没有可不填" autocomplete="off">
-      </div>
-      <div class="auth-field" id="authCodeField" style="display:none;">
-        <label for="authCode">邮箱验证码</label>
-        <div style="display:flex;gap:8px;">
-          <input type="text" id="authCode" placeholder="收邮件后填 6 位验证码" style="flex:1;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;font-size:14px;font-family:inherit;" autocomplete="off">
-          <button type="button" class="btn btn-ghost" id="authSendCode" style="white-space:nowrap;">获取验证码</button>
+      <form id="authForm" novalidate>
+        <div class="auth-field" id="authEmailField">
+          <label for="authEmail">邮箱</label>
+          <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email">
         </div>
-      </div>
-      <div class="auth-msg" id="authMsg"></div>
-      <button type="submit" class="btn btn-gold" style="width:100%;" id="authSubmit">登录</button>
-      <div class="auth-alt" id="authAlt" style="display:none;">
-        <a href="#" id="backLogin">← 返回登录</a>
-      </div>
-      <a href="#" class="auth-forgot" id="forgotLink">忘记密码？</a>
-      <a href="#" class="auth-forgot" id="resendLink" style="display:none;margin-left:12px;">重发确认邮件</a>
-    </form>
-    <div class="auth-note" id="authNote">本地演示版：账号与密码仅保存在当前浏览器，不跨设备同步，请勿使用重要密码。</div>
+        <div class="auth-field" id="authPassField">
+          <label for="authPass">密码</label>
+          <input type="password" id="authPass" placeholder="至少 6 位" autocomplete="current-password">
+        </div>
+        <div class="auth-field" id="authPass2Field" style="display:none;">
+          <label for="authPass2">确认新密码</label>
+          <input type="password" id="authPass2" placeholder="再次输入新密码" autocomplete="new-password">
+        </div>
+        <div class="auth-field" id="authInviteField" style="display:none;">
+          <label for="authInvite">邀请码（选填）</label>
+          <input type="text" id="authInvite" placeholder="好友的邀请码，没有可不填" autocomplete="off">
+        </div>
+        <div class="auth-field" id="authCodeField" style="display:none;">
+          <label for="authCode">邮箱验证码</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="authCode" placeholder="收邮件后填 6 位验证码" style="flex:1;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;font-size:14px;font-family:inherit;" autocomplete="off">
+            <button type="button" class="btn btn-ghost" id="authSendCode" style="white-space:nowrap;">获取验证码</button>
+          </div>
+        </div>
+        <div class="auth-msg" id="authMsg"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%;" id="authSubmit">登录</button>
+        <div class="auth-alt" id="authAlt" style="display:none;">
+          <a href="#" id="backLogin">← 返回登录</a>
+        </div>
+        <a href="#" class="auth-forgot" id="forgotLink">忘记密码？</a>
+        <a href="#" class="auth-forgot" id="resendLink" style="display:none;margin-left:12px;">重发确认邮件</a>
+      </form>
+      <div class="auth-note" id="authNote">本地演示版：账号与密码仅保存在当前浏览器，不跨设备同步，请勿使用重要密码。</div>
+    </div>
   </div>
 </div>
 
