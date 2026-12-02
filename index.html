@@ -1789,6 +1789,85 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 @media(max-width:560px){
   .ft-cols{grid-template-columns:1fr;}
 }
+
+/* ===== SVIP 资料库 ===== */
+.lib-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 16px;}
+.lib-search{flex:1;min-width:200px;background:var(--bg-card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px;color:var(--ink);font-family:inherit;}
+.lib-search::placeholder{color:var(--dim);}
+.lib-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.lib-chip{border:1px solid var(--line);background:var(--bg-card);color:var(--dim);border-radius:999px;padding:7px 15px;font-size:13px;cursor:pointer;font-family:inherit;transition:.18s;}
+.lib-chip:hover{border-color:var(--gold);color:var(--ink);}
+.lib-chip.active{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700;}
+.lib-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.lib-tab{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:10px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;}
+.lib-tab.active{border-color:var(--gold);color:var(--gold);background:var(--gold-soft);font-weight:700;}
+.lib-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;font-size:13px;color:var(--dim);}
+.lib-badge{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;color:#fff;}
+.lib-badge.vip{background:#d97706;}
+.lib-badge.svip{background:linear-gradient(135deg,#6b5bd6,#9b7fe8);}
+.lib-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg-card);}
+.lib-head-row{display:grid;grid-template-columns:minmax(200px,1fr) 82px 70px 96px 124px;gap:10px;align-items:center;padding:10px 16px;background:var(--bg-soft);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--dim);font-weight:600;}
+.lib-group-head{display:flex;align-items:center;gap:9px;padding:11px 16px;background:linear-gradient(90deg,var(--gold-soft),transparent);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--ink);}
+.lib-group-head .gcount{font-size:11px;color:var(--dim);font-weight:400;margin-left:2px;}
+.lib-row{display:grid;grid-template-columns:minmax(200px,1fr) 82px 70px 96px 124px;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);transition:background .15s;}
+.lib-row:last-child{border-bottom:none;}
+.lib-row:hover{background:var(--bg-soft);}
+.lib-row.locked{opacity:.72;}
+.lib-name{display:flex;align-items:center;gap:11px;min-width:0;}
+.lib-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--gold-soft);flex:none;}
+.lib-name-txt{min-width:0;}
+.lib-name-txt h4{font-size:13.5px;margin:0 0 3px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;}
+.lib-name-txt p{font-size:11.5px;color:var(--dim);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lib-col{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;}
+.lib-col .lib-badge{font-size:10.5px;padding:3px 8px;white-space:nowrap;}
+.lib-acts{display:flex;gap:5px;justify-content:flex-end;flex-wrap:wrap;}
+.lib-btn{border:1px solid var(--gold);background:var(--gold);color:#fff;border-radius:9px;padding:7px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;min-height:36px;}
+.lib-btn.ghost{background:transparent;color:var(--gold);}
+.lib-btn.mini{padding:5px 9px;font-size:11.5px;min-height:28px;}
+.lib-btn:disabled{opacity:.5;cursor:not-allowed;}
+.lib-empty{padding:40px 20px;text-align:center;color:var(--dim);font-size:14px;line-height:1.9;}
+.lib-pick{border:1.5px dashed var(--line);border-radius:12px;padding:14px;text-align:center;cursor:pointer;background:var(--bg-card);transition:.18s;}
+.lib-pick:hover{border-color:var(--gold);background:var(--gold-soft);}
+.lib-pick b{display:block;font-size:13px;color:var(--ink);margin-bottom:4px;}
+.lib-pick span{font-size:11.5px;color:var(--dim);}
+.lib-picked{margin-top:10px;max-height:132px;overflow:auto;display:flex;flex-direction:column;gap:3px;}
+.lib-picked div{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--dim);background:var(--bg-soft);border-radius:7px;padding:5px 9px;}
+.lib-picked em{font-style:normal;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.lib-total{font-size:11.5px;color:var(--gold);margin-top:6px;}
+.lib-tag{font-size:11px;color:var(--dim);background:var(--bg-soft);border-radius:6px;padding:2px 8px;}
+.lib-admin{background:linear-gradient(135deg,rgba(107,91,214,.08),rgba(155,127,232,.06));border:1px solid rgba(107,91,214,.3);border-radius:16px;padding:18px;margin-bottom:18px;display:none;}
+.lib-admin.show{display:block;}
+.lib-admin h4{font-size:15px;margin:0 0 12px;color:var(--ink);display:flex;align-items:center;gap:8px;}
+.lib-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}
+.lib-form label{font-size:12px;color:var(--dim);display:block;margin-bottom:5px;}
+.lib-form input,.lib-form select,.lib-form textarea{width:100%;background:var(--bg-card);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:9px 11px;font-size:13.5px;font-family:inherit;}
+.lib-form textarea{grid-column:1/-1;min-height:62px;resize:vertical;}
+.lib-form-actions{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.lib-msg{font-size:12.5px;color:#dc2626;}
+.lib-note{background:#FAEEDA;border:1px solid #EF9F27;color:#854F0B;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px;line-height:1.7;display:none;}
+.lib-note.show{display:block;}
+.lib-mask{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;z-index:930;padding:20px;}
+.lib-mask.show{display:flex;}
+.lib-modal{background:var(--bg-card);border-radius:18px;max-width:760px;width:100%;max-height:86vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3);}
+.lib-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line);}
+.lib-modal-head h4{font-size:16px;margin:0;}
+.lib-modal-close{background:none;border:none;font-size:24px;color:var(--dim);cursor:pointer;line-height:1;}
+.lib-modal-body{padding:20px;overflow:auto;font-size:14px;line-height:1.8;color:var(--ink);}
+.lib-modal-body pre{white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.8;background:var(--bg-soft);border-radius:12px;padding:16px;font-family:inherit;}
+.lib-modal-body img{max-width:100%;border-radius:10px;}
+.lib-filelist{display:flex;flex-direction:column;gap:6px;}
+.lib-filelist button{display:flex;justify-content:space-between;gap:10px;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink);font-size:13px;text-align:left;font-family:inherit;}
+.lib-filelist button:hover{border-color:var(--gold);}
+.lib-filelist span:last-child{color:var(--dim);font-size:12px;}
+@media(max-width:720px){
+  .lib-list{border-radius:10px;}
+  .lib-head-row{display:none;}
+  .lib-row{grid-template-columns:1fr;gap:8px;padding:11px 12px;}
+  .lib-col{display:none;}
+  .lib-col.tiercol{display:block;}
+  .lib-acts{justify-content:flex-start;}
+  .lib-form{grid-template-columns:1fr;}
+}
 </style>
 </head>
 <body>
@@ -1930,6 +2009,7 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
       <a href="#tools" data-view="tools">保研工具箱</a>
       <a href="#resources" data-view="resources">学习资源</a>
       <a href="#vip" data-view="vip">会员中心</a>
+      <a href="#library" data-view="library">资料库</a>
     </div>
     <a class="nav-setting" href="#settings" data-view="tools" data-sub="settings" title="账号与权益设置">⚙️ 设置</a>
     <div class="nav-tools">
@@ -2097,6 +2177,12 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
         <h3>文书模板包</h3>
         <p>个人陈述、自我介绍、推荐信与套磁邮件模板及素材清单，按食品方向套用修改。</p>
         <span class="hc-go">了解详情 →</span>
+      </a>
+      <a class="home-card" href="#library" data-view="library">
+        <div class="hc-ico">🗂️</div>
+        <h3>SVIP 资料库</h3>
+        <p>院校定位表、文书模板、真题与专业英语等资料集中存放，登录后按权限在线查看或下载。</p>
+        <span class="hc-go">进入资料库 →</span>
       </a>
     </div>
   </div>
@@ -4109,6 +4195,70 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
   <div id="gradGrid" class="campus-grid"></div>
 </section>
 
+<!-- ======= SVIP 资料库 ======= -->
+<section id="library" data-view="library" class="wrap fade">
+  <span class="sec-tag">Resource Library</span>
+  <h2 class="sec-title">SVIP 资料库</h2>
+  <p class="sec-sub">资料集中放在这里，登录后按自己的权限在线查看或下载，不用再一份份发压缩包。目录对所有登录用户可见，文件仅会员可获取。</p>
+
+  <div class="lib-note" id="libNote"></div>
+  <div class="lib-meta">
+    <span>当前权限：</span><span class="lib-badge" id="libTierBadge">未登录</span>
+    <span id="libTierHint" style="color:var(--dim);"></span>
+  </div>
+
+  <div class="lib-admin" id="libAdmin">
+    <h4>🛠️ 管理员 · 批量上传资料</h4>
+    <div class="lib-form">
+      <div><label>分类（统一设置）</label><input type="text" id="libInCat" placeholder="如：真题调研" list="libCatList"></div>
+      <datalist id="libCatList">
+        <option value="文书包"></option><option value="真题调研"></option>
+        <option value="夏令营预推免"></option><option value="复试面试"></option>
+        <option value="专业英语"></option><option value="英文对话"></option>
+        <option value="专业课"></option><option value="机构参考"></option>
+        <option value="导师背调"></option><option value="综合资料"></option>
+      </datalist>
+      <div><label>可见权限（统一设置）</label><select id="libInTier"><option value="svip">SVIP 专属</option><option value="vip">VIP 及以上</option></select></div>
+      <div><label>排序起始值</label><input type="number" id="libInSort" value="100"></div>
+      <div style="grid-column:1/-1;">
+        <label>选择文件（可多选 / 可拖拽）</label>
+        <div class="lib-pick" id="libPick"><b>📂 点击选择文件，或把文件拖到这里</b><span>rar / zip / pdf / docx / xlsx / pptx / 图片均可 · 标题自动取文件名</span></div>
+        <input type="file" id="libInFile" multiple style="display:none;">
+        <div class="lib-picked" id="libPicked"></div>
+        <div class="lib-total" id="libTotal"></div>
+      </div>
+      <div style="grid-column:1/-1;"><label>简介（统一填写，可选）</label><textarea id="libInDesc" placeholder="这批资料包含什么、适合什么阶段使用"></textarea></div>
+      <div class="lib-form-actions">
+        <button type="button" class="lib-btn" id="libUploadBtn">上传到资料库</button>
+        <button type="button" class="lib-btn ghost" id="libClearBtn">清空选择</button>
+        <span class="lib-msg" id="libAdminMsg"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lib-bar">
+    <input type="text" class="lib-search" id="libSearch" placeholder="搜索资料标题、分类或简介…">
+  </div>
+  <div class="lib-tabs" id="libTabs">
+    <button type="button" class="lib-tab active" data-tier="all">全部资料</button>
+    <button type="button" class="lib-tab" data-tier="vip">VIP 可看</button>
+    <button type="button" class="lib-tab" data-tier="svip">SVIP 专属</button>
+  </div>
+  <div class="lib-chips" id="libCats"></div>
+  <div class="lib-list" id="libGrid"></div>
+</section>
+
+<!-- ======= 资料在线预览 ======= -->
+<div class="lib-mask" id="libMask">
+  <div class="lib-modal">
+    <div class="lib-modal-head">
+      <h4 id="libModalTitle">资料预览</h4>
+      <button type="button" class="lib-modal-close" id="libModalClose" aria-label="关闭">×</button>
+    </div>
+    <div class="lib-modal-body" id="libModalBody"></div>
+  </div>
+</div>
+
 <!-- ======= 会员中心 / VIP 充值 ======= -->
 <section id="vip" data-view="vip" class="wrap fade">
   <span class="sec-tag">Membership</span>
@@ -5076,6 +5226,7 @@ function showView(name){
   else if(name==='daily'){loadDaily();window.scrollTo({top:0,behavior:'auto'});}
   else if(name==='past'){renderPastIndex();window.scrollTo({top:0,behavior:'auto'});}
   else if(name==='vip'){pcLoad();window.scrollTo({top:0,behavior:'auto'});}
+  else if(name==='library'){if(typeof libLoad==='function')libLoad();window.scrollTo({top:0,behavior:'auto'});}
   else if(name==='forum'){frmInit();window.scrollTo({top:0,behavior:'auto'});}
   else if(name==='grad'){gradSchool='';gradCollege=-1;renderGrad();window.scrollTo({top:0,behavior:'auto'});}
   else if(name==='campus'){campPage=1;renderCampus();window.scrollTo({top:0,behavior:'auto'});}
@@ -11128,6 +11279,7 @@ async function loadProfile(){
   refreshDemoToggle();
   renderSettings();refreshVipTag();refreshVipLocks();
   pcLoad();
+  if(typeof libLoad==='function')libLoad();
   refreshNavName();
   maybePromptNickname();
 }
@@ -13765,6 +13917,330 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wbInit);
   else wbInit();
+})();
+</script>
+<script>
+
+/* ===== SVIP 资料库（独立模块，复用站内登录态） ===== */
+(function(){
+  var LIB_BUCKET='xk_materials';
+  var LIB_VIEW='xk_materials_view';
+  var LIB_TABLE='xk_materials';
+  var libItems=[];
+  var libConfigured=false;
+  var libReady=false;
+  var libTierFilter='all';
+  var libCatFilter='all';
+  var libQ='';
+  var libAdmin=false;
+
+  var DEMO=[
+    {id:'d1',title:'【小凯食品保研】机构参考资料.rar',description:'机构整理的保研参考资料汇编。',category:'机构参考',file_name:'机构参考资料.rar',file_size:51499008,tier:'svip',sort_order:1,created_at:'2025-08-19',file_path:'',unlocked:false,demo:true},
+    {id:'d2',title:'27食品保研文书包-夏令营、预推免用.rar',description:'夏令营与预推免文书全套模板。',category:'文书包',file_name:'27食品保研文书包-夏令营、预推免用.rar',file_size:968310016,tier:'svip',sort_order:2,created_at:'2026-10-19',file_path:'',unlocked:false,demo:true},
+    {id:'d3',title:'2023食品保研真题调研书.rar',description:'2023 年食品保研真题与调研整理。',category:'真题调研',file_name:'2023食品保研真题调研书.rar',file_size:101843968,tier:'svip',sort_order:3,created_at:'2025-03-14',file_path:'',unlocked:false,demo:true},
+    {id:'d4',title:'2024食品保研真题调研书.rar',description:'2024 年食品保研真题与调研整理。',category:'真题调研',file_name:'2024食品保研真题调研书.rar',file_size:254119936,tier:'svip',sort_order:4,created_at:'2025-05-05',file_path:'',unlocked:false,demo:true},
+    {id:'d5',title:'2025食品保研真题调研书.rar',description:'2025 年食品保研真题与调研整理。',category:'真题调研',file_name:'2025食品保研真题调研书.rar',file_size:25473024,tier:'svip',sort_order:5,created_at:'2026-10-22',file_path:'',unlocked:false,demo:true},
+    {id:'d6',title:'26食品保研夏令营预推免通知.xlsx',description:'2026 年夏令营与预推免通知汇总表。',category:'夏令营预推免',file_name:'26食品保研夏令营预推免通知.xlsx',file_size:790528,tier:'svip',sort_order:6,created_at:'2026-10-22',file_path:'',unlocked:false,demo:true},
+    {id:'d7',title:'2024食品院校 夏令营 预推免通知表格.rar',description:'各院校夏令营与预推免通知汇总。',category:'夏令营预推免',file_name:'2024食品院校 夏令营 预推免通知表格.rar',file_size:356352,tier:'svip',sort_order:7,created_at:'2025-03-31',file_path:'',unlocked:false,demo:true},
+    {id:'d8',title:'保研复试面试分层分类精准提问（含备考）.docx',description:'按层次与分类整理的复试面试提问及备考要点。',category:'复试面试',file_name:'保研复试面试分层分类精准提问.docx',file_size:14336,tier:'svip',sort_order:8,created_at:'2026-05-18',file_path:'',unlocked:false,demo:true},
+    {id:'d9',title:'食品专业保研复试面试全范围备考指南.docx',description:'复试面试全范围备考指南。',category:'复试面试',file_name:'食品专业保研复试面试全范围备考指南.docx',file_size:54272,tier:'svip',sort_order:9,created_at:'2026-05-18',file_path:'',unlocked:false,demo:true},
+    {id:'d10',title:'食品人的大学保研宝典2023版.pdf',description:'食品专业保研全流程经验宝典。',category:'综合资料',file_name:'食品人的大学保研宝典2023版.pdf',file_size:27146240,tier:'svip',sort_order:10,created_at:'2023-10-26',file_path:'',unlocked:false,demo:true},
+    {id:'d11',title:'食品英语打卡.rar',description:'食品英语每日打卡资料。',category:'专业英语',file_name:'食品英语打卡.rar',file_size:66916352,tier:'svip',sort_order:11,created_at:'2025-05-27',file_path:'',unlocked:false,demo:true},
+    {id:'d12',title:'专业英语.rar',description:'食品专业英语资料合集。',category:'专业英语',file_name:'专业英语.rar',file_size:75178496,tier:'svip',sort_order:12,created_at:'2025-03-13',file_path:'',unlocked:false,demo:true},
+    {id:'d13',title:'英文对话.rar',description:'保研英文面试对话素材。',category:'英文对话',file_name:'英文对话.rar',file_size:12931072,tier:'svip',sort_order:13,created_at:'2025-03-10',file_path:'',unlocked:false,demo:true},
+    {id:'d14',title:'往年咨询师去向（2023 供参考）.pptx',description:'2023 年咨询师去向统计参考。',category:'导师背调',file_name:'往年咨询师去向（2023 供参考）.pptx',file_size:38149120,tier:'svip',sort_order:14,created_at:'2024-05-21',file_path:'',unlocked:false,demo:true},
+    {id:'d15',title:'往年咨询师去向（2024 供参考）.pptx',description:'2024 年咨询师去向统计参考。',category:'导师背调',file_name:'往年咨询师去向（2024 供参考）.pptx',file_size:56075264,tier:'svip',sort_order:15,created_at:'2025-07-30',file_path:'',unlocked:false,demo:true},
+    {id:'d16',title:'专业课.rar',description:'食品专业课复习资料合集。',category:'专业课',file_name:'专业课.rar',file_size:118334464,tier:'svip',sort_order:16,created_at:'2026-08-25',file_path:'',unlocked:false,demo:true},
+    {id:'d17',title:'专业课复习资料.zip',description:'食品专业课复习资料压缩包。',category:'专业课',file_name:'专业课复习资料.zip',file_size:410791936,tier:'svip',sort_order:17,created_at:'2024-03-28',file_path:'',unlocked:false,demo:true}
+  ];
+
+  function $(id){return document.getElementById(id);}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function fmtSize(n){n=Number(n)||0;if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';if(n<1073741824)return (n/1048576).toFixed(1)+' MB';return (n/1073741824).toFixed(2)+' GB';}
+  function icoOf(name){var e=String(name||'').split('.').pop().toLowerCase();if(/zip|rar|7z/.test(e))return '🗜️';if(e==='pdf')return '📕';if(/docx?/.test(e))return '📘';if(/xlsx?|csv/.test(e))return '📗';if(/pptx?/.test(e))return '📙';if(/png|jpe?g|gif|webp/.test(e))return '🖼️';return '📄';}
+  function tierLabel(t){return t==='svip'?'SVIP 专属':'VIP 及以上';}
+  function note(msg,show){var n=$('libNote');if(!n)return;n.textContent=msg||'';n.className='lib-note'+(show?' show':'');}
+
+  function refreshTierBadge(){
+    var b=$('libTierBadge'),h=$('libTierHint');
+    if(!b)return;
+    var t='guest';
+    try{t=(typeof currentTier==='function')?currentTier():'guest';}catch(_){}
+    var label={guest:'未登录',vip:'VIP 会员',svip:'SVIP 全程班'}[t]||'未登录';
+    b.textContent=label;
+    b.className='lib-badge '+(t==='svip'?'svip':t==='vip'?'vip':'');
+    b.style.background=(t==='guest')?'var(--dim)':'';
+    if(h)h.textContent=t==='svip'?'全部资料可查看与下载':t==='vip'?'可查看 VIP 资料，SVIP 专属仍锁定':(t==='guest'?'登录后可按权限查看资料':'');
+    libAdmin=false;
+    try{libAdmin=!!currentEmail&&ADMIN_EMAILS.indexOf(currentEmail)>=0;}catch(_){}
+    var a=$('libAdmin');if(a)a.className='lib-admin'+(libAdmin?' show':'');
+  }
+
+  async function libLoad(){
+    refreshTierBadge();
+    libItems=DEMO.slice();
+    libConfigured=false;
+    var hasUser=false;
+    try{hasUser=!!(typeof currentUser!=='undefined'&&currentUser);}catch(_){}
+    if(!(typeof sbReady!=='undefined'&&sbReady)||!hasUser){
+      note('这是你资料目录的预览清单（文件名与大小按当前资料整理，文件尚未上传）。登录后 SVIP 可查看全部；文件由管理员在上方批量上传区添加。',true);
+      libReady=true;renderLib();return;
+    }
+    try{
+      var q=sbClient.from(LIB_VIEW).select('*').order('sort_order',{ascending:true}).order('created_at',{ascending:true});
+      var r=await q;
+      if(r.error)throw r.error;
+      libItems=(r.data||[]).map(function(x){x.unlocked=!!x.unlocked;return x;});
+      libConfigured=true;note('',false);
+    }catch(e){
+      note('资料库数据表尚未创建：请在 Supabase SQL Editor 执行随附的 supabase_setup.sql 一次，之后这里会自动显示真实资料。当前展示目录示例。',true);
+    }
+    libReady=true;renderLib();
+  }
+
+  function renderCats(){
+    var box=$('libCats');if(!box)return;
+    var set={};libItems.forEach(function(x){if(x.category)set[x.category]=1;});
+    var cats=Object.keys(set);
+    box.innerHTML='<button type="button" class="lib-chip'+(libCatFilter==='all'?' active':'')+'" data-cat="all">全部分类</button>'+cats.map(function(c){return '<button type="button" class="lib-chip'+(libCatFilter===c?' active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';}).join('');
+  }
+
+  function extOf(name){return String(name||'').split('.').pop().toLowerCase();}
+  function typeLabelOf(ext){
+    var m={rar:'RAR',zip:'ZIP','7z':'7Z',pdf:'PDF',doc:'Word',docx:'Word',xls:'Excel',xlsx:'Excel',ppt:'PPT',pptx:'PPT',png:'图片',jpg:'图片',jpeg:'图片',gif:'图片',webp:'图片',txt:'文本',md:'文本',csv:'表格'};
+    return m[ext]||(ext||'文件').toUpperCase();
+  }
+  function canPreview(ext){return /^(pdf|docx|pptx|txt|md|csv|json|zip|png|jpe?g|gif|webp)$/.test(ext);}
+
+  function renderLib(){
+    if(!libReady)return;
+    renderCats();
+    var grid=$('libGrid');if(!grid)return;
+    var q=libQ.trim().toLowerCase();
+    var list=libItems.filter(function(x){
+      if(libTierFilter!=='all'&&x.tier!==libTierFilter)return false;
+      if(libCatFilter!=='all'&&x.category!==libCatFilter)return false;
+      if(q){var s=((x.title||'')+' '+(x.category||'')+' '+(x.description||'')+' '+(x.file_name||'')).toLowerCase();if(s.indexOf(q)<0)return false;}
+      return true;
+    });
+    grid.className='lib-list';
+    if(!list.length){grid.innerHTML='<div class="lib-empty">没有匹配的资料。<br>试试其他关键词或分类。</div>';return;}
+    var groups={},order=[];
+    list.forEach(function(x){var c=x.category||'综合资料';if(!groups[c]){groups[c]=[];order.push(c);}groups[c].push(x);});
+    var head='<div class="lib-head-row"><span>文件名</span><span>大小</span><span>类型</span><span>权限</span><span style="text-align:right;">操作</span></div>';
+    var body=order.map(function(c){
+      var rows=groups[c].map(function(x){
+        var ext=extOf(x.file_name);
+        var can=!!x.unlocked;
+        var btn;
+        if(x.demo||x.pending)btn='<span class="lib-tag">待上传</span>';
+        else if(can)btn=(canPreview(ext)?'<button type="button" class="lib-btn mini" data-lib-act="preview" data-id="'+esc(x.id)+'">在线看</button>':'')+'<button type="button" class="lib-btn ghost mini" data-lib-act="download" data-id="'+esc(x.id)+'">下载</button>';
+        else btn='<button type="button" class="lib-btn ghost mini" data-lib-act="gate" data-id="'+esc(x.id)+'">🔒 开通</button>';
+        var adminBtns=(libAdmin&&!x.demo&&!x.pending)?'<button type="button" class="lib-btn ghost mini" data-lib-act="edit" data-id="'+esc(x.id)+'">编辑</button><button type="button" class="lib-btn ghost mini" data-lib-act="del" data-id="'+esc(x.id)+'">删除</button>':'';
+        return '<div class="lib-row'+(can?'':' locked')+'">'+
+          '<div class="lib-name"><div class="lib-ico">'+icoOf(x.file_name)+'</div><div class="lib-name-txt"><h4 title="'+esc(x.file_name||x.title)+'">'+esc(x.title)+'</h4><p>'+esc(x.description||'')+'</p></div></div>'+
+          '<span class="lib-col">'+fmtSize(x.file_size)+'</span>'+
+          '<span class="lib-col">'+esc(typeLabelOf(ext))+'</span>'+
+          '<span class="lib-col tiercol"><span class="lib-badge '+esc(x.tier)+'">'+tierLabel(x.tier)+'</span></span>'+
+          '<span class="lib-acts">'+btn+adminBtns+'</span></div>';
+      }).join('');
+      return '<div class="lib-group-head">📁 '+esc(c)+'<span class="gcount">'+groups[c].length+' 个文件</span></div>'+rows;
+    }).join('');
+    grid.innerHTML=head+body;
+  }
+
+  function findItem(id){for(var i=0;i<libItems.length;i++){if(String(libItems[i].id)===String(id))return libItems[i];}return null;}
+
+  async function signedUrl(path,secs){
+    var r=await sbClient.storage.from(LIB_BUCKET).createSignedUrl(path,secs||120);
+    if(r.error)throw r.error;
+    if(!r.data||!r.data.signedUrl)throw new Error('未获取到下载链接');
+    return r.data.signedUrl;
+  }
+
+  async function getBuffer(path){
+    var url=await signedUrl(path,180);
+    var r=await fetch(url);
+    if(!r.ok)throw new Error('读取资料失败（'+r.status+'）');
+    return await r.arrayBuffer();
+  }
+
+  async function previewText(buf,name){
+    var ext=String(name||'').split('.').pop().toLowerCase();
+    if(typeof parseResumeFile==='function'&&/^(pdf|docx|pptx)$/.test(ext)){
+      var f=new File([buf],name);
+      return await parseResumeFile(f);
+    }
+    if(ext==='txt'||ext==='md'||ext==='csv'||ext==='json')return new TextDecoder('utf-8').decode(buf);
+    if(ext==='zip'){
+      if(typeof JSZip==='undefined')throw new Error('压缩包解析库未加载');
+      var zip=await JSZip.loadAsync(buf);
+      return Object.keys(zip.files).filter(function(k){return !zip.files[k].dir;}).map(function(k){var f=zip.files[k];var s=(f.date?String(f.date).slice(0,24):'');return '📄 '+k+'  ·  '+fmtSize(f._data?f._data.uncompressedSize:0)+'  '+s;}).join('\n')||'压缩包内没有文件';
+    }
+    return '该格式（'+(ext||'未知')+'）暂不支持在线解析，请点击「下载」后在本机打开。';
+  }
+
+  function openModal(title,html){
+    var m=$('libMask');if(!m)return;
+    $('libModalTitle').textContent=title;
+    $('libModalBody').innerHTML=html;
+    m.className='lib-mask show';
+  }
+  function closeModal(){var m=$('libMask');if(m)m.className='lib-mask';}
+  function modalMsg(msg){openModal('资料预览','<div style="color:var(--dim);">'+esc(msg)+'</div>');}
+
+  async function doPreview(it){
+    if(!libConfigured||it.demo){modalMsg('这是目录示例。执行配置 SQL 并由管理员上传文件后，即可在线查看真实资料。');return;}
+    if(!it.file_path){modalMsg('该资料没有关联文件，请联系管理员。');return;}
+    try{
+      var ext=String(it.file_name||'').split('.').pop().toLowerCase();
+      if(/^(png|jpe?g|gif|webp)$/.test(ext)){
+        var u=await signedUrl(it.file_path,180);
+        openModal(it.title,'<img src="'+esc(u)+'" alt="'+esc(it.title)+'">');
+        return;
+      }
+      var buf=await getBuffer(it.file_path);
+      var txt=await previewText(buf,it.file_name);
+      openModal(it.title,'<pre>'+esc(txt||'（文件为空或无可提取文本）')+'</pre>');
+    }catch(e){modalMsg('预览失败：'+(e&&e.message?e.message:'未知错误'));}
+  }
+
+  async function doDownload(it){
+    if(!libConfigured||it.demo){note('这是目录示例，暂无真实文件。配置完成后即可下载。',true);return;}
+    if(!it.file_path){note('该资料没有关联文件，请联系管理员。',true);return;}
+    try{
+      var u=await signedUrl(it.file_path,60);
+      var a=document.createElement('a');a.href=u;a.download=it.file_name||'资料';
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+    }catch(e){note('下载失败：'+(e&&e.message?e.message:'未知错误'),true);}
+  }
+
+  function renderPicked(){
+    var box=$('libPicked'),tot=$('libTotal'),inp=$('libInFile');
+    if(!box||!inp)return;
+    var fs=Array.prototype.slice.call(inp.files||[]);
+    box.innerHTML=fs.map(function(f){return '<div><em>'+esc(f.name)+'</em><span>'+fmtSize(f.size)+'</span></div>';}).join('');
+    var total=0;fs.forEach(function(f){total+=f.size||0;});
+    tot.textContent=fs.length?('已选 '+fs.length+' 个文件，共 '+fmtSize(total)):'';
+    var btn=$('libUploadBtn');if(btn)btn.textContent=fs.length?('上传 '+fs.length+' 个文件到资料库'):'上传到资料库';
+  }
+
+  function bindPick(){
+    var pick=$('libPick'),inp=$('libInFile');
+    if(!pick||!inp)return;
+    pick.addEventListener('click',function(){inp.click();});
+    ['dragenter','dragover'].forEach(function(ev){pick.addEventListener(ev,function(e){e.preventDefault();pick.style.borderColor='var(--gold)';});});
+    ['dragleave','drop'].forEach(function(ev){pick.addEventListener(ev,function(e){e.preventDefault();pick.style.borderColor='';});});
+    pick.addEventListener('drop',function(e){
+      e.preventDefault();
+      var fs=e.dataTransfer&&e.dataTransfer.files;
+      if(!fs||!fs.length)return;
+      var dt=new DataTransfer();
+      Array.prototype.forEach.call(fs,function(f){dt.items.add(f);});
+      inp.files=dt.files;
+      renderPicked();
+    });
+    inp.addEventListener('change',renderPicked);
+    var clr=$('libClearBtn');
+    if(clr)clr.addEventListener('click',function(){inp.value='';renderPicked();});
+  }
+
+  async function doUpload(){
+    var msg=$('libAdminMsg');if(!msg)return;
+    msg.style.color='#dc2626';
+    if(!(typeof sbReady!=='undefined'&&sbReady)){msg.textContent='未连接云端，无法上传。';return;}
+    if(!libAdmin){msg.textContent='仅管理员可上传。';return;}
+    var files=$('libInFile').files;
+    if(!files||!files.length){msg.textContent='请先选择文件（可多选）。';return;}
+    var cat=$('libInCat').value.trim()||'综合资料';
+    var tier=$('libInTier').value;
+    var baseSort=parseInt($('libInSort').value,10);if(isNaN(baseSort))baseSort=100;
+    var desc=$('libInDesc').value.trim();
+    var total=files.length,ok=0,fail=0;
+    msg.style.color='var(--gold)';
+    for(var i=0;i<total;i++){
+      var f=files[i];
+      msg.textContent='正在上传 '+(i+1)+'/'+total+'：'+f.name;
+      try{
+        var safe=String(f.name).replace(/[^\w\u4e00-\u9fa5.\-]/g,'_');
+        var path=tier+'/'+Date.now()+'_'+i+'_'+safe;
+        var up=await sbClient.storage.from(LIB_BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});
+        if(up.error)throw up.error;
+        var title=f.name.replace(/\.[^.]+$/,'');
+        var ins=await sbClient.from(LIB_TABLE).insert({title:title,description:desc,category:cat,tier:tier,file_path:path,file_name:f.name,file_size:f.size,sort_order:baseSort+i});
+        if(ins.error)throw ins.error;
+        ok++;
+      }catch(e){fail++;console.warn('[lib] 上传失败',f.name,e&&e.message);}
+    }
+    msg.style.color=fail?'#dc2626':'#16a34a';
+    msg.textContent='完成：成功 '+ok+' 个'+(fail?'，失败 '+fail+' 个':'')+'。';
+    if(ok){
+      $('libInFile').value='';$('libInDesc').value='';
+      renderPicked();
+      await libLoad();
+    }
+  }
+
+  async function doEdit(it){
+    if(!libAdmin)return;
+    var title=window.prompt('资料标题',it.title);if(title===null)return;
+    var desc=window.prompt('简介',it.description||'');if(desc===null)return;
+    var cat=window.prompt('分类',it.category||'综合资料');if(cat===null)return;
+    var tier=window.prompt('权限（svip / vip）',it.tier);if(tier===null)return;
+    tier=String(tier).toLowerCase()==='vip'?'vip':'svip';
+    var sort=window.prompt('排序（数字）',String(it.sort_order||100));if(sort===null)return;
+    try{
+      var r=await sbClient.from(LIB_TABLE).update({title:title.trim()||it.title,description:desc.trim(),category:cat.trim()||'综合资料',tier:tier,sort_order:parseInt(sort,10)||100}).eq('id',it.id);
+      if(r.error)throw r.error;
+      note('资料信息已更新。',true);await libLoad();
+    }catch(e){note('更新失败：'+(e&&e.message?e.message:'未知错误'),true);}
+  }
+
+  async function doDel(it){
+    if(!libAdmin)return;
+    if(!window.confirm('确认删除「'+it.title+'」？文件与记录都会删除，无法恢复。'))return;
+    try{
+      var d=await sbClient.from(LIB_TABLE).delete().eq('id',it.id);
+      if(d.error)throw d.error;
+      if(it.file_path){var s=await sbClient.storage.from(LIB_BUCKET).remove([it.file_path]);if(s.error)console.warn('[lib] 文件删除失败',s.error.message);}
+      note('已删除。',true);await libLoad();
+    }catch(e){note('删除失败：'+(e&&e.message?e.message:'未知错误'),true);}
+  }
+
+  function bind(){
+    $('libGrid').addEventListener('click',function(e){
+      var b=e.target.closest('[data-lib-act]');if(!b)return;
+      var it=findItem(b.getAttribute('data-id'));if(!it)return;
+      var act=b.getAttribute('data-lib-act');
+      if(act==='preview')doPreview(it);
+      else if(act==='download')doDownload(it);
+      else if(act==='gate'){if(typeof showView==='function')showView('vip');}
+      else if(act==='edit')doEdit(it);
+      else if(act==='del')doDel(it);
+    });
+    $('libCats').addEventListener('click',function(e){
+      var b=e.target.closest('[data-cat]');if(!b)return;
+      libCatFilter=b.getAttribute('data-cat');renderLib();
+    });
+    $('libTabs').addEventListener('click',function(e){
+      var b=e.target.closest('[data-tier]');if(!b)return;
+      libTierFilter=b.getAttribute('data-tier');
+      Array.prototype.forEach.call($('libTabs').children,function(x){x.className='lib-tab'+(x===b?' active':'');});
+      renderLib();
+    });
+    $('libSearch').addEventListener('input',function(e){libQ=e.target.value||'';renderLib();});
+    $('libUploadBtn').addEventListener('click',doUpload);
+    bindPick();
+    renderPicked();
+    $('libModalClose').addEventListener('click',closeModal);
+    $('libMask').addEventListener('click',function(e){if(e.target===$('libMask'))closeModal();});
+  }
+
+  function init(){try{bind();}catch(e){console.error('[lib] 绑定失败',e);}libLoad();}
+  window.libLoad=libLoad;
+  window.libInit=init;
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+  else init();
 })();
 </script>
 </body>
