@@ -1834,6 +1834,11 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
 .lib-picked div{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--dim);background:var(--bg-soft);border-radius:7px;padding:5px 9px;}
 .lib-picked em{font-style:normal;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .lib-total{font-size:11.5px;color:var(--gold);margin-top:6px;}
+.lib-progress{display:none;margin-top:9px;}
+.lib-progress.show{display:block;}
+.lib-progress-track{height:8px;background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;overflow:hidden;}
+.lib-progress-bar{height:100%;width:0;background:var(--gold);transition:width .18s;}
+.lib-progress-text{font-size:11.5px;color:var(--dim);display:block;margin-top:4px;}
 .lib-tag{font-size:11px;color:var(--dim);background:var(--bg-soft);border-radius:6px;padding:2px 8px;}
 .lib-admin{background:linear-gradient(135deg,rgba(107,91,214,.08),rgba(155,127,232,.06));border:1px solid rgba(107,91,214,.3);border-radius:16px;padding:18px;margin-bottom:18px;display:none;}
 .lib-admin.show{display:block;}
@@ -4232,6 +4237,10 @@ a.res-card:hover{border-color:var(--gold);transform:translateY(-2px);}
         <button type="button" class="lib-btn" id="libUploadBtn">上传到资料库</button>
         <button type="button" class="lib-btn ghost" id="libClearBtn">清空选择</button>
         <span class="lib-msg" id="libAdminMsg"></span>
+        <div class="lib-progress" id="libProgress">
+          <div class="lib-progress-track"><div class="lib-progress-bar" id="libProgressBar"></div></div>
+          <span class="lib-progress-text" id="libProgressText"></span>
+        </div>
       </div>
     </div>
   </div>
@@ -14145,6 +14154,26 @@ document.addEventListener('DOMContentLoaded',function(){
     if(clr)clr.addEventListener('click',function(){inp.value='';renderPicked();});
   }
 
+  function xhrPut(url,key,token,bucket,path,file,onProgress){
+    return new Promise(function(resolve){
+      var xhr=new XMLHttpRequest();
+      xhr.open('POST',url+'/storage/v1/object/'+bucket+'/'+path.split('/').map(encodeURIComponent).join('/'));
+      xhr.setRequestHeader('apikey',key);
+      xhr.setRequestHeader('Authorization','Bearer '+token);
+      xhr.setRequestHeader('x-upsert','false');
+      xhr.setRequestHeader('Content-Type',file.type||'application/octet-stream');
+      xhr.upload.onprogress=function(e){if(e.lengthComputable&&onProgress)onProgress(e.loaded/e.total);};
+      xhr.onload=function(){
+        if(xhr.status>=200&&xhr.status<300){resolve({error:null});return;}
+        var m='HTTP '+xhr.status;
+        try{var j=JSON.parse(xhr.responseText);m=j.message||j.error||m;}catch(_){}
+        resolve({error:{message:m}});
+      };
+      xhr.onerror=function(){resolve({error:{message:'网络请求失败'}});};
+      xhr.send(file);
+    });
+  }
+
   async function doUpload(){
     var msg=$('libAdminMsg');if(!msg)return;
     msg.style.color='#dc2626';
@@ -14152,19 +14181,42 @@ document.addEventListener('DOMContentLoaded',function(){
     if(!libAdmin){msg.textContent='仅管理员可上传。';return;}
     var files=$('libInFile').files;
     if(!files||!files.length){msg.textContent='请先选择文件（可多选）。';return;}
+
+    // 上传前预检：先问服务端桶上限，问不到就按免费版 50MB 兜底
+    var limit=50*1024*1024;
+    try{
+      var bk=await sbClient.storage.getBucket(LIB_BUCKET);
+      if(bk&&bk.data&&bk.data.file_size_limit)limit=bk.data.file_size_limit;
+    }catch(_){}
+    var too=[],valid=[];
+    Array.prototype.forEach.call(files,function(f){(f.size>limit?too:valid).push(f);});
+    if(!valid.length){
+      msg.style.color='#dc2626';
+      msg.textContent='「'+too[0].name+'」共 '+fmtSize(too[0].size)+'，超过当前桶上限 '+fmtSize(limit)+'。免费版单文件 50MB，需升级套餐后再传。';
+      return;
+    }
+
+    var sess=await sbClient.auth.getSession();
+    var token=sess&&sess.data&&sess.data.session&&sess.data.session.access_token;
+    if(!token){msg.textContent='登录态已失效，请重新登录后上传。';return;}
     var cat=$('libInCat').value.trim()||'综合资料';
     var tier=$('libInTier').value;
     var baseSort=parseInt($('libInSort').value,10);if(isNaN(baseSort))baseSort=100;
     var desc=$('libInDesc').value.trim();
-    var total=files.length,ok=0,fail=0;
-    msg.style.color='var(--gold)';
+    var total=valid.length,ok=0,fail=0;
+    var prog=$('libProgress'),bar=$('libProgressBar'),ptxt=$('libProgressText');
+    if(prog)prog.className='lib-progress show';
     for(var i=0;i<total;i++){
-      var f=files[i];
+      var f=valid[i];
+      msg.style.color='var(--gold)';
       msg.textContent='正在上传 '+(i+1)+'/'+total+'：'+f.name;
       try{
         var safe=String(f.name).replace(/[^\w\u4e00-\u9fa5.\-]/g,'_');
         var path=tier+'/'+Date.now()+'_'+i+'_'+safe;
-        var up=await sbClient.storage.from(LIB_BUCKET).upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});
+        var up=await xhrPut(SUPABASE_URL,SUPABASE_KEY,token,LIB_BUCKET,path,f,function(p){
+          if(bar)bar.style.width=(p*100).toFixed(0)+'%';
+          if(ptxt)ptxt.textContent=fmtSize(f.size*p)+' / '+fmtSize(f.size)+'（'+(p*100).toFixed(0)+'%）';
+        });
         if(up.error)throw up.error;
         var title=f.name.replace(/\.[^.]+$/,'');
         var ins=await sbClient.from(LIB_TABLE).insert({title:title,description:desc,category:cat,tier:tier,file_path:path,file_name:f.name,file_size:f.size,sort_order:baseSort+i});
@@ -14172,8 +14224,11 @@ document.addEventListener('DOMContentLoaded',function(){
         ok++;
       }catch(e){fail++;console.warn('[lib] 上传失败',f.name,e&&e.message);}
     }
+    if(prog)prog.className='lib-progress';
+    if(bar)bar.style.width='0%';
+    if(ptxt)ptxt.textContent='';
     msg.style.color=fail?'#dc2626':'#16a34a';
-    msg.textContent='完成：成功 '+ok+' 个'+(fail?'，失败 '+fail+' 个':'')+'。';
+    msg.textContent='完成：成功 '+ok+' 个'+(fail?'，失败 '+fail+' 个':'')+(too.length?'，跳过超限 '+too.length+' 个':'')+'。';
     if(ok){
       $('libInFile').value='';$('libInDesc').value='';
       renderPicked();
